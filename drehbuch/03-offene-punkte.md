@@ -1,6 +1,6 @@
 # 03 Offene Punkte
 
-Stand: 13.12.2026, Agent drehbuch. Hier steht, was das Drehbuch (00, 01, 02) annimmt und was Faktencheck oder Auftraggeberin noch bestätigen müssen. Kürzel: **FC** Faktencheck, **AG** Auftraggeberin, **MOD** vor dem Modellieren, **TON** für Musik und Ton, **REC** Rechte.
+Stand: 13.12.2026, Agent drehbuch, Version 2. Hier steht, was das Drehbuch (00, 01, 02, 04, 05) annimmt und was Faktencheck oder Auftraggeberin noch bestätigen müssen. Kürzel: **FC** Faktencheck, **AG** Auftraggeberin, **MOD** vor dem Modellieren, **TON** für Musik und Ton, **REC** Rechte, **PROD** Produktion und Dreh. Neu in Version 2: Abschnitt H (Erlebnis vor Ort) und I (normative Zukunft, Erzählfigur).
 
 ## A. Annahmen Fahrt 1890 (an den Faktencheck)
 
@@ -44,10 +44,10 @@ Hinweis: research/2035/00 wurde ohne Zugriff auf die Originaldokumente der Stadt
 | Nr. | Annahme | Stand | Wer | Folge |
 |---|---|---|---|---|
 | B1 | Datum 29. August 2035 (nachgerechnet: Mittwoch). Der Mittwoch als Wochenmarkt-Tag entspricht dem heutigen Wochenmarkt. | Datum ist Erfindung. Markt heute Mi und Sa 7 bis 13 Uhr (nicht selbst geöffnet, aus Suchauszug). | FC, AG | Datum frei wählbar. Der Mittwoch ist nur für den Spiegel mit 1890 nötig. |
-| B2 | Utopia ist 2035 noch ein Gründerzentrum. | Heute Co-Working und Gründerzentrum, laut IHK seit Sommer 2023 (Suchauszug). Zukunft offen. | AG | Ändern in "Ort zum Lernen und Machen", wenn die Auftraggeberin das offenlassen will. |
-| B3 | Erzählerin Lune, Name und Figur. | Vorschlag, Begründung in 00-konzept.md. | AG | Entscheidung nötig: Lune oder Alternative (Ilmenau-Stimme, Enkelin, Stadtgärtnerin). Für Sprecher-Casting und TTS-Voice wichtig. |
-| B4 | Alles (b) im Skript: Radschnellweg, Tram-Spur-Idee für den autonomen Bus, autoarme Innenstadt. | Nur diskutiert. Autoarm ist umstritten (IHK, Antrag SPD, CDU, FDP, 42 Prozent befürchten weniger Kundschaft). Es gibt kein belegtes Verbot. | FC, AG | Im Film bleibt es bei "darüber streitet die Stadt". Die Auftraggeberin sollte entscheiden, ob dieser Konflikt im Film bleibt (Glaubwürdigkeit) oder gekürzt wird. |
-| B5 | Kein Satz "klimaneutral". | Ziel 2030 unsicher, Landkreis schlug 2025 Neudefinition vor. | AG | Falls die Stadt "klimaneutral" ausdrücklich will, Quelle und Jahr prüfen. |
+| B2 | Utopia ist 2035 noch ein Gründerzentrum. | Heute Gründungszentrum für soziale und nachhaltige Unternehmen, über 500 m², Praxispartner der Leuphana (research/2035/05 Abschn. 5.1). **Eröffnungsdatum widersprüchlich:** 17.03.2023 (Lüneburg Aktuell, Nachtrag der Regie) gegen Sommer 2023 (IHK, 05). Das Drehbuch sagt nur "seit 2023". | AG, FC | Wenn die Auftraggeberin das offenlassen will: "Ort zum Lernen und Machen". Datum klären. |
+| B3 | Erzählerin: **Lune (Busstimme) entfällt.** An ihre Stelle tritt Jule Harms, 22, Studentin (B.Sc. Artificial Intelligence and Data Science, Leuphana), Startup Soletakt. | Vorgabe der Auftraggeberin. Name, Alter, Semester, Startup sind Vorschlag der Regie und des Drehbuchs. | AG | Entscheidung nötig: Name Jule Harms (Namensgleichheit mit realen Personen prüfen), Alter und Semester, Name des Startups Soletakt (Markenrecherche). Für Casting wichtig. |
+| B4 | Alles (b) im Skript: Radschnellweg, Tram-Spur-Idee für den autonomen Bus, autoarme Innenstadt. | Nur diskutiert. Autoarm ist umstritten (IHK, Antrag SPD, CDU, FDP, 42 Prozent befürchten weniger Kundschaft). Es gibt kein belegtes Verbot. | FC, AG | **Geändert:** 2035 wird normativ erzählt. Der Konflikt wird als gelöst gezeigt (Rückblick der Ladenbesitzerin in E3), intern bleibt er (b). Das Faltblatt in Teil G muss ihn ehrlich nennen (H6). |
+| B5 | Klimaneutral: **geändert.** Jule sagt (E2): Wir wollten bis dreißig klimaneutral sein, es hat drei Jahre länger gedauert, seit dreiunddreißig sind wir es. | Real belegt: Rat trat dem Klimaentscheid am 21.12.2021 bei, Ziel klimaneutral 2030, Klimaschutzplan 8.6.2021 (05 Abschn. 1.3). Dass es erreicht wird, ist (c). Landkreis wollte das Ziel 2025 neu definieren (b). | AG, FC | Der Satz bleibt normativ, steht aber nur dann im Film, wenn die Auftraggeberin ihn will. Ratsbeschlüsse im Ratsinformationssystem prüfen (Host war gesperrt). |
 | B6 | Salzmuseum bis 2035 saniert, zwei Bauabschnitte. | Planung Laufzeit Juli 2026 bis Juli 2030, Fertigstellung 2035 plausibel, nicht belegt. | FC | Bei Verzug "wird saniert" statt "ist saniert". Das Drehbuch sagt in Szene 2 nur "will sanieren" (a). |
 | B7 | Kommunale Wärmeplanung (Pflicht bis 31.12.2026). Ratsentscheidung 19.6.2025 nicht bestätigt. Hitzeaktionsplan Bericht 6.5.2026, Inhalt unbekannt. | Beschlussstatus offen. | FC | Szene 6 nennt "Hitzeaktionsplan, Kühle Orte" als plant. Prüfen, ob beschlossen. |
 | B8 | Sperrwerk Ilmenau saniert 2020 bis 2023. | NLWKN, aus Suchauszug. | FC | Szene 5 sagt "wurde saniert". |
@@ -56,8 +56,8 @@ Hinweis: research/2035/00 wurde ohne Zugriff auf die Originaldokumente der Stadt
 | B11 | Gedanke, der Kran habe 2035 ein Kinder-Kranfest: reine Dramaturgie. | Entwurf. | AG | Streichen, falls der Denkmalschutz oder die Kranbetreiber nicht mit "bewegtem" Kran einverstanden wären. |
 | B12 | Rathausglockenspiel läuft zur zehnten Stunde. | Glockenspiel ist heute vorhanden (Porzellan, Lieder von J. A. P. Schulz). Spielzeiten und Melodie nicht geprüft. Jahr der Einführung (Regie nennt 1956) offen. | FC, TON | Szene 6 sagt "kam viel später", ohne Jahr. Zeitpunkt des Spiels und Lied prüfen. |
 | B13 | Pflaster in den Szenen: "Kopfsteinpflaster hat die Stadt behalten." | Leitplanke Denkmalschutz in research/2035/01. | FC | Keine. |
-| B14 | Fahrzeug: Kleinbus mit sechs bis acht Plätzen, rundum Glas. | Das Zukunftsbild zeigt einen hellblauen Kleinbus. Fahrgasträume sind eine Erfindung. | AG, MOD | Design mit Auftraggeberin klären. |
-| B15 | Dialoge der Passanten sind erfunden. Keine reale Person, keine reale Firma. Die Erwähnung "Bockelsberg" (Imker) ist ein Ortsname. | Keine Quelle nötig. | AG | Streichen, wenn Ortsnamen nicht gewünscht. |
+| B14 | Fahrzeug: Kleinbus, **silber-weiß mit blauem Lichtband, ohne Lenkrad** (research/2035/04-bus-design.md), sechs bis acht Plätze. | Vorlage der Auftraggeberin, Herkunft und Lizenz des Bildes offen. Das Zukunftsbild zeigt einen hellblauen Bus, dort anpassen. Servicesitz oder Gepäckplatz vorn offen. | AG, MOD | Entscheidung zum Platz vorn. Lizenz des Vorlagenbildes klären (nur interne Vorlage, nicht im Film). |
+| B15 | Dialoge der Passanten und alle Namen (Jule Harms, Soletakt, Pegelpost, Rollkontor, Mehrmarkt, Altbau-Sprechstunde, Zweitblick) sind erfunden. Keine reale Person, keine reale Firma. Die Erwähnung "Bockelsberg" (Imker) ist ein Ortsname. | Keine Quelle nötig. | AG | Streichen, wenn Ortsnamen nicht gewünscht. |
 
 ## C. Zukunftsbild und Rechte
 
@@ -73,10 +73,10 @@ Hinweis: research/2035/00 wurde ohne Zugriff auf die Originaldokumente der Stadt
 
 ## D. Entscheidungen der Auftraggeberin
 
-1. **Erzählerin 2035:** Lune (Busstimme) bestätigen oder tauschen.
-2. **Konflikt im Film:** Soll der Streit Handel gegen autoarm (Szene 3 und 6, 2035) erwähnt bleiben? Das Skript sagt ja, kurz.
+1. **Erzählerin 2035:** Entschieden durch Vorgabe der Auftraggeberin: Jule Harms (Studentin). Offen: Name, Alter, Startup-Name bestätigen (B3).
+2. **Konflikt im Film:** Erledigt durch die normative Erzählung (B4). Er erscheint nur noch als Rückblick (Ladenbesitzerin, Rentner).
 3. **Salzkorn, Niederrad, Kind mit Schiefertafel:** Rahmenmotive und Stimmung. Alle streichbar, ohne die Fakten zu ändern.
-4. **Länge:** Das Skript liegt bei etwa 9:20 (1890) und 9:35 (2035) ohne Abspann. Ziel war 8 bis 10 Minuten. Wenn ein Schnitt gewünscht ist, sind Szene 4 (Am Berge) und der Anfang von Szene 7 die ersten Kürzungskandidaten.
+4. **Länge:** Fahrten etwa 9:20 und 9:35 ohne Abspann. Gesamt mit Rahmen etwa 38 Minuten, in der Brille etwa 25 Minuten (H7). Ziel war 8 bis 10 Minuten je Fahrt. Wenn ein Schnitt gewünscht ist, sind Szene 4 (Am Berge) und der Anfang von Szene 7 die ersten Kürzungskandidaten.
 5. **Route Hafen zum Markt:** Brodbänken (wie Karte) oder Lüner Straße (wie Faktenblätter)? Im Skript steht Brodbänken.
 6. **Datum 1890:** Mittwoch, 27. August (wie Vorgabe) oder Samstag, 30. August.
 7. **Sprachfärbung:** Wie stark darf der Kutscher Platt sprechen? Im Skript zwei bis vier Wörter pro Szene. Ein Gegenlesen durch eine Platt-Sprecherin ist sinnvoll (die Wörter sind einfach gehalten und trotzdem zu prüfen).
@@ -88,7 +88,7 @@ Hinweis: research/2035/00 wurde ohne Zugriff auf die Originaldokumente der Stadt
 3. **Straßenbreite Katzenstraße:** vier bis sechs Meter (Schätzung, 00-route). Ein Landauer mit zwei Pferden passt, ein Bus von zwei Metern Breite ebenfalls. Wenden am Schulhaus nicht möglich.
 4. **Seiten Links und Rechts:** An mehreren Stationen aus Karte oder Hausnummern abgeleitet (A6, A12, A17). Nach dem Plan 1889 prüfen.
 5. **Ton-Marker:** Die Stundenschläge sind die Zeitanker. Sie müssen in beiden Fahrten zum gleichen Zeitpunkt (neun in Szene 3) kommen.
-6. **TTS und Sprecher:** Zahlen und Jahreszahlen sind im Text ausgeschrieben (siebzehnhundertzwanzig). Aussprache von "Hinnerk", "Lune" und der Platt-Wörter dem Agenten sprecher übergeben.
+6. **TTS und Sprecher:** Jule und Hinnerk werden von Darstellern gesprochen, nicht per TTS. Zahlen und Jahreszahlen sind im Text ausgeschrieben. Aussprache von "Hinnerk", "Soletakt" und der Platt-Wörter dem Agenten sprecher übergeben. Die Busansage (drei Kurzsätze) kann TTS sein.
 
 ## F. Bewusst nicht ins Drehbuch aufgenommen
 
@@ -107,3 +107,39 @@ Hinweis: research/2035/00 wurde ohne Zugriff auf die Originaldokumente der Stadt
 - **Flagge im Zukunftsbild:** Die Auftraggeberin hat bestätigt, dass es die **Lüneburger Flagge** ist. Für das Modell trotzdem Farben und Wappen nach der amtlichen Stadtflagge abbilden, nicht nach dem Bild abmalen.
 - **Datum 2035:** Mittwoch, 29. August 2035 ist nachgerechnet richtig (Wochentag).
 - **Feuerwache von Maske:** vom Faktencheck selbst nachgeprüft (Denkmalliste, F9), darf so bleiben.
+
+
+## H. Erlebnis vor Ort (neu in Version 2)
+
+| Nr. | Punkt | Stand | Wer | Folge |
+|---|---|---|---|---|
+| H1 | **Raumwahl Raum R:** Es braucht einen Raum im Utopia, in dem die Bank steht, der in B zum Klassenzimmer wird und in dem Teil D gedreht wird. Idealerweise ein bauzeitlicher Klassenraum von 1877/78 mit erhaltener Fassung, möglichst im Erdgeschoss, mindestens etwa 40 m². | Unbekannt. Der Untersuchungsbericht 2022 nennt Klassenräume als weitgehend erhalten, der Bericht liegt nicht im Repo. | AG, MOD | Ist der Raum nicht bauzeitlich, ist "dasselbe Zimmer" in B nicht wahr. Dann Text in B anpassen ("ein Zimmer wie dieses"). |
+| H2 | **Gruppengröße:** zwei bis vier Personen auf einer Bank, Kamera in der Bankmitte. | Vorschlag. Stereo-360° gilt für eine Kameraposition, alle sehen dieselbe Perspektive. | AG | Bei mehr Personen eine zweite Bank, aber nur eine Kameraposition pro Bank. |
+| H3 | **Alter und Kinder:** Mindestalter für die Brille (Herstellerangabe prüfen), Begleitpflicht, Einwilligung der Eltern. | Nicht geprüft. | AG | Eventuell Altersfreigabe, Kinderversion ohne Brille. |
+| H4 | **Barrierefreiheit:** Sitzen, Hören, Sehen, Brille mit Brille, Rollstuhl, Übelkeit. Gleitfahrten (C1, D4) sind kurz, gerade und ohne Drehung, um Übelkeit zu mindern. | Konzept ja, Test offen. | AG, PROD | Alternativen: Ruhepause an der Tür (D), Ablauf ohne Passthrough, Untertitel. |
+| H5 | **Zusage "Ich lese die Karten":** Jule sagt in G1, sie lese die Karten. | Das ist nur wahr, wenn jemand sie liest. | AG | Wenn nicht: Satz streichen. Alternative: "Die Karten bleiben an der Wand." |
+| H6 | **Faltblatt oder QR mit der Liste geplant, diskutiert, ausgedacht:** Weil Jule 2035 normativ erzählt, muss die Kennzeichnung hier stehen. Die Liste folgt den Status-Zeilen in 02. | Noch nicht geschrieben. | Regie | Ohne Faltblatt trägt allein die Moderation in A2 und G3 die Ehrlichkeit. |
+| H7 | **Durchsatz:** 38 Minuten plus Auf- und Abbau, Slot 50 Minuten. In der Brille etwa 25 Minuten. | Konzept, nicht getestet. | AG, PROD | Wenn zu lang: Szene E4 und Teile von C4 kürzen (siehe D4). |
+| H8 | **Optionale Sinne:** Duft (Kreide, Bohnerwachs), echter Salzkristall auf der Bank, leichte Vibration der Bank. | Idee. Hygiene und Haptik offen. | AG | Streichbar. |
+| H9 | **Passthrough-Technik:** Der Übergang echter Raum zu Scan zu Film (B) und zurück (F) braucht einen Echtzeit-Player mit Passthrough. | Hardwareabhängig (Brille, SDK). | PROD | Ersatz: Weiß-Überblendung statt Passthrough. |
+| H10 | **Gleiche Bank:** Eine Bank für Schulbank, Kutschbank, Foyer-Bank, Busbank. Sitzhöhe und Position müssen in allen Drehs und im Scan passen. | Plan. | PROD | Sitzhöhe vor dem ersten Dreh festlegen. |
+| H11 | **Kinder und Ferien:** B zeigt keine Kinder (nur Lehrkraft, Stimmen), C1 und C7 zeigen Kinder am Portal. A3 (Ferien) gilt weiter. | Ferien am 27.8.1890 unklar. | FC | Siehe A3. |
+| H12 | **"Zentrum für Realutopien":** steht in konzept/erlebnis.md, nicht in einer belegten Quelle dieses Repos. | Die Moderation sagt es in A2 und G4. | AG | Bestätigen oder streichen. |
+| H13 | **Pferde:** Gespann und Dragoner (D10, D11). Variante 1 oder 2? Tierschutz, Versicherung. | offen | PROD | Entscheidung nach Testdreh. |
+| H14 | **Drehgenehmigungen:** Drohne in der Altstadt, Straße am Mittwoch (Markt), Denkmalschutz im Haus, Persönlichkeitsrechte der Passanten. | nicht geklärt | PROD, AG | Termine verschieben, falls Genehmigung fehlt. |
+
+## I. Normative Zukunft und Erzählfigur (neu in Version 2)
+
+Vorgabe der Auftraggeberin (13.12.2026): 2035 wird normativ erzählt. Kennzeichnung (a), (b), (c) nur intern in den Zeilen "Status 2035". Grundlage: research/2035/05-normative-zukunft.md.
+
+| Nr. | Punkt | Stand | Wer | Folge |
+|---|---|---|---|---|
+| I1 | **GermanZero:** Der Maßnahmenkatalog ist in 05 nicht belegt (germanzero.de war gesperrt, Tabelle 1.2 ist nur Arbeitsliste). | Der Name fällt nicht im gesprochenen Text. Maßnahmen erscheinen als Selbstverständlichkeit (Wärme aus Abwasser, Schatten, Schwammstadt, Antrag in Minuten). Belegt: Klimaentscheid, Rat 21.12.2021, Ziel 2030. | FC | Wenn der Katalog belegt ist, können einzelne Maßnahmen konkreter erzählt werden. Der Name GermanZero nur nach Freigabe. |
+| I2 | **Studiengang:** Regie-Entscheidung B.Sc. Artificial Intelligence and Data Science (Leuphana, sechs Semester, Unterrichtssprache Englisch laut Suchauszug). | Studiengang real, Details über Auszug. Startup mit KI und Nachhaltigkeit ist (c). | FC | Abschlussgrad und Studieninhalte auf leuphana.de prüfen. Der Satz "Ich studiere KI" bleibt allgemein. |
+| I3 | **Präzedenzfälle:** Hochwasser Februar 2029 (E5), Hitzewoche Juli 2031 (E6), Starkregen August 2032 (E3). Alle erfunden, ohne Opferzahlen. | (c), 05 Abschn. 4.3. | AG | Müssen im Faltblatt als erfunden stehen. Kein Hinweis auf reale Katastrophen im Text. |
+| I4 | **Denkmalschutz:** Real § 7 NDSchG (Niedersachsen 2022): Genehmigung für Solar im Regelfall, wenn umkehrbar. Lüneburger Altstadt-Regel nicht belegt. | Der Film zeigt Solar nur auf Hof- und Rückdächern, nicht an den Giebeln. | FC | Anfrage Untere Denkmalschutzbehörde. |
+| I5 | **KI:** keine belegte Smart-City- oder autonome Busplanung für Lüneburg (nächstes Beispiel: albus, Region Hannover). | Alles (c). Jule erklärt KI nicht und wirbt nicht. | AG | Hinweis im Faltblatt. |
+| I6 | **Niemand staunt:** Die Kind-Zeile "Der Bus hat kein Lenkrad!" ist gestrichen. Passanten zeigen keine Verwunderung über 2035. | erledigt | | Beim Dreh den Darstellern mitgeben. |
+| I7 | **Normativer Ton und Glaubwürdigkeit:** Ohne Kennzeichnung im Text können Gäste Erfindung für Plan halten. | Gegenmaßnahmen: A2, Texttafel in D, Abspann, Faltblatt, G3. | AG | Entscheidung, ob das reicht. |
+| I8 | **Platzhalter:** Keiner mehr im Text. Alle früheren [GZ-DETAIL] und [STUDIENGANG] sind ersetzt. | erledigt | | Nur [NAME] des Gastgebers in A1 bleibt. |
+| I9 | **Bus-Ansage:** Drei Kurzsätze ("Nächster Halt: Saline.", "Bitte festhalten.", "Tür öffnet."). | Vorschlag. | AG | Streichbar, dann nur Töne. |
