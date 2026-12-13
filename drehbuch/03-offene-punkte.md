@@ -124,7 +124,7 @@ Hinweis: research/2035/00 wurde ohne Zugriff auf die Originaldokumente der Stadt
 | H9 | **Passthrough-Technik:** Der Übergang echter Raum zu Scan zu Film (B) und zurück (F) braucht einen Echtzeit-Player mit Passthrough. | Hardwareabhängig (Brille, SDK). | PROD | Ersatz: Weiß-Überblendung statt Passthrough. |
 | H10 | **Gleiche Bank:** Eine Bank für Schulbank, Kutschbank, Foyer-Bank, Busbank. Sitzhöhe und Position müssen in allen Drehs und im Scan passen. | Plan. | PROD | Sitzhöhe vor dem ersten Dreh festlegen. |
 | H11 | **Kinder und Ferien:** B zeigt keine Kinder (nur Lehrkraft, Stimmen), C1 und C7 zeigen Kinder am Portal. A3 (Ferien) gilt weiter. | Ferien am 27.8.1890 unklar. | FC | Siehe A3. |
-| H12 | **"Zentrum für Realutopien":** steht in konzept/erlebnis.md, nicht in einer belegten Quelle dieses Repos. | Die Moderation sagt es in A2 und G4. | AG | Bestätigen oder streichen. |
+| H12 | **"Zentrum für Realutopien":** geklärt (Auftraggeberin, 13.12.2026). Das ist **Reinventing Society aus Berlin**, die Urheber des Zukunftsbilds "Lüneburg 2045", nicht ein Name des Utopia. In A2 und G4 gestrichen; Namensnennung im Abspann angepasst. | erledigt | AG | |
 | H13 | **Pferde:** Gespann und Dragoner (D10, D11). Variante 1 oder 2? Tierschutz, Versicherung. | offen | PROD | Entscheidung nach Testdreh. |
 | H14 | **Drehgenehmigungen:** Drohne in der Altstadt, Straße am Mittwoch (Markt), Denkmalschutz im Haus, Persönlichkeitsrechte der Passanten. | nicht geklärt | PROD, AG | Termine verschieben, falls Genehmigung fehlt. |
 

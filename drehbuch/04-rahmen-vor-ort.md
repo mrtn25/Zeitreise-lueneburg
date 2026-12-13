@@ -33,13 +33,13 @@ Und jetzt zwei Minuten zu Lüneburg."
 "Lüneburg ist durch Salz reich geworden. Die Saline hat mitten in der Stadt gesiedet, bis neunzehnhundertachtzig.
 Heute ist die Altstadt fast noch so, wie sie war. Backsteingiebel, Kopfsteinpflaster, ein schiefer Kirchturm.
 Und dieses Haus? Gebaut wurde es achtzehnhundertsiebenundsiebzig und achtundsiebzig als Schulbau. Der Stadtbaumeister hieß Maske. Vorher stand hier ein alter Stall.
-Später war es ein Jugendzentrum. Seit zweitausenddreiundzwanzig ist es das Utopia. Ein Ort für Gründerinnen und Gründer, die etwas Soziales oder Nachhaltiges bauen. Und ein Zentrum für Realutopien.
+Später war es ein Jugendzentrum. Seit zweitausenddreiundzwanzig ist es das Utopia. Ein Ort für Gründerinnen und Gründer, die etwas Soziales oder Nachhaltiges bauen.
 Der Raum, in dem Sie sitzen, gehört zum alten Schulhaus. Gleich sehen Sie ihn noch einmal. Wie er vor über hundert Jahren war.
 Zwei Hinweise vorab.
 Die Fahrt achtzehnhundertneunzig folgt den Quellen. Die Gespräche der Menschen sind erfunden.
 Die Fahrt zweitausendfünfunddreißig ist eine Vision. Sie folgt Plänen der Stadt und eigenen Ideen. In dieser Vision ist vieles selbstverständlich, worüber wir heute noch streiten. Darüber sprechen wir hinterher."
 
-*(Prüfen vor Inbetriebnahme: "Zentrum für Realutopien" und "seit 2023" mit dem Utopia abstimmen, siehe 03-offene-punkte.md. Der Satz "später ein Jugendzentrum" ohne Jahre, weil die Quellen abweichen.)*
+*(Prüfen vor Inbetriebnahme: "seit 2023" mit dem Utopia abstimmen, siehe 03-offene-punkte.md. Der Satz "später ein Jugendzentrum" ohne Jahre, weil die Quellen abweichen.)*
 
 ### A3 Videobotschaft von Jule (Bildschirm oder Wand, etwa 75 Sekunden, etwa 170 Wörter)
 
@@ -290,7 +290,7 @@ Drei Fragen, jede höchstens 40 Sekunden:
 ### G4 Abschluss (etwa 60 Sekunden)
 
 "Danke fürs Mitfahren. Die Karten bleiben an der Wand.
-Das Utopia ist ein Gründungszentrum und ein Zentrum für Realutopien. Wer aus einer Karte mehr machen will, spricht uns an. Auf dem Faltblatt steht, wie.
+Das Utopia ist ein Gründungszentrum für soziale und nachhaltige Ideen. Wer aus einer Karte mehr machen will, spricht uns an. Auf dem Faltblatt steht, wie.
 Und dort steht auch, was von dem, was Sie gesehen haben, geplant ist, was diskutiert wird und was wir uns ausgedacht haben.
 Auf Wiedersehen, und gute Ideen."
 

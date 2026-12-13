@@ -12,7 +12,7 @@ Stand 13.12.2026 (Regie, nach Vorgabe der Auftraggeberin). Ziel: keine einzelne 
 | D Sprung nach 2035 | VR | Zurück am Haus. Die Tür öffnet sich ins **Utopia 2035**: Menschen gründen, brainstormen, bauen Prototypen, Startups an Tischen und Wänden voller Ideen. Hier trifft man die **Erzählfigur aus 2035 persönlich**. Sie nimmt einen mit in den autonomen Bus. | 2–3 min |
 | E Fahrt 2035 | VR | Dieselbe Runde im Bus, die Erzählfigur sitzt mit im Bus und erzählt (Drehbuch 02). Am Sande wird das Zukunftsbild lebendig. | ca. 9 min |
 | F Rückkehr | VR → echter Raum | Der Bus hält am Utopia, man geht hinein, das Bild wird wieder zum echten Raum von heute. Brille ab. | 1 min |
-| G Nachklang | echter Raum | Frage der Erzählfigur: "Was würdest du hier bauen?" Ideenwand, Karten, Bezug zu Utopia als Gründungszentrum und Zentrum für Realutopien. | 5–10 min |
+| G Nachklang | echter Raum | Frage der Erzählfigur: "Was würdest du hier bauen?" Ideenwand, Karten, Bezug zu Utopia als Gründungszentrum. Das Zukunftsbild "Lüneburg 2045" stammt von Reinventing Society (Zentrum für Realutopien, Berlin) und Render Vision. | 5–10 min |
 
 Sitzmöbel im echten Raum: eine Bank, die zugleich Kutschbank und Busbank ist (gleiche Sitzhöhe in beiden Fahrten), eventuell mit leichter Bewegung oder Vibration. Ton über Kopfhörer, räumlich (Ambisonics).
 
