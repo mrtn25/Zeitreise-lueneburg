@@ -1,0 +1,40 @@
+# AUTONOMER KLEINBUS 2035 (Fahrt 2035). Meter, Z-up. Vorne = +x, Tuerseite = -y, Ursprung Mitte am Boden.
+# Vorlage: assets/referenz/zukunft/bus-2035_vorlage_auftraggeberin.png, Notiz research/2035/04-bus-design.md. Alle Formen [S] Schaetzung.
+# Masse [S]: 5,0 x 2,1 x 2,6 m. Kein Lenkrad, kein Fahrersitz: vorne freier Platz fuer Kinderwagen/Gepaeck.
+def rbox(l, w, h, zb, r1, r2) = box(l, w, h, at=(0, 0, zb + h / 2)) | bevel(vertical, r1, segs=5) | bevel(top_rim, r2, segs=4) | bevel(bottom_rim, 0.12, segs=2)
+_out  = rbox(5.0, 2.1, 2.35, 0.25, 0.55, 0.40)
+_outp = rbox(5.04, 2.14, 2.37, 0.25, 0.57, 0.42)
+_ing  = rbox(4.93, 2.03, 2.28, 0.28, 0.50, 0.36)
+_inw  = rbox(4.86, 1.96, 2.21, 0.32, 0.46, 0.33)
+# Oeffnungen (jede Box ist ein Fenster). Seitenfenster durchgehend in y, damit beide Seiten gleich sind.
+_wsr = box(0.75, 3.0, 1.3, at=(-1.83, 0, 1.65))
+_wsr2 = box(0.72, 3.0, 1.3, at=(-0.96, 0, 1.65))
+_wsf = box(1.0, 3.0, 1.3, at=(1.65, 0, 1.65))
+_front = box(0.7, 1.6, 1.4, at=(2.45, 0, 1.55))
+_frdach = box(0.9, 1.5, 0.7, at=(2.0, 0, 2.55))
+_heck = box(0.5, 1.4, 1.0, at=(-2.45, 0, 1.6))
+_dach = box(2.6, 0.9, 0.7, at=(-0.2, 0, 2.55))
+# Rahmenbereiche: Oeffnungen etwas vergroessert
+_ex = [box(0.87, 3.0, 1.42, at=(-1.83, 0, 1.65)), box(0.84, 3.0, 1.42, at=(-0.96, 0, 1.65)), box(1.12, 3.0, 1.42, at=(1.65, 0, 1.65)), box(1.62, 1.2, 1.97, at=(0.38, -0.9, 1.24)), box(0.82, 1.72, 1.52, at=(2.45, 0, 1.55)), box(1.02, 1.62, 0.82, at=(2.0, 0, 2.55)), box(0.62, 1.52, 1.12, at=(-2.45, 0, 1.6)), box(2.72, 1.02, 0.82, at=(-0.2, 0, 2.55))]
+_t1 = box(0.58, 1.2, 1.82, at=(0.0, -0.9, 1.24))
+_t2 = box(0.58, 1.2, 1.82, at=(0.76, -0.9, 1.24))
+_offen2 = [_wsr, _wsr2, _wsf, _t1, _t2, _front, _frdach, _heck, _dach]
+# KAROSSERIE: Schale mit Oeffnungen (Tuer nur auf der -y-Seite, Radkaesten)
+karosserie = (_out | cut(_ing)) | cut(_offen2) | cut(cyl(0.40, 0.4, axis=y, at=[(1.6, -0.95, 0.33), (1.6, 0.95, 0.33), (-1.6, -0.95, 0.33), (-1.6, 0.95, 0.33)])) | mat("karosserie_silber_weiss", color=(0.86, 0.88, 0.90), metallic=0.6, roughness=0.25)
+# GLAS: dichte Haut innerhalb der Oeffnungen
+glas = ((_out | cut(_inw)) | intersect(_offen2)) | mat("glas_getoent", color=(0.12, 0.17, 0.22), roughness=0.05, alpha=0.35, transmission=0.8)
+# RAHMEN: dunkle Einfassung (leicht erhabene Haut um die Oeffnungen)
+rahmen = ((_outp | cut(_out)) | intersect(_ex)) | cut(_offen2) | mat("rahmen_dunkel", color=(0.05, 0.06, 0.07), metallic=0.3, roughness=0.4)
+# LICHTBAND: blauer Rahmen um die Front und das Heck, Stossleiste, Leuchtpunkt
+def band(s) = (_outp | cut(_out)) | intersect([box(0.7, 1.95, 1.55, at=(s * 2.45, 0, 1.55)) | cut(box(0.7, 1.75, 1.40, at=(s * 2.45, 0, 1.55))), box(0.7, 1.6, 0.1, at=(s * 2.45, 0, 0.6))])
+_dot = cyl(0.06, 0.04, axis=x, at=(2.49, 0, 0.73))
+lichtband = union([band(1), band(-1), _dot]) | mat("emissive blau", color=(0.2, 0.5, 1.0), emissive=(0.2, 0.5, 1.0), emissive_strength=6.0, roughness=0.3)
+# RAEDER klein, tief in der Karosserie
+_rp = [(1.6, -0.9, 0.33), (1.6, 0.9, 0.33), (-1.6, -0.9, 0.33), (-1.6, 0.9, 0.33)]
+raeder = cyl(0.33, 0.24, axis=y, segs=32, at=_rp) | mat("reifen_schwarz", color=(0.04, 0.04, 0.05), roughness=0.85)
+radkappen = cyl(0.21, 0.26, axis=y, segs=24, at=[(1.6, -0.9, 0.33), (1.6, 0.9, 0.33), (-1.6, -0.9, 0.33), (-1.6, 0.9, 0.33)]) | mat("radkappe_hell", color=(0.9, 0.92, 0.95), metallic=0.5, roughness=0.3)
+# BODEN
+boden = box(4.7, 1.5, 0.06, at=(0, 0, 0.35)) | mat("boden_filz_grau", color=(0.35, 0.37, 0.40), roughness=0.9)
+# SITZE: 7 Sitze, nichts vorne (x > 1.3 frei)
+def sitz(x, y, d) = union([box(0.5, 0.45, 0.07, at=(x, y, 0.88)), box(0.4, 0.4, 0.45, at=(x, y, 0.62)) , box(0.5, 0.08, 0.5, at=(x, y + d * 0.2, 1.17)) ])
+sitze = union([sitz(-2.0, 0.72, 1), sitz(-1.4, 0.72, 1), sitz(-0.8, 0.72, 1), sitz(-0.2, 0.72, 1), sitz(0.4, 0.72, 1), sitz(-2.0, -0.72, -1), sitz(-1.4, -0.72, -1)]) | mat("sitz_grau_blau", color=(0.35, 0.45, 0.70), roughness=0.8)

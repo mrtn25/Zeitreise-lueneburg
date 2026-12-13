@@ -1,0 +1,4 @@
+# INFO-STELE der Haltestelle 2035. Meter, Z-up, Ursprung Mitte am Boden, Bildschirm zeigt nach +x. [S] Masse ca. 0,6 x 0,3 x 2,4 m.
+# Vorlage: assets/referenz/zukunft/bus-2035_vorlage_auftraggeberin.png (dunkle Stele mit Bildschirm und Liniennummer).
+stele = box(0.3, 0.6, 2.4, at=(0, 0, 1.2)) | bevel(vertical, 0.04, segs=2) | cut(box(0.03, 0.46, 1.25, at=(0.15, 0, 1.15))) | mat("stele_dunkel", color=(0.07, 0.08, 0.10), metallic=0.4, roughness=0.45)
+stele_bildschirm = box(0.024, 0.45, 1.24, at=(0.152, 0, 1.15)) | mat("bildschirm_emissive", color=(0.05, 0.15, 0.25), emissive=(0.25, 0.6, 1.0), emissive_strength=2.5, roughness=0.15)
