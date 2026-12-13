@@ -6,7 +6,7 @@ Stand: 13.12.2026, Agent drehbuch, Version 2. Diese Datei enthält alles, was im
 
 **Normative Haltung 2035:** Wie in 02. Jule sagt in D, F und G nicht "geplant" oder "ausgedacht". Die Ehrlichkeit trägt die Moderation in A und G (Text unten), die Texttafel zu Beginn von D und der Abspann.
 
-**Sprecherin und Sprecher:** Gastgeber (live) = Mitarbeitende des Utopia. Jule Harms = Darstellerin (22, Studentin B.Sc. Artificial Intelligence and Data Science an der Leuphana, Startup Soletakt, Steckbrief in 00-konzept.md).
+**Sprecherin und Sprecher:** Gastgeber (live) = Mitarbeitende des Utopia. Jule Harms = Darstellerin (22, Studentin B.Sc. Transformation & KI an der Leuphana, Startup Soletakt, Steckbrief in 00-konzept.md).
 
 ---
 
@@ -46,9 +46,9 @@ Die Fahrt zweitausendfünfunddreißig ist eine Vision. Sie folgt Plänen der Sta
 Bild: Jule sitzt im selben Raum R, aber 2035. Gleiche Fensterlinie, gleiche Tür. Hinter ihr Teams an Tischen, unscharf, eine Werkbank. Sie schaut direkt in die Kamera, spricht ruhig, lächelt kurz. Keine Effekte, kein Rauschen, kein Hologramm: ein normaler Videoanruf.
 
 "Moin. Ich bin Jule.
-Ich studiere an der Leuphana, KI und Datenwissenschaft. Und ich arbeite hier im Haus. Ihr kennt es als Utopia.
+Ich studiere an der Leuphana, Transformation und KI. Rechnen und Programmieren macht die KI. Ich lerne, was wir mit ihr bauen sollten. Und mit wem. Und ich arbeite hier im Haus. Ihr kennt es als Utopia.
 Bei uns ist es zweitausendfünfunddreißig.
-Ich weiß, wie das klingt. Fragt mich nicht, wie das geht. Ich studiere KI, keine Zeitreisen.
+Ich weiß, wie das klingt. Fragt mich nicht, wie das geht. Ich studiere Transformation, keine Zeitreisen.
 Neue Teams bekommen bei uns am ersten Tag die Stadt gezeigt, in der sie bauen werden. Das ist meine Aufgabe. Heute seid ihr dran.
 Vorher schicke ich euch noch kurz zurück. Dieses Haus war mal eine Schule. Im Jahr achtzehnhundertneunzig stand vor der Tür eine Kutsche. Der Kutscher fährt eine Runde durch die Stadt.
 Dieselbe Runde zeige ich euch danach. Nur mit Bus.
@@ -148,7 +148,7 @@ Hinnerk wartet unten. Geht ruhig."
 
 | Team | Thema | Prototyp am Tisch | Bezug zu Lüneburg |
 |---|---|---|---|
-| **Soletakt** (Jule und zwei Kommiliton:innen, Studienprojekt im B.Sc. AI and Data Science) | KI steuert Wärmenetz und Speicher der Altstadt | Glaszylinder-Modell eines Sole-Wärmespeichers mit Rohren, Bildschirm mit der Wärmekurve der Altstadt, ein Modell der Altstadt aus Pappe mit LEDs für die Heizzonen | Salz und Sole, Wärmewende in der Altstadt, Station Saline (E2) |
+| **Soletakt** (Jule und zwei Kommiliton:innen, Studienprojekt im B.Sc. Transformation & KI) | KI steuert Wärmenetz und Speicher der Altstadt | Glaszylinder-Modell eines Sole-Wärmespeichers mit Rohren, Bildschirm mit der Wärmekurve der Altstadt, ein Modell der Altstadt aus Pappe mit LEDs für die Heizzonen | Salz und Sole, Wärmewende in der Altstadt, Station Saline (E2) |
 | **Pegelpost** (3 Personen) | Messboje und KI-Warnung für die Ilmenau, auf jedes Handy | eine gelbe Boje im Wassereimer, Lötkolben, Platinen, Laptop mit Pegelkurve | Wasser, Wasserviertel, Hafen (E5) |
 | **Rollkontor** (3 Personen) | Modulare Lastenrad-Anhänger für die Altstadt, KI plant die Touren | Holzmodell eines Anhängers im Maßstab 1:2 mit Kisten, ein Rad auf der Rolle | Rad, Handel, Am Berge (E4) |
 | **Mehrmarkt** (2 Personen) | Mehrwegkisten für den Wochenmarkt, jede Kiste meldet, wo sie war | gestapelte Holzkisten mit Chips, ein kleiner Zähler | Kreislauf, Markt (E6) |
@@ -181,7 +181,7 @@ Kommt."
 - **Mann am Hausassistent (zur Wand):** "Raum für zehn Uhr. Sechs Personen." **Assistent (ruhig, neutral):** "Raum eins ist frei."
 - **Tischlermeister (zu einem Studenten, zeigt auf das Foto):** "Das ist keine Fäule. Das ist Schmutz. Den Rahmen behalten wir."
 
-**Status 2035:** Utopia als Gründungszentrum für soziale und nachhaltige Unternehmen, über 500 m² Büro- und Coworking-Fläche, eröffnet 2023, Praxispartner der Leuphana: (R, 05 Abschn. 5.1). Alle sechs Teams und Prototypen: (c). KI als Werkzeug im Alltag der Teams, Hausassistent: (c). Jules Studiengang B.Sc. Artificial Intelligence and Data Science an der Leuphana: (R, Studiengang existiert, sechs Semester, laut Suchauszug). Soletakt, Wärmenetz und Speicher in der Altstadt: (c). Das Zukunftsbild "Lüneburg 2045" ist hier nicht Vorlage.
+**Status 2035:** Utopia als Gründungszentrum für soziale und nachhaltige Unternehmen, über 500 m² Büro- und Coworking-Fläche, eröffnet 2023, Praxispartner der Leuphana: (R, 05 Abschn. 5.1). Alle sechs Teams und Prototypen: (c). KI als Werkzeug im Alltag der Teams, Hausassistent: (c). Jules Studiengang B.Sc. Transformation & KI: (c), erfunden für 2035, aufgebaut auf realen Leuphana-Angeboten (Nachhaltigkeitswissenschaft, KI). Soletakt, Wärmenetz und Speicher in der Altstadt: (c). Das Zukunftsbild "Lüneburg 2045" ist hier nicht Vorlage.
 
 **Geräusche:** Gedämpfte Stimmen, Tastaturklappern, ein Lötkolben, Kisten auf Holz, Stift auf Papier, die Kaffeemaschine, leise Musik aus einem Lautsprecher, Schritte auf Dielen (derselbe Dielenklang wie in B). Durch die offene Tür Fahrradklingeln, Vögel. Die Klänge sind hell und trocken, deutlich anders als B. Kein Rauschen, keine Zukunftsklänge.
 

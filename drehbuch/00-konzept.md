@@ -79,12 +79,12 @@ Dauer etwa 38 Minuten. In der Brille sind es etwa 25 Minuten (B bis F). Pro Durc
 |---|---|
 | Name | **Jule Harms** (Arbeitsname, vor Veröffentlichung auf Namensgleichheit mit realen Personen prüfen) |
 | Alter | 22, im fünften Semester (Start Wintersemester 2032/33), im August 2035 kurz vor dem sechsten und letzten Semester |
-| Beruf | **Studentin der Leuphana Universität Lüneburg**, **B.Sc. Artificial Intelligence and Data Science** (heute real, sechs Semester). Im Utopia gründet sie mit zwei Kommiliton:innen das Startup **Soletakt**, ursprünglich ein Studienprojekt im Major. Nebenher macht sie im Utopia die "Willkommensfahrt" für neue Teams. |
+| Beruf | **Studentin der Leuphana Universität Lüneburg**, **B.Sc. Transformation & KI** (Studiengang 2035, erfunden (c); aufgebaut auf heute realen Leuphana-Angeboten: Major Nachhaltigkeitswissenschaft, Minor KI). Kern: Mit KI-Werkzeugen gesellschaftliche Umbauten gestalten, Fragen stellen, abwägen, mit Menschen umsetzen; die technische Datenarbeit macht weitgehend die KI. Im Utopia gründet sie mit zwei Kommiliton:innen das Startup **Soletakt**, ursprünglich ein Studienprojekt im Major. Nebenher macht sie im Utopia die "Willkommensfahrt" für neue Teams. |
 | Thema ihres Startups | KI und Nachhaltigkeit für Lüneburg: **Soletakt** steuert mit KI das Wärmenetz und die Speicher in der Altstadt, damit Wärme dann gespeichert und abgegeben wird, wenn Sonne, Wind und Abwasserwärme reichlich da sind. Im Haus hängt ein Bildschirm mit der Wärmekurve der Altstadt. Salz und Sole sind ihr Rohstoff und ihr Heimvorteil. |
 | Herkunft | In Lüneburg aufgewachsen, nicht weit von der Ilmenau. Hochdeutsch, norddeutsch trocken, "Moin" ja, kein Platt. |
 | Wo sie ist | Sie arbeitet, lernt und gründet im Haus Katzenstraße 1a. Es ist für sie ganz normal, dort zu sein. |
 | Warum sie die Fahrt macht | Neue Teams im Utopia bekommen am ersten Tag die Runde durch die Stadt gezeigt, in der sie bauen werden. Die Fahrgäste sind für sie Gäste von früher, die zu Besuch kommen. |
-| Wie sie von 1890 weiß | Sie weiß, dass ihre Gäste zuerst eine Runde im Jahr 1890 gedreht haben, dasselbe Haus, dieselbe Strecke. Wie das geht, erklärt sie nicht. Ein trockener Satz genügt ("Fragt mich nicht, wie das geht. Ich studiere KI, keine Zeitreisen."). Keine Pseudowissenschaft. |
+| Wie sie von 1890 weiß | Sie weiß, dass ihre Gäste zuerst eine Runde im Jahr 1890 gedreht haben, dasselbe Haus, dieselbe Strecke. Wie das geht, erklärt sie nicht. Ein trockener Satz genügt ("Fragt mich nicht, wie das geht. Ich studiere Transformation, keine Zeitreisen."). Keine Pseudowissenschaft. |
 | Typische Details | Arbeitsjacke oder Hoodie, feste Schuhe, Kopfhörer um den Hals, Notizbuch und Stift, ein Tablet in der Tasche. Pflaster am Daumen vom Löten am Prototyp. Kein Science-Fiction-Kostüm. |
 | Besetzung | Darstellerin etwa 21 bis 27 Jahre, norddeutsch neutral, ruhige Stimme, Hände, die zu Handwerk passen. Bevorzugt aus der Region. |
 
