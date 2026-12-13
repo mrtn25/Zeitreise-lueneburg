@@ -6,7 +6,8 @@
 - **Tag:** ein Markttag mit Markt Am Sande und auf dem Marktplatz vor dem Rathaus. Lebhafte Markt-Szene, ruhigere Abschnitte davor und danach.
 - **Start (verbindlich, beide Fahrten):** das Gebäude **Katzenstraße 1a** (alte Musikschule, heute Utopia Lüneburg). Man tritt aus diesem Gebäude und ist in der anderen Zeit, um 1800 oder 2035. Das gilt auch fürs Drehbuch.
 - **Route (Entwurf, karte/):** Utopia, Katzenstraße 1a → Große Bäckerstraße → Markt/Rathaus → An den Brodbänken → Hafen (Stintmarkt, Alter Kran, Kaufhaus) → Am Berge → St. Johannis/Am Sande → Grapengießerstraße → Salzstraße → Saline. Ca. 2,0 km. Wird von der Recherche 1800 geprüft.
-- **2035:** Ein Bild von Am Sande aus dem Utopia / Zentrum für Realutopien soll in der 2035-Fahrt lebendig werden (Bild steht noch aus).
+- **Zukunftsfahrt:** Man fährt nicht Kutsche, sondern in einem **futuristischen autonomen Bus**. Die Stadt ist **sehr fahrradfreundlich**: Radspuren, viele Radfahrende, kaum Autos.
+- **Zukunftsbild:** "Lüneburg 2045" (Reinventing Society & Render Vision, CC BY-NC-SA 4.0) soll Am Sande lebendig werden. Analyse: research/2035/03-zukunftsbild-am-sande.md. Offen: Jahr 2035 oder 2045, Route als Runde ab/bis Utopia mit Blick nach Osten über Am Sande.
 - **Frühere Stände:** 1891 (research/1891/) und 1590 (research/1590/, mit Faktencheck; drehbuch/ und figuren/ dort nur angefangen) bleiben als Archiv. Die Bauten-Recherche 1590 hilft weiter, weil die gotischen Giebelhäuser um 1800 noch stehen.
 
 ## Agent-Team und Modelle

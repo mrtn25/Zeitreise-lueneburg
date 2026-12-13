@@ -29,6 +29,11 @@ Vorlage: `assets/referenz/zukunft/am-sande_2045_reinventing-society_render-visio
 - **Roboter:** Lieferroboter rollen über das Pflaster.
 - **Ton:** Vögel, Wasser, Fahrradklingeln, Stimmen und Geschirr, leises Surren des Busses, Glocken von St. Johannis (audio/quellen-1590.md enthält Einträge für 2035).
 
+## Fahrzeug (Entscheidung)
+
+- Man fährt im **futuristischen autonomen Bus** (wie der Bus im Bild), keine Kutsche, keine Rikscha.
+- Die Stadt ist sehr fahrradfreundlich: grüne Radspuren, viele Radfahrende und Lastenräder, die den Bus begleiten und überholen.
+
 ## Offen
 
 - Das Bild heißt **"Lüneburg 2045"**, die Fahrt ist bisher als 2035 geplant. Entscheidung offen.
