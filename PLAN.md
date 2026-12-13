@@ -3,8 +3,15 @@
 ## Entscheidungen
 
 - **Zeit:** um 1590 (ca. 1587–1596), Spätblüte der Salz- und Hansestadt. Begründung: research/jahreswahl.md. 1891 bleibt als Recherche-Archiv in research/1891/.
-- **Tag:** ein normaler Sonntag, 1590 wie 2035.
-- **Route:** Stadttor → Hafen/Kran/Kaufhaus → Am Sande/St. Johannis → Markt/Rathaus → Saline. Lage und Wege werden noch am historischen Stadtplan geprüft.
+- **Erzähljahr:** 1590. Alles, was später entstand, kommt nicht ins Bild (z. B. Ratsmühle 1597, Am Sande 30 und 52, Glocken ab 1600).
+- **Tag:** ein normaler Sonntag, 1590 wie 2035, im Spätsommer/Frühherbst. Die Saline siedet auch sonntags (Dauerbetrieb, laut Faktencheck mittel bis hoch sicher). Kran und Salzfuhren ruhen vermutlich, Markt ist geschlossen.
+- **Verbindliche Korrekturen aus dem Faktencheck** (research/1590/faktencheck.md):
+  1. Saline raucht und arbeitet auch sonntags.
+  2. Marienglocke von 1491 hängt 1590 in St. Lamberti (bei der Saline), nicht in St. Nicolai.
+  3. Im Lüneburger Hafen liegen Ewer und Kähne, keine Stecknitz-Prahme.
+  4. Marienkirche liegt westlich des Rathauses, das Herzogshaus nördlich.
+  5. Kran und Heringshaus stehen am Ostufer der Ilmenau, der Stintmarkt gegenüber am Westufer.
+- **Route:** Bardowicker Tor → Hafen (Kran, Heringshaus) → Markt/Rathaus → Am Sande/St. Johannis → Saline, ca. 3 km. Alternative zum Prüfen: Start am Lüner Tor direkt am Hafen.
 - **Wichtig:** Der heutige Alte Kran (1797), das Kaufhaus (1741–45), die Rathausfassade (1720) und der Turm von St. Nicolai (1869–95) gab es 1590 noch nicht. Vorgänger rekonstruieren.
 
 ## Agent-Team und Modelle
@@ -28,8 +35,8 @@ Grundregel: **Opus** für Planung und Aufsicht, **Sonnet** für Schreiben, Reche
 ## Phasen
 
 1. **Grundlagen** (erledigt): Recherche 1891 (Archiv), Recherche 2035, Sculta-Test, Jahreswahl
-1b. **Recherche 1590** (läuft): Stadt und Bauten, Menschen und Sonntag, Musik und Geräusche
-2. **Inhalt:** Faktencheck der Recherche → Drehbuch 1891 → Figurenbögen
+1b. **Recherche 1590** (erledigt, Faktencheck: bedingt freigegeben)
+2. **Inhalt** (läuft): Drehbuch 1590, Figuren 1590, Bausteine 1590 für den Prototyp Am Sande
 3. **Prototyp:** eine Minute Fahrt über Am Sande um 1590 als 360°-Video
 4. **Ausbau:** restliche Stationen, dann die Fahrt 2035
 5. **Feinschliff:** Ton, Erzähler, Test auf der Brille
