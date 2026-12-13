@@ -1,0 +1,339 @@
+# 05 – Normative Zukunft: Was 2035 selbstverständlich ist und wie es dazu kam
+
+Stand der Recherche: 13.12.2026. Agent recherche-2035.
+
+**Vorgabe:** Die Fahrt 2035 wird normativ erzählt. Die Erzählerin (Studentin der Leuphana) sagt nicht "es könnte", sondern "es ist". Diese Datei ist nur die interne Grundlage. Im Film wird nichts relativiert, hier wird alles sauber getrennt.
+
+**Status-Legende (intern, wie in 00 und 01):**
+- **(R)** real, heute belegt
+- **(a)** real geplant oder beschlossen
+- **(b)** umstritten oder nur gefordert
+- **(c)** Erfindung
+
+**Quellenlage und Grenzen:** Erreichbar waren Wikipedia, Websuche mit Auszügen, Landeszeitung (nur als Suchtreffer; Abruf der Artikel wurde mit 403 abgelehnt und nicht umgangen). **Gesperrt (DNS/Proxy):** germanzero.de, leuphana.de, buergerinfo.stadt.lueneburg.de, pv-magazine.de, solarserver.de. Darum stammen viele Angaben aus Suchauszügen und sind mit [Auszug] markiert. Vor dem Drehbuch im Faktencheck gegen das Original prüfen. Quellen stehen nummeriert am Ende [1]–[34].
+
+---
+
+## 1. GermanZero
+
+### 1.1 Was ist das?
+- (R) GermanZero ist ein gemeinnütziger Verein, entstanden im Herbst 2019 in Hamburg. Er arbeitet auf Bundesebene und über Kommunen (Netzwerk LocalZero). [1]
+- (R) Der **1,5-Grad-Klimaplan** (Dezember 2019) ist ein sektorübergreifender Maßnahmenkatalog. Er fordert unter anderem steigende CO2-Mindestpreise, Abbau klimaschädlicher Subventionen, Klimaschutz im Recht und **Klimaneutralität bis 2035**. [1]
+- (R) Das **1,5-Grad-Gesetzespaket** wurde am 28.2.2022 an die Bundestagsfraktionen übergeben: rund 230 Gesetzesmaßnahmen für Energie, Verkehr, Industrie, Gebäude, Landwirtschaft, CO2-Preis, internationalen Ausgleich. [1] Eine andere Quelle nennt 200 Maßnahmen in neun Sektoren. [2]
+- (R) Auf kommunaler Ebene sind das die **Klimaentscheide**: Bürgerbegehren für ein Klimaneutralitätsziel und einen Klima-Aktionsplan. Essen startete am 1.5.2020, Münster beschloss im August 2020 als erste Stadt einen Klimaentscheid im Rat. 25 Kommunen haben Klimaneutralität bis spätestens 2035 beschlossen. [1] [3]
+
+### 1.2 Maßnahmen für Kommunen nach Sektor
+**Lücke:** Der Maßnahmenkatalog für Kommunen steht auf germanzero.de (gesperrt). Ich konnte keine Primärquelle lesen. Belegt sind nur die Sektoren des Bundesplans (Energie, Industrie, Verkehr, Gebäude/Wärme, Landwirtschaft, Ausgleich) [2]. Das Umweltbundesamt beschreibt als Rahmen für Kommunen vier Einflussbereiche: "Verbrauchen & Vorbild", "Versorgen & Anbieten", "Regulieren & Planen", "Beraten & Motivieren". [4]
+
+Die folgende Liste ist deshalb **eine Arbeitsliste aus Allgemeinwissen, nicht quellenbelegt [ungeprüft]**. Sie ist nur als Prüfvorlage für den Faktencheck gedacht und darf nicht als "GermanZero fordert" ins Drehbuch.
+
+| Sektor | Typische kommunale Maßnahmen [ungeprüft] |
+|---|---|
+| Energie | Solarpflicht auf städtischen Dächern, PV auf allen geeigneten Dächern, Ökostrom für städtische Gebäude, Bürgerenergie |
+| Wärme | Kommunale Wärmeplanung, Ausbau und Dekarbonisierung von Wärmenetzen, Sanierungsberatung |
+| Verkehr | Ausbau Rad- und Fußverkehr, ÖPNV-Takt, weniger Parkraum, Tempo 30, Elektrobusse |
+| Gebäude | Sanierungsstandard für städtische Gebäude, klimagerechte Bebauungspläne, Förderprogramme |
+| Grün / Klimaanpassung | Bäume und Entsiegelung, Dach- und Fassadenbegrünung, Hitzeschutz, Regenwassermanagement |
+| Ernährung | Regionale, pflanzenbetonte Kost in städtischen Kantinen und Kitas, Märkte |
+| Verwaltung | Klimacheck für Beschlüsse, Klimaschutzmanagement, CO2-Bilanz und Monitoring, Klima-Haushalt |
+
+### 1.3 Lüneburg: Klimaentscheid und was daraus wurde
+- (R) Eine Gruppe **"Klimaentscheid Lüneburg"** (Teil der bundesweiten Bewegung, Wikipedia führt Lüneburg unter den neun Initiativen in Niedersachsen) hat ein Bürgerbegehren organisiert. Ob es eine eigene "GermanZero-Lokalgruppe" unter diesem Namen gibt, ist **nicht belegt**; die Rolle übernimmt offenbar der Klimaentscheid Lüneburg. [3] [5]
+- (R) Frage des Begehrens: Soll Lüneburg bis **2030 klimaneutral** werden und innerhalb von 12 Monaten einen Klima-Aktionsplan erarbeiten? Die Formulierung wurde geändert, nachdem das Rechtsamt die erste Fassung für unzulässig hielt. [5] [Auszug]
+- (R) Im **Oktober 2021** wurden mehr als **8000 Unterschriften** übergeben (nach anderer Angabe 8.085). [5] [Auszug]
+- (R) Der **Rat trat dem Bürgerbegehren am 21.12.2021 bei** (Vorlage VO/09819/21) und damit dem Ziel Klimaneutralität 2030. Ein Bürgerentscheid war dadurch nicht mehr nötig. [5] [6] [Auszug]
+- (R) Der **Klimaschutzplan** war schon am **8.6.2021** beschlossen worden (Ziel 2030). [6] [7]
+- (R) Später kritisierte die Initiative, es sei zu wenig passiert; die Verwaltung räumte ein, es müsse "wesentlich schneller" gehen. [5] [Auszug]
+- (R) Es gibt ein Online-Monitoring zum Klimaschutzplan mit Ampelsystem (Landeszeitung). [5] [Auszug]
+- (a/?) **Fortschreibung des Klimaschutzplans**: Beschlussvorlage vom 2.5.2024, Ausschuss 22.5.2024. Abstimmung nicht gesehen. [8] (aus 00, Q3)
+- (b) Der Landkreis wollte im März 2025 das Ziel "2030" neu definieren. Für die Stadt nicht belegt. (aus 00, Q2)
+
+### 1.4 Was die Stadt beschlossen hat (Überblick)
+| Punkt | Stand | Status | Quelle |
+|---|---|---|---|
+| Klimaneutralität 2030 | Rat 8.6.2021 und 21.12.2021 | (R) Beschluss; Erreichen offen | [5] [6] [7] |
+| Klimaschutzplan, Fortschreibung | Vorlage 2024 | (a), Ausgang offen | [8] |
+| Kommunale Wärmeplanung | Pflicht nach § 20 NKlimaG bis 31.12.2026; Ratsbeschluss 19.6.2025 laut späterer Vorlage | (R) laut Auszug | [9] |
+| Klimaanpassungskonzept | Abschlussveranstaltung 22.4.2025 | (a) | [10] |
+| NUMP (Mobilitätsplan bis 2040) | Ratsbeschluss 28.11.2024 | (R) | [11] |
+| PV-Freiflächenkonzept | Mai 2024 | (R) | [12] |
+| Förderung Dach-/Fassadenbegrünung | Ratsbeschluss 29.8.2019, Änderungen ab 1.1.2026 | (R) | [13] |
+
+### 1.5 Für die Erzählerin 2035 (c)
+Das Ziel 2030 war real beschlossen. Dass es erreicht wurde, ist **Erfindung**. Ehrlich und trotzdem normativ: "Wir wollten 2030 klimaneutral sein. Es hat drei Jahre länger gedauert. Seit 2033 sind wir es." (c)
+
+---
+
+## 2. Komplett erneuerbar: der plausible Weg zu 100 % bis 2035
+
+**Grundsatz für das Drehbuch:** 100 % erneuerbar gilt bilanziell für Strom und Wärme der Stadt (Strom auch aus dem Umland). Nicht behaupten: Autarkie.
+
+### 2.1 Was heute schon da ist oder geplant ist
+**Wärme**
+- (a) **Großwärmepumpe am Klärwerk**: Avacon Natur, AGL und Hansestadt. Rund **10,4 MW** Heizleistung, Quelle ist gereinigtes Abwasser mit 8 bis 12 °C. Soll bis zu **80 % des Wärmebedarfs im Fernwärmenetz Lüneburg Mitte** decken, ab **Anfang 2030** laut Unternehmen. Förderantrag im Bundesprogramm für effiziente Wärmenetze (BEW) gestellt. Kooperationsvertrag und Ratsbeschlüsse 2026. [14] [15] [Auszug]
+- (a) Erfasst sind fünf Fernwärmenetze: Mitte, Kaltenmoor, Hanseviertel, Bockelsberg, Ilmenaugarten. Ratsentscheidung war für 20.8.2026 vorgesehen; **Ausgang nicht bestätigt**. [16] [Auszug]
+- (R) Fernwärmenetz besteht (Vertrag Stadt/HASTRA 1988, später Avacon Natur). (aus 00, Q5)
+- (R) **Leuphana-Campus**: Blockheizkraftwerk liefert seit 2014 Wärme aus 100 % erneuerbarer Energie an Uni und Bockelsberg (Netz im Besitz von Eon-Avacon, Anschlusszwang); PV deckt knapp 20 % des Strombedarfs. [17]
+- (R) Forschung: Projekt zu **mitteltiefer Aquiferwärmespeicherung** in Norddeutschland, geleitet von der Leuphana, 2016 bis 2019, mit saisonalem Wärmespeicher im Konzept "Klimaneutraler Campus". [17] [18]
+- (R) Solepumpen/Sole-Wasser-Wärmepumpen: Avacon beschreibt sie in einem IHK-Beitrag zum Quartier Gut Wienebüttel (Auszug, Details nicht geprüft). [19]
+- (?) IHK Lüneburg-Wolfsburg hat 2023 und 2025 Beiträge zu Tiefengeothermie und Geothermie im Heft "Unsere Wirtschaft". Inhalt nicht gelesen. [19]
+- (c) **Sole als Wärmequelle der Saline**: Für Lüneburg nicht belegt. Die Saline ist 1980 geschlossen; die Sole-Idee ist Erfindung.
+
+**Strom**
+- (R) In Lüneburg sind im Marktstammdatenregister **3.717 Solaranlagen mit 38,68 MWp** registriert (Anbieterportal, Datenstand August 2026). [20] [Auszug]
+- (R) Solarpflicht nach § 32a NBauO: seit 1.1.2025 mindestens 50 % der geeigneten Dachfläche bei Neubau und grundlegender Dachsanierung (Quelle ist eine Werbeseite, im Gesetz prüfen). [20] [Auszug]
+- (a) **PV-Freiflächenkonzept** der Stadt (Mai 2024), eigene Flächen etwa im Planungsgebiet Goseburg/A39. [12] [20]
+- (R) Bundesziel: Erneuerbare sollen 2030 80 % des Bruttostromverbrauchs decken (§ 1 EEG 2023). [21]
+- (?) **Stadtwerke:** Eine eigene "Stadtwerke Lüneburg" ist in meinen Quellen **nicht belegt**; eine Werbeseite behauptet es. Belegt sind Avacon (Netz, Fernwärme) und AGL (städtischer Betrieb). Im Drehbuch "Stadtwerke" **nicht** nennen, bevor geprüft ist. [14] [20]
+
+**Verkehr/Speicher**
+- (R) Der Landkreis betreibt seit 1.1.2026 den Nahverkehr über die MOIN GmbH; die ersten 10 von 20 E-Bussen fahren seit Januar 2026. [22] [23]
+- (a) Das Depot für 20 E-Busse wurde 2025 beauftragt. [22]
+- (c) Quartiersspeicher, Batterien in E-Bussen als Netzspeicher, Wärmespeicher im Boden. Alles Erfindung, aber technisch naheliegend durch den Campus-Wärmespeicher (R).
+
+### 2.2 Plausibler Weg bis 2035 (alles (c), aufbauend auf den (a)-Punkten)
+1. **2030:** Abwasser-Großwärmepumpe läuft; Fernwärme Mitte zu rund 80 % erneuerbar. (a→c)
+2. **2030 bis 2033:** Weitere Netze (Kaltenmoor, Hanseviertel, Bockelsberg) folgen; Wärmeplan wird Straße für Straße umgesetzt. (c)
+3. **2028 bis 2034:** Solardächer auf Neubauten (Pflicht) und Altbauten (Förderung), Freiflächen am Stadtrand, Wind im Umland über Verträge. (c)
+4. **2033:** Rat stellt fest, dass die Bilanz stimmt. (c)
+
+**Sprechbarer Satz (c):** "Unser Strom kommt von Dächern und vom Wind. Unsere Wärme kommt aus dem Abwasser der Stadt. Das hat man früher Abfall genannt."
+
+---
+
+## 3. Denkmalschutz
+
+### 3.1 Was real geändert wurde
+- (R) **Niedersachsen, Juni/Juli 2022, § 7 NDSchG:** Genehmigung für Solaranlagen und erneuerbare Energien an Baudenkmalen ist **im Regelfall zu erteilen**. Das öffentliche Interesse überwiegt in der Regel, wenn der Eingriff ins Erscheinungsbild **umkehrbar** ist und die denkmalwerte Substanz nur **geringfügig** betroffen wird. Nachbesserungen im September 2022 und Dezember 2023. [24] [25] (Monat laut Quellen Juni bzw. Juli, im Gesetzblatt prüfen.)
+- (R) Eine denkmalrechtliche Genehmigung nach § 10 NDSchG ist weiter nötig. [25] [Auszug]
+- (R) **EEG § 2** (EEG 2023, Osterpaket 2022): Erneuerbare-Anlagen liegen "im überragenden öffentlichen Interesse und dienen der öffentlichen Sicherheit". Sie sind ein vorrangiger Belang in der Schutzgüterabwägung. Es bleibt eine Abwägung im Einzelfall ("soll"-Vorschrift). [21] [26] Das genaue Inkrafttretensdatum (29.7.2022) stand in den Auszügen nicht; im Faktencheck prüfen.
+- (R) **Grenzen durch Gerichte:** VG Braunschweig (2 A 21/23, Juni 2025) untersagte PV in der UNESCO-Altstadt von Goslar als atypischen Fall. OVG Lüneburg (Juni 2023): denkmalgerechte Gestaltung bleibt nötig, der Mehraufwand muss zumutbar sein. [25] [27]
+- (b) **Novelle 2026:** Kabinett Niedersachsen beschloss den Entwurf am 3.11.2026, Landtag berät, Ziel Inkrafttreten 1.1.2027. Ziel: schneller, günstiger, weniger Bürokratie. Fachverbände und eine Petition (über 12.000 Unterschriften, Stand August 2026) kritisieren das. Ob es Änderungen bei Solaranlagen gibt, ist **nicht belegt**. [24]
+
+### 3.2 Was in Lüneburg gilt
+- (R) Die Altstadt hat viele Baudenkmale und liegt zum Teil im **Senkungsgebiet** (Salzstock), mit etwa 240 Messpunkten seit 1946. [28]
+- (R) **Lüneburg-spezifische Regeln für PV oder Begrünung in der Altstadt** (Gestaltungssatzung, Erhaltungssatzung) konnte ich **nicht belegen**. Das ist eine Lücke; Anfrage an die Untere Denkmalschutzbehörde der Hansestadt nötig. [29] [Auszug]
+- (R) Die Stadt fördert **Dach- und Fassadenbegrünung** (Dachbegrünung ab 10 m²), Ratsbeschluss 29.8.2019, Änderungen ab 1.1.2026. Eine Sonderregel für Denkmale ist aus den Treffern nicht ersichtlich. [13] [Auszug]
+- (R) Im Rathaus-Umfeld gilt: Fassaden, Giebel und Stadtgrundriss bleiben (Leitplanke aus 01).
+
+### 3.3 Das 2035-Bild (c)
+- Solarziegel und dunkle Module auf **Hofseiten und Rückdächern**, kaum von der Straße sichtbar. Das Zukunftsbild Am Sande zeigt Solarziegel auf dem Dach links (siehe 03). Das ist plausibel nach § 7 NDSchG. Die Frontfassaden der Markt- und Giebelhäuser bleiben ohne Module. Kletterpflanzen an Fassaden nur dort, wo sie reversibel sind (Rankgitter, nicht an Putz oder Fachwerk). (c)
+
+**Sprechbarer Satz (c):** "Die Giebel sind noch alt, aber auf den Dächern dahinter wird Strom gemacht. Beides ging zusammen, weil man beides wollte."
+
+---
+
+## 4. Katastrophen als Präzedenzfälle
+
+### 4.1 Reale Ereignisse
+- (R) **Ahrtal, Juli 2021.** Der Wiederaufbau läuft laut Berichten auch fünf Jahre danach noch (z. B. 14 von rund 30 zerstörten Brücken wiederhergestellt, 2 von 17 Schulen fertig). Im Bundestag wurde 2024 bemängelt, dass eine "situationsspezifische Beschleunigung" der Bauleitplanung noch fehlte; die Union forderte schnellere Regeln. Das ist eine **Lehre in beide Richtungen**: Katastrophen erzeugen Druck, aber auch langsame Verfahren. [30] [31]
+- (R) **LNG-Beschleunigungsgesetz**, in Kraft seit 1.6.2022. Das erste deutsche LNG-Terminal in Wilhelmshaven eröffnete **nach knapp zehn Monaten Planungs- und Bauzeit** (Inbetriebnahme 22.12.2022). Umweltverbände kritisierten den Baubeginn vor vollständiger Genehmigung. [32]
+- (R) **EEG § 2** (siehe 3.1) als Beschleunigung für Erneuerbare. [21]
+- (R) Weitere Beschleunigung des Planungsrechts nach Ahrtal (§ 13a BauGB bei Wiederaufbau) wurde im Bundestag behandelt. [30] [Auszug]
+
+### 4.2 Reale Risiken für Lüneburg
+- (R) **Elbe-Hochwasser 2002 und 2013:** In Niedersachsen führte die Elbe 2013 bei Neu Darchau 4188 m³/s (2002: 3420 m³/s). Hitzacker (Elbe, nicht Ilmenau) wurde 2011 und 2013 durch seine Schutzanlage vor Überflutung bewahrt; 2002 gab den Anstoß für den Ausbau. Für Lüneburg selbst fand ich **keine Pegelwerte**. [33]
+- (R) **Ilmenau:** Das Überschwemmungsgebiet (Rote Schleuse bis Elbe) wurde 2012 vorläufig gesichert, die Verordnung 2016 veröffentlicht. Das **Ilmenau-Sperrwerk** (bei Hoopte) wird grundsaniert; wesentliche Bauschritte 2023 abgeschlossen (Stand der Fertigstellung nicht bestätigt). Es schließt rund 100-mal im Jahr. [33] [34]
+- (R) **Starkregen:** Die Stadt hat eine Starkregengefahrenkarte und Ziele zum Schutz vor Hitze, Trockenheit, Starkregen. Der operative Starkregenabschnitt fließt in den Großschadensplan. [35]
+- (R) **Hitze:** Stadtklimaanalyse (2019), "Kühle Orte"-Faltblatt, Hitzeaktionsplan als Bericht der Verwaltung vom 6.5.2026. (aus 00, Q21–Q23)
+- (R) **Dürre/Heide:** Satellitenmessungen zeigen starken Grundwasserabbau in der Lüneburger Heide; Dürresommer seit 2018; Waldbrandstufe 4 im März 2025. Der große Heidebrand 1975 vernichtete rund 13.000 Hektar. [36]
+- (R) **Senkungsgebiet:** Bis 3 bis 5 cm/Jahr im Höchststand, heute bis 3 mm/Jahr; 78,5 cm Absenkung im Zentrum zwischen 2010 und 2014. Zwei Kirchen (Marienkirche 1818, Lambertikirche 1861) wurden deswegen abgerissen. [28]
+
+### 4.3 Drei fiktive Präzedenzfälle (alle (c), Erfindung)
+**Wichtig:** Keine Todeszahlen, keine Schuldzuweisungen. Ton: ruhig, sachlich, Gemeinschaft. In der Fahrt würdig erwähnen, nicht dramatisieren. Alle Ereignisse sind frei erfunden und dürfen nicht als reale Vorfälle ausgegeben werden.
+
+**(c) Fall 1: Das Winterhochwasser an der Ilmenau, Februar 2029**
+- Was: Wochenlanger Regen, Schnee und hoher Elbestand lassen die Ilmenau im Wasserviertel und am Stintmarkt über die Ufer treten. Keller, Gastronomie und Erdgeschosse stehen unter Wasser. Menschen werden vorsorglich aus einigen Häusern gebracht. Die Altstadt bleibt im Kern trocken.
+- Folge: Der Rat beschließt innerhalb weniger Wochen ein **Hochwasserpaket**: mobile Schutzwände (in Pollern versteckt), flache Sitzstufen am Hafen, Rückbau von Hindernissen. Genehmigungen für Schutzmaßnahmen werden per **Allgemeinverfügung gebündelt** (nach dem Vorbild beschleunigter Verfahren wie dem LNG-Gesetz [32]).
+- Lehre im Film: "Danach haben wir nicht mehr zwölf Monate gewartet, sondern zwölf Tage."
+
+**(c) Fall 2: Die Hitzewoche, Juli 2031**
+- Was: Eine Woche über 38 Grad, Nächte über 22 Grad. Pflegeheime und Krankenhäuser arbeiten am Limit; Straßen und Plätze sind kaum nutzbar. (Keine Zahlen von Opfern nennen.)
+- Folge: Ein **Beschluss "Schatten in sieben Tagen"**: Bäume in Trögen, Segel zwischen Giebeln, Trinkbrunnen, Dach- und Fassadenbegrünung ohne Einzelgenehmigung, wo reversibel (Anknüpfung an Förderung [13] und § 7 NDSchG [24]). Hitzeaktionsplan wird verbindlich.
+- Lehre: "Seitdem ist Schatten Infrastruktur."
+
+**(c) Fall 3: Der Starkregen über dem Senkungsgebiet, August 2032**
+- Was: Ein Gewitter stellt Straßen Am Sande und Am Berge unter Wasser; die Kanäle sind überlastet, das Wasser sammelt sich in der Senke. Ein Teil der Altstadt wird für einen Tag gesperrt. Gemeinsame Hilfe von Nachbarn, Feuerwehr, Studierenden.
+- Folge: **Schwammstadt-Programm**: offene Wasserläufe, Versickerungsflächen, Regenspeicher, "Wasserläufer-Rinne" (siehe 01). Die Verwaltung führt **Genehmigungsfristen von Tagen** und eine "Antrag in Minuten"-Plattform ein; ein Gesetz zur Genehmigungsfiktion wird auch im Land übernommen. (Anknüpfung an Starkregenkarte [35] und Digitalisierungsstrategie [37].)
+- Lehre: "Was nach dem Regen kam, war kein Beschluss. Es war ein Werkzeugkasten."
+
+Hintergrund (nur als Kontext, nicht als Fall): die Heide hat Dürre und Waldbrandgefahr [36]; ein vierter Fall wäre denkbar, ist aber nicht nötig.
+
+---
+
+## 5. KI im Alltag 2035
+
+**Ton:** unaufgeregt, nützlich, kein Technikwunder. Die Erzählerin sagt es nebenbei.
+
+### 5.1 Reale Ansätze heute
+- (R) **Leuphana AI Campus (LAICA):** KI als Lerngegenstand und Werkzeug in allen Studienphasen; grundlegende KI-Kompetenzen für alle Bachelor-Studierenden; neuer Minor "Artificial Intelligence" geplant bzw. eingeführt. Neuer AI Campus 2026. [38]
+- (R) Forschungsgruppe **Künstliche Intelligenz und Erklärbarkeit (AIX)**, Prof. Ricardo Usbeck, neurosymbolische KI, am Institut für Wirtschaftsinformatik. [38]
+- (R) B.Sc. **Artificial Intelligence and Data Science** (siehe Abschnitt 6). [39]
+- (R) **Stadt Lüneburg:** Es gibt eine Digitalisierungsstrategie; eine Fortschreibung steht in Ratsunterlagen von Juli 2025. Ein Bericht 2024 ("Digitale Kommune Niedersachsen") sah Lücken (keine übergreifende Strategie, Ressourcen knapp). [37] [Auszug]
+- (R) Der Landkreis Lüneburg hat eine **Digitalisierungs- und KI-Strategie** (Beschlussvorlage 2026/127). [37] [Auszug]
+- (R) Laut dpa-Umfrage (Mai 2026) nutzt Lüneburg KI in der Verwaltung oder plant es konkret. [37] [Auszug]
+- (R) Es gibt **keinen belegten Smart-City-Schwerpunkt** der Stadt und **kein belegtes autonomes Busprojekt** in Lüneburg. Das nächste echte Beispiel ist "albus" in der Region Hannover (Burgdorf). [22] [40]
+- (R) **Utopia Lüneburg**, Katzenstraße 1a: Gründungszentrum für soziale und nachhaltige Unternehmen, über 500 m² Büro- und Coworking-Fläche, eröffnet Sommer 2023, Praxispartner der Leuphana ("Innovative Hochschule"), Gründungsstipendium. [41]
+
+### 5.2 Wo KI 2035 selbstverständlich ist (alle (c), auf (R)-Basis)
+| Bereich | Bild 2035 | Anknüpfung |
+|---|---|---|
+| Autonomer Bus | Fährt ohne Lenkrad auf der Runde, hält auf Zuruf | Vorlage 04; real nur Pilot albus [40] |
+| Energiesteuerung | Wärmepumpen, Speicher und E-Busse laden, wenn Strom reichlich ist | Großwärmepumpe, Campus-Speicher [14] [17] |
+| Verkehr | Ampeln geben Rad und Bus Vorrang, Lieferroboter laufen auf Pflaster | NUMP [11], Zukunftsbild (03) |
+| Verwaltung | "Antrag in Minuten": Umzug, Bauantrag, Förderung für Fassadengrün; Mensch prüft Sonderfälle | Digitalisierungsstrategie [37] |
+| Gesundheit | Hitze-Warnung auf das Handy, Hausärztin mit KI-Assistenz, Pflege entlastet | Hitzeaktionsplan (00) |
+| Bildung | Jede Studierende hat eine KI-Tutorin; Prüfung bleibt menschlich | LAICA [38] |
+| Gründen | Im Utopia: Teams prüfen Ideen mit KI in Stunden statt Wochen | Utopia [41] |
+
+**Datenschutz und Gemeinwohl (ein Satz für die Erzählerin, c):** "Die Stadt gehört uns, auch ihre Daten. Wer sie nutzt, muss sagen wofür, und jeder kann nachsehen."
+
+---
+
+## 6. Leuphana und der Studiengang der Erzählerin
+
+### 6.1 Reale Studiengänge (geprüft über Suchauszüge, leuphana.de gesperrt)
+- (R) **B.Sc. Artificial Intelligence and Data Science:** 6 Semester, 180 CP, unterrichtet auf Englisch. Aufbau: Leuphana Semester (30 CP), Major (90 CP), Minor (30 CP), Komplementärstudium (30 CP). Die Seite nennt als Profilbeispiele "Finanzanalyse" und "Nachhaltigkeits-Monitoring". [39] [Auszug]
+  - **Nachhaltigkeit als Minor zum AI-and-DS-Major: nicht belegt.** Sichtbar waren als Minors u. a. Artificial Intelligence, Business Law, Business Psychology. Vor Verwendung bei der Leuphana (Kombinationsliste) prüfen. [39]
+- (R) **Major Nachhaltigkeits- und Umweltwissenschaften** (6 Semester, 180 CP). Minors laut Kombinationsliste u. a.: **Artificial Intelligence**, Betriebswirtschaftslehre, Bildungswissenschaft, Earth System Science, **Entrepreneurship**, Geschichte. Die verbindliche Kombinationsliste gilt jeweils pro Semester (Fassung für WS 2026/27 vom 27.2.2026). [39] [Auszug]
+- (R) **Minor Nachhaltigkeitswissenschaften** (30 CP), nicht vollständig auf Deutsch studierbar. [39]
+- (R) **M.Sc. Sustainability Science** (Fakultät Nachhaltigkeit, 2024 neu aufgestellt), u. a. "Ecosystems, Biodiversity and Society" und "Resources, Materials and Chemistry". Bewerbung 1.3. bis 1.6. [42]
+- (R) **M.Sc. Management & Data Science** (Englisch, 4 Semester, 120 CP). **Wird zum WS 2027/28 durch einen neuen M.Sc. "Artificial Intelligence and Data Science" ersetzt.** [42] [Auszug]
+- (R) Die Fakultät Nachhaltigkeit gilt als erste ihrer Art in Deutschland. Etwa 9.500 Studierende (WS 2025/26). [43]
+
+### 6.2 Vorschläge für die Erzählerin 2035
+Zeitlogik: Sie ist 2035 etwa 22 bis 24 Jahre alt und im Bachelor-Endspurt oder im Master. Sie hat ihr Studium also etwa 2031 bis 2033 begonnen.
+
+| Vorschlag | Status | Begründung |
+|---|---|---|
+| **A: Major Nachhaltigkeits- und Umweltwissenschaften mit Minor Artificial Intelligence** | (R) Kombination laut Leuphana-Liste vorhanden (prüfen); Fortschreibung bis 2031 plausibel | Verbindet Klima und KI, genau das Thema der Fahrt. Sie erklärt Energie und Wärme *und* den KI-Alltag glaubwürdig. Entrepreneurship als Komplementärstudium passt zu Utopia. |
+| **B: B.Sc. Artificial Intelligence and Data Science mit Nachhaltigkeits-Minor** | Major (R), Kombination (c)/nicht belegt | Stark in KI, aber Nachhaltigkeits-Minor bisher nicht belegt. Weniger Bezug zur Stadtentwicklung. |
+| **C: "Nachhaltige Städte und digitale Systeme" (plausibel weiterentwickelter Major, c)** | (c) | Zeigt den Wandel 2035, ist aber frei erfunden. Unnötig, wenn A reicht. |
+
+**Empfehlung: Vorschlag A.** Gründe: (1) real vorhanden, nichts erfinden; (2) deckt Klimawandel, Stadt und KI ab; (3) der Major ist an der ersten Fakultät für Nachhaltigkeit angesiedelt; (4) Utopia/Gründen lässt sich über Entrepreneurship oder Komplementärstudium anbinden; (5) mit dem Master Sustainability Science oder dem neuen M.Sc. AI & Data Science (ab WS 2027/28) gibt es logische Fortsetzungen.
+
+**Sprechbarer Satz (c):** "Ich studiere Nachhaltigkeit und KI an der Leuphana. Das passt, denn die Stadt braucht beides."
+Vorsicht: Nicht sagen "Bachelor of Science", wenn offen ist, welcher Abschlussgrad (B.A./B.Sc.) vergeben wird. Im Faktencheck klären.
+
+---
+
+## 7. "Selbstverständlich 2035": Liste für das Drehbuch
+
+Legende: (a) real geplant, (b) umstritten, (c) Erfindung. Pro Zeile ein Satz, den die Erzählerin sagen kann. Sätze sind normativ, ohne "vielleicht".
+
+### Utopia (Katzenstraße 1a)
+| Ding | Status | Satz |
+|---|---|---|
+| Utopia als Gründungszentrum mit Teams | (R) Utopia existiert seit 2023 [41]; die Teams 2035 sind (c) | "Hier arbeiten Teams an dem, was die Stadt morgen braucht." |
+| Autonomer Bus hält vor der Tür, Stele mit Linie | (c), Bus: Vorlage 04; Technik vgl. albus [40] | "Der Bus kommt, wenn man ihn braucht." |
+| Kaum Autos in der Katzenstraße | (b) autoarme Innenstadt umstritten (00, Q8) | "Hier fahren Räder und Busse. Autos haben wir fast vergessen." |
+| Solardach auf dem Nachbarhaus, Bäume im Hof | (a) Solarpflicht [20]; Hof (c) | "Das Dach macht Strom, der Hof macht Schatten." |
+| KI-Assistenz in den Teams | (c), LAICA [38] | "Eine Idee prüft man heute in einem Nachmittag." |
+
+### Saline
+| Ding | Status | Satz |
+|---|---|---|
+| Salzmuseum saniert und erweitert | (a) Sanierung des Bestands, Laufzeit bis 2030 (00, Q17) | "Das Salzmuseum ist saniert. Hier fing alles an." |
+| Fernwärme aus dem Abwasser der Stadt | (a) Großwärmepumpe, ab 2030 [14] | "Die Wärme hier kommt aus dem Abwasser. Das Salz hat die Stadt reich gemacht, jetzt wärmt sie uns." |
+| Sole und Wärmespeicher im Hof sichtbar | (c) Sole als Quelle nicht belegt | "Im Hof sieht man, wie Wärme gespeichert wird." |
+| Schiefe Häuser mit Messsensoren | (R) 240 Messpunkte [28]; Sensorennetz (c) | "Die Häuser sinken langsam. Wir messen es jeden Tag." |
+| Dachgärten und Schatten im Kurpark | (c) | "Im Sommer ist der Park die kühlste Stelle." |
+
+### Am Sande
+| Ding | Status | Satz |
+|---|---|---|
+| Grüne Fahrbahn für Räder, E-Roller, Bus | (a/b) Fahrradstraßen NUMP (00, Q7, Q9); Autoarmut umstritten | "Auf der grünen Spur fahren alle: Räder, Roller und der Bus." |
+| Wasserlauf mit kleinen Brücken | (c), Zukunftsbild 03; Schwammstadt-Fall 3 | "Das Wasser läuft durch den Platz. Es ist nach dem Regen von 2032 gekommen." |
+| Blumen und Kletterpflanzen an Fassaden | (a) Förderung [13]; Denkmal nur reversibel [24] | "Die Fassaden sind bewachsen, ohne dass die alten Mauern leiden." |
+| Solarziegel auf dem Dach links, Riesenrad mit Solarflächen | (c), Zukunftsbild 03 | "Das Riesenrad macht Strom. Man merkt es nicht." |
+| Lieferroboter auf dem Pflaster | (c) | "Die Roboter bringen Pakete. Sie machen kaum Lärm." |
+
+### Am Berge
+| Ding | Status | Satz |
+|---|---|---|
+| Fahrradstraße, Baumtröge, wenig Verkehr | (a) NUMP-Maßnahme R1 (00, Q7) | "Hier ist es still, nur das Klingeln der Räder." |
+| Regenspeicher und Versickerungsflächen am Rand | (c) Starkregen-Programm Fall 3, Karte [35] | "Seit dem Starkregen ist die Straße ein Schwamm." |
+| Sichtbare Zeichen der Senkung (Bodenmarken, Anzeigen) | (R) Senkungsgebiet [28]; Anzeigen (c) | "Hier sinkt der Boden. Die Tafel am Haus zeigt, wie viel." |
+| Hitzeschatten durch Segel zwischen den Giebeln | (c) Hitze-Fall 2 | "Im Sommer 2031 haben wir gelernt: Schatten ist wichtig." |
+
+### Hafen (Stintmarkt, Alter Kran)
+| Ding | Status | Satz |
+|---|---|---|
+| Hochwasserschutz als Sitzstufen und Poller | (c) Fall 1; Sperrwerk saniert [34] | "Die Stufen am Hafen sind Sitzplatz und Schutz in einem." |
+| Elektrofähre, Solarboote, Kanu-Station | (c) | "Die Boote fahren leise, mit Strom von hier." |
+| Der Alte Kran bleibt unverändert, Bühne und Fest | (c) (keine Umbauplanung gefunden, 00) | "Der Kran hat früher Salz gehoben. Heute heben wir hier Feste." |
+| Hafen als Treffpunkt statt Lagerplatz | (c) | "Hier trifft man sich, wenn der Tag zu Ende geht." |
+| Hochwasser-Frühwarnung auf allen Handys | (R) Regionaler Hochwassermeldedienst [33]; KI-gestützt (c) | "Wenn die Ilmenau steigt, weiß es jeder zehn Stunden vorher." (Zahl frei, c) |
+
+### Markt (Rathaus, Lunabrunnen)
+| Ding | Status | Satz |
+|---|---|---|
+| Wochenmarkt mit regionalen Ständen | (R) Markt besteht heute; Regionalität (c) | "Auf dem Markt gibt es, was in der Heide wächst." |
+| Rathaus bleibt unverändert, Solar auf Nachbardächern | (c) Denkmal, § 7 NDSchG [24] | "Das Rathaus bleibt, wie es ist. Der Strom kommt von den Dächern hinter ihm." |
+| "Antrag in Minuten" im Rathaus und per App | (a) Digitalisierungsstrategie [37]; Tempo (c) | "Ein Antrag dauert Minuten, nicht Wochen. Ein Mensch schaut drauf, wenn es schwierig wird." |
+| Bürgerbeteiligung öffentlich, Ratssitzung als Livestream | (c) | "Was der Rat entscheidet, kann jeder sehen." |
+| Trinkbrunnen und Nebel im Hochsommer | (c) Hitzeaktionsplan (00) | "Im Sommer gibt es hier Wasser für alle." |
+
+**Hinweis zu Konfliktstellen (b):** Autoarme Innenstadt, Tram "Lünebahn", Radschnellweg bleiben umstritten. Die Erzählerin darf sie als gelöst zeigen (c), das Drehbuch intern aber als (b) markieren.
+
+---
+
+## Lücken (Zusammenfassung)
+1. germanzero.de gesperrt: Kommunaler Maßnahmenkatalog **nicht** belegt (Tabelle 1.2 ist ungeprüfte Arbeitsliste).
+2. leuphana.de gesperrt: Studiengänge nur über Suchauszüge; aktuelle Major-Minor-Kombinationsliste prüfen, Abschlussgrad (B.A./B.Sc.) prüfen.
+3. buergerinfo.stadt.lueneburg.de gesperrt: Ratsbeschlüsse (Wärmeplan 19.6.2025, Wärme aus Abwasser 2026, Klimaschutzplan 2024) nur aus Auszügen.
+4. Landeszeitung-Artikel: Abruf mit 403 abgelehnt, nur Suchauszüge.
+5. Keine Lüneburg-spezifische Regel zu PV/Begrünung in der Altstadt gefunden. Untere Denkmalschutzbehörde fragen.
+6. Stadtwerke Lüneburg nicht belegt.
+7. Keine Pegelwerte für Lüneburg 2002 und 2013, keine Altstadt-Überschwemmungsgeschichte gefunden.
+8. Keine Quelle für Smart-City-Programm oder autonomen Bus in Lüneburg.
+9. EEG § 2: Wortlaut und Inkrafttretensdatum nicht aus Primärquelle.
+
+---
+
+## Quellen
+Die Nummern [1]–[43] bilden die Reihenfolge der Verwendung. Quellen mit "Auszug" wurden nur als Suchtreffer-Zusammenfassung gelesen.
+
+1. Wikipedia GermanZero: https://de.wikipedia.org/wiki/GermanZero
+2. Utopia.de zu GermanZero: https://utopia.de/ratgeber/germanzero-buergerinitiative-klimagesetz ; Trending Topics 1,5-Grad-Gesetzespaket: https://www.trendingtopics.eu/15-grad-gesetzespaket-neun-herausforderungen-fuer-ein-klimaneutrales-deutschland/
+3. Wikipedia Klimaentscheid: https://de.wikipedia.org/wiki/Klimaentscheid
+4. Umweltbundesamt, Klimaschutzziele für Kommunen: https://umweltbundesamt.de/themen/klima-energie/klimaschutz-energiepolitik-in-deutschland/kommunaler-klimaschutz/hilfreiche-klimaschutzziele-fuer-kommunen
+5. Landeszeitung (Suchtreffer): "Klimaentscheid Lüneburg will Bürgerbegehren" https://www.landeszeitung.de/lokales/lueneburg-lk/lueneburg/klimaentscheid-lueneburg-will-buergerbegehren-ZVOASB2U5PTRMOKOK3EOXH5DQ6.html ; "Bürgerbegehren für Klimaneutralität startet" https://www.landeszeitung.de/lokales/lueneburg-lk/lueneburg/buergerbegehren-fuer-klimaneutralitaet-startet-AAPXTVLAA6JQOUVLDP7HNNUQMB.html ; "Initiative Klimaentscheid hat mehr Unterstützung erhofft" https://www.landeszeitung.de/lokales/lueneburg-lk/lueneburg/initiative-klimaentscheid-hat-mehr-unterstuetzung-erhofft-UT6PPCQB4DAAFT2RJE2UVFXOKQ.html ; "Klimaschützer sind nicht zufrieden" https://www.landeszeitung.de/lokales/lueneburg-lk/lueneburg/klimaschuetzer-sind-nicht-zufrieden-mit-der-stadt-lueneburg-3ZAVKGONIBA5TEGHATZ7HTO7VU.html ; Monitoring: https://www.landeszeitung.de/lokales/lueneburg-lk/ein-monitoring-soll-den-klimaschutzplan-fuer-lueneburg-transparenter-machen-CGWGJCBHDZGFJLWP7YK5S7OS5M.html ; Seite der Stadt (Suchtreffer): https://www.hansestadt-lueneburg.de/beteiligung-klimaschutz
+6. Klimaschutzplan Hansestadt Lüneburg (PDF): https://www.hansestadt-lueneburg.de/_Resources/Persistent/1/0/6/3/1063438d4161db12d97cbab3829c315280398ec1/Klimaschutzplan_Hansestadt_Lu_neburg.pdf
+7. Ratsvorlage Klimaschutzplan 2021: https://buergerinfo.stadt.lueneburg.de/public/wicket/resource/org.apache.wicket.Application/doc272105.pdf ; kommunal.de: https://kommunal.de/index%2Ephp/Lueneburg-Klimaschutz-Kalisch
+8. Vorlage Fortschreibung 2.5.2024: https://buergerinfo.stadt.lueneburg.de/public/wicket/resource/org.apache.wicket.Application/doc351421.pdf
+9. Ratsinfo Wärmeplanung (VO/11828/25): https://buergerinfo.stadt.lueneburg.de/public/wicket/resource/org.apache.wicket.Application/doc378836.pdf ; .../doc381572.pdf
+10. Klimaanpassungskonzept, Abschlussveranstaltung 22.4.2025: https://www.hansestadt-lueneburg.de/_Resources/Persistent/4/d/5/a/4d5a3312a69979d8ebf3cee5b71a595c28aa75f8/Abschlussveranstaltung%2022-4-2025.pdf
+11. NUMP Abschlussbericht (Jan. 2025): https://www.hansestadt-lueneburg.de/_Resources/Persistent/9/1/5/c/915c8ac18985ffc940ab77b9b5117f41093733d0/NUMPAbschlussbericht.pdf ; Analysebericht: siehe 00, Q7
+12. Standortkonzept PV-Freiflächenanlagen (29.5.2024): https://www.hansestadt-lueneburg.de/_Resources/Persistent/9/c/5/7/9c579ac66ed8cc447fc0b3c8bab1dd3d8094ccfb/PV-Freifl%C3%A4chenkonzept%20LG%20Endfassung%202024-05-29.pdf
+13. Förderrichtlinie Dach- und Fassadenbegrünung (Änderungen 1.1.2026): https://www.hansestadt-lueneburg.de/_Resources/Persistent/f/9/9/b/f99befff9773fb0adc78571f017ed30e2462e260/nderungen%2001.01.2026_F%C3%B6rderRL%20Dach-%20und%20Fassadenbegr%C3%BCnung.pdf ; co2online: https://www.co2online.de/foerdermittel/details/55582405/
+14. pv magazine, Großwärmepumpe Lüneburg: https://www.pv-magazine.de/unternehmensmeldungen/grosswaermepumpe-soll-bis-2030-lueneburgs-waermenetz-dekarbonisieren/ ; Solarserver 26.8.2026: https://www.solarserver.de/2026/08/26/lueneburg-plant-104-mw-grosswaermepumpe-am-klaerwerk/ (beide nur Auszug, Host gesperrt)
+15. Ratsinfo "Wärme aus Abwasser": https://buergerinfo.stadt.lueneburg.de/public/wicket/resource/org.apache.wicket.Application/doc1197800.pdf (nur Auszug)
+16. Ratsinfo fünf Fernwärmenetze: https://buergerinfo.stadt.lueneburg.de/public/wicket/resource/org.apache.wicket.Application/doc1200011.pdf (nur Auszug)
+17. Leuphana Klimaschutz: https://www.leuphana.de/en/university/sustainable/climate-protection.html ; Energieforschung: https://www.energieforschung.de/en/project/the-climate-neutral-campus-relies-on-renewable-energies-and-seasonal-heat-storage
+18. Leuphana Aquiferwärmespeicher: https://fis.leuphana.de/de/publications/interdisciplinary-review-of-medium-deep-aquifer-thermal-energy-st/
+19. IHK Lüneburg-Wolfsburg, Avacon/Gut Wienebüttel: https://www.ihk.de/ihklw/online-magazin/neuer-inhalt2025-titel-energie/avacongutwienebuettel-6527758 ; Tiefengeothermie: https://www.ihk.de/ihklw/online-magazin/neuer-inhalt2023-02-titel-energie/tiefengeothermie-5701326
+20. Marktstammdaten-Auswertung Lüneburg: https://ema-energiewelt.de/solar-atlas/niedersachsen/lueneburg ; https://reduco.ai/photovoltaik/niedersachsen/lueneburg (Anbieterportale; Solarpflicht nur Werbeseite)
+21. EEG-Überblick: https://de.wikipedia.org/wiki/Erneuerbare-Energien-Gesetz ; Stiftung Umweltenergierecht, § 2 EEG 2023: https://stiftung-umweltenergierecht.de/wp-content/uploads/2023/11/Stiftung_Umweltenergierecht_WueStudien_31_Ueberragendes_oeffentliches_Interesse_§2EEG2023.pdf
+22. electrive, MOIN Depot: https://www.electrive.net/2025/06/02/lueneburg-moin-gmbh-beauftragt-daimler-buses-mit-depot-neubau-fuer-20-e-busse/
+23. electrive, E-Bus-Flotte MOIN: https://www.electrive.net/2026/01/22/lueneburg-erste-haelfte-der-e-bus-flotte-von-moin-im-einsatz/ ; Wikipedia Lüneburg (MOIN ab 1.1.2026): https://de.wikipedia.org/wiki/Lüneburg
+24. Wikipedia Niedersächsisches Denkmalschutzgesetz: https://de.wikipedia.org/wiki/Niedersächsisches_Denkmalschutzgesetz
+25. pv magazine 29.8.2024: https://www.pv-magazine.de/2024/08/29/niedersachsen-erleichtert-photovoltaik-auf-denkmalgeschuetzten-gebaeuden/ ; beck-aktuell OVG Lüneburg 2023: https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/ovg-lueneburg-bei-anbringung-einer-photovoltaikanlage-denkmalschutz-weiterhin-zu-beachten-2023-06-12 ; ZfK: https://www.zfk.de/politik/regulierung/der-denkmalschutz-hat-nicht-ausgedient (nur Auszüge)
+26. Gleiss Lutz zu § 2 EEG: https://www.gleisslutz.com/de/aktuelles/know-how/erneuerbare-energien-als-freiheitsenergien ; Solarserver 2023: https://www.solarserver.de/2023/04/26/ueberragendes-oeffentliches-interesse-als-rechtsfaktor/
+27. LTO zu VG Braunschweig (2 A 21/23): https://www.lto.de/recht/nachrichten/n/2a2123-vg-braunschweig-pv-anlage-solaranlage-unesco-weltkulturerbe-goslar ; pv magazine 27.6.2025: https://www.pv-magazine.de/2025/06/27/richter-stufen-denkmalschutz-hoeher-als-photovoltaik-ein/
+28. Wikipedia Lüneburg (Senkungsgebiet, Kirchen, Messpunkte): https://de.wikipedia.org/wiki/Lüneburg
+29. Soest-Beispiel und Lübeck-Solarleitfaden (nur als Vergleich, nicht Lüneburg): https://www.soest.de/fileadmin/user_upload/Dokumente/Bauen_und_Wohnen/Bauberatung/2022_08_30_Vorlage_PV-Anlagen_Abweichung_Altstadt_-_Anlage_1__2_.pdf
+30. Bundestag zu Ahrtal-Wiederaufbau (2024): https://www.bundestag.de/dokumente/textarchiv/2024/kw27-pa-wohnen-ahrtal-1009238 ; hib 470/2024: https://www.bundestag.de/presse/hib/kurzmeldungen-1011340
+31. ZDFheute, Ahrtal fünf Jahre danach: https://www.zdfheute.de/politik/deutschland/ahrtal-flut-hochwasser-wiederaufbau-5-jahre-danach-100.html ; bpb: https://www.bpb.de/kurz-knapp/hintergrund-aktuell/522893/nach-der-flut-an-der-ahr-2021/
+32. ZfK, erstes LNG-Terminal: https://www.zfk.de/energie/gas/erstes-deutsches-lng-terminal-eroeffnet ; Bundesregierung: https://www.bundesregierung.de/breg-de/aktuelles/erster-lng-terminal-2143122 ; NLWKN Planfeststellung: https://www.nlwkn.niedersachsen.de/startseite/wasserwirtschaft/zulassungsverfahren/oberirdische_gewasser_und_kustengewasser/lng_terminal_wilhelmshaven_voslapper_groden_nord_2/lng-terminal-wilhelmshaven-2-errichtung-eines-fsru-schiffsanlegers-mit-liegewanne-und-zufahrtsbereich-in-der-jade-vor-wilhelmshaven-224053.html
+33. Hydrologischer Kurzbericht Hochwasser 2013 (Nds. Umweltministerium): https://www.umwelt.niedersachsen.de/download/79612/Hydrologischer_Kurzbericht_der_Niedersaechsischen_Ministeriums_fuer_Umwelt_Energie_und_Klimaschutz_zum_Hochwasser_2013.pdf ; NLWKN Hitzacker: https://www.nlwkn.niedersachsen.de/master/C26522897_N26521237_L20_D0_I5231158 ; NLWKN Ilmenau/Überschwemmungsgebiet: https://www.nlwkn.niedersachsen.de/startseite/wasserrahmenrichtlinie/flussgebietseinheit_elbe/ilmenau_seeve_este/bearbeitungsgebiet-28-ilmenau-seeve-este-116780.html
+34. NLWKN Ilmenau-Sperrwerk: https://www.nlwkn.niedersachsen.de/ilmenausperrwerk ; NLWKN Jahresbericht 2023: https://www.nlwkn.niedersachsen.de/jb2023/standhafter-jubilar-in-neuem-gewand-228973.html
+35. Stadt Lüneburg, Starkregenflyer: https://www.hansestadt-lueneburg.de/_Resources/Persistent/e/1/b/f/e1bf0abe9ed3bdee64faf5dc026301e6129959a9/Flyer%20Starkregen%20Hansestadt%20L%C3%BCneburg_final.pdf ; Präsentation 12.6.2025: https://www.hansestadt-lueneburg.de/_Resources/Persistent/2/6/f/1/26f1daf324199a418acad3425ee2debb98e9bce5/Pr%C3%A4si_%C3%96ffentliche%20Informationsveranstaltung_12062025.pdf
+36. Grundwasser/Heide: https://www.vdi.de/fileadmin/pages/vdi_de/redakteure/vor_ort/bv/hamburger-bv/dateien/Klimabedingter_Wassermangel_ein_Problem_nicht_nur_in_Niedersachsen_mit_Quellen_DocHu_Version_1_11_2023.pdf ; Waldbrand 1975: https://www.zdfheute.de/panorama/waldbrand-lueneburger-heide-100.html ; Waldbrandgefahr 2025: https://www.volksstimme.de/panorama/hohe-waldbrandgefahr-in-luneburger-heide-4017634
+37. Ratsinfo Digitalisierungsstrategie (Auszug): https://buergerinfo.stadt.lueneburg.de/public/wicket/resource/org.apache.wicket.Application/doc1134546.pdf ; Landkreis KI-Strategie: https://www.landkreis-lueneburg.de/allris/wicket/resource/org.apache.wicket.Application/doc1146563.pdf ; Haufe zu KI in Niedersachsens Verwaltung: https://www.haufe.de/oeffentlicher-dienst/digitalisierung-transformation/kuenstliche-intelligenz-verwaltung-niedersachsen_524786_628974.html
+38. Leuphana AI Campus: https://www.leuphana.de/lehre/lehrentwicklung/projekte/lehrarchitektur/leuphana-ai-campus.html ; https://www.leuphana.de/news/meldungen-universitaet/ansicht/2026/07/20/leuphana-auf-dem-weg-zum-ai-campus.html ; AIX-Gruppe: https://www.leuphana.de/institute/iis/kuenstliche-intelligenz-und-erklaerbarkeit.html
+39. Leuphana Studiengänge: https://www.leuphana.de/college/bachelor/artificial-intelligence-data-science.html ; https://www.leuphana.de/college/bachelor/major-nachhaltigkeits-und-umweltwissenschaften.html ; Minor Nachhaltigkeitswissenschaften: https://www.leuphana.de/college/bachelor/minor-nachhaltigkeitswissenschaften.html ; Major/Minor-Modell: https://www.leuphana.de/college/studienmodell/major-und-minor.html (alle nur Auszug)
+40. albus Region Hannover (Vergleich, nicht Lüneburg): https://www.bmv.de/SharedDocs/DE/Artikel/StV/AVF-projekte/albus.html
+41. IHK zu Utopia: https://www.ihk.de/ihklw/online-magazin/neuer-inhalt2024-06-nachhaltigkeit/utopia-6150632 ; Leuphana 20.4.2026 "Ein Raum der wirkt": https://www.leuphana.de/news/meldungen-universitaet/ansicht/2026/04/20/ein-raum-der-wirkt.html
+42. Leuphana Graduate School: https://www.leuphana.de/graduate-school/masterstudiengaenge/master-in-sustainability-science.html ; https://www.leuphana.de/en/graduate-school/masters-programmes/management-data-science.html ; Neustrukturierung 2024: https://www.leuphana.de/en/university/events/archive/singleview/2024/04/29/new-sustainability-science-master-programmes-launched.html
+43. Wikipedia Leuphana Universität Lüneburg: https://de.wikipedia.org/wiki/Leuphana_Universität_Lüneburg
