@@ -21,6 +21,7 @@ import bmesh
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
 
@@ -40,6 +41,8 @@ KEEP_RADIUS = 170.0   # Gebäude in diesem Abstand zur Fahrlinie werden gebaut
 
 # Fahrlinie Am Sande, lokale Meter (Ursprung 594000 / 5900780, EPSG:25832), West -> Ost
 PATH = [(5.0, -66.0), (60.0, -53.0), (120.0, -31.0), (165.0, -18.0), (215.0, -14.0)]
+BAUKASTEN = "--ohne-baukasten" not in argv   # Fassaden als echte Geometrie (fassaden.py)
+PLATZHALTER = "--platzhalter" in argv        # Pferde und Kutscher als Klötzchen (sonst kommen sie als KI-Video)
 
 random.seed(1890)
 
@@ -218,11 +221,11 @@ def facade_material():
     uv = N.new("ShaderNodeUVMap").outputs["UV"]
     rnd = N.new("ShaderNodeObjectInfo").outputs["Random"]
 
-    b_col, b_rgh, b_nor = pbr_set(nt, "medieval_red_brick", scaled(nt, uv, 2.0))
+    b_col, b_rgh, b_nor = pbr_set(nt, "castle_brick_02_red", scaled(nt, uv, 1.5))
     p_col, p_rgh, p_nor = pbr_set(nt, "plastered_wall_02", scaled(nt, uv, 2.23))
     tint = N.new("ShaderNodeValToRGB")
-    tint.color_ramp.elements[0].color = (0.95, 0.78, 0.52, 1)
-    tint.color_ramp.elements[1].color = (0.85, 0.84, 0.80, 1)
+    tint.color_ramp.elements[0].color = (0.92, 0.7, 0.42, 1)
+    tint.color_ramp.elements[1].color = (0.9, 0.82, 0.68, 1)
     L.new(rnd, tint.inputs["Fac"])
     p_tinted = N.new("ShaderNodeMix"); p_tinted.data_type = "RGBA"; p_tinted.blend_type = "MULTIPLY"
     p_tinted.inputs["Factor"].default_value = 1.0
@@ -231,7 +234,7 @@ def facade_material():
     is_plaster = mth(nt, "GREATER_THAN", rnd, 0.78)
     wall_col = mix_rgb(nt, is_plaster, b_col, p_tinted.outputs["Result"])
     hsv = N.new("ShaderNodeHueSaturation")
-    vr = N.new("ShaderNodeMapRange"); vr.inputs["To Min"].default_value = 0.8; vr.inputs["To Max"].default_value = 1.15
+    vr = N.new("ShaderNodeMapRange"); vr.inputs["To Min"].default_value = 0.5; vr.inputs["To Max"].default_value = 0.8
     L.new(rnd, vr.inputs["Value"]); L.new(vr.outputs["Result"], hsv.inputs["Value"])
     L.new(wall_col, hsv.inputs["Color"])
     wall_rgh = mix_rgb(nt, is_plaster, b_rgh, p_rgh)
@@ -275,28 +278,74 @@ def facade_material():
 
 
 def roof_material():
+    """Alte Hohlpfannen, je Dach anders verwittert, Moos und Ruß in den Fugen."""
     m, nt, bsdf = node_mat("Dach")
-    uv = nt.nodes.new("ShaderNodeUVMap").outputs["UV"]
-    c, r, n = pbr_set(nt, "clay_roof_tiles_02", scaled(nt, uv, 2.5))
-    nt.links.new(c, bsdf.inputs["Base Color"])
-    nt.links.new(r, bsdf.inputs["Roughness"])
-    nt.links.new(n, bsdf.inputs["Normal"])
+    N, L = nt.nodes, nt.links
+    uv = N.new("ShaderNodeUVMap").outputs["UV"]
+    c, r, n = pbr_set(nt, "clay_roof_tiles", scaled(nt, uv, 4.0))
+    rnd = N.new("ShaderNodeObjectInfo").outputs["Random"]
+    hsv = N.new("ShaderNodeHueSaturation")
+    L.new(mth(nt, "ADD", mth(nt, "MULTIPLY", rnd, 0.05), 0.475), hsv.inputs["Hue"])
+    L.new(mth(nt, "ADD", mth(nt, "MULTIPLY", rnd, 0.35), 0.6), hsv.inputs["Saturation"])
+    L.new(mth(nt, "ADD", mth(nt, "MULTIPLY", rnd, 0.45), 0.55), hsv.inputs["Value"])
+    L.new(c, hsv.inputs["Color"])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.35; nz.inputs["Detail"].default_value = 6
+    L.new(N.new("ShaderNodeNewGeometry").outputs["Position"], nz.inputs["Vector"])
+    moss = mth(nt, "MULTIPLY", mth(nt, "GREATER_THAN", nz.outputs["Fac"], 0.58), 0.35)
+    col = mix_rgb(nt, moss, hsv.outputs["Color"], (0.05, 0.055, 0.03, 1))
+    L.new(col, bsdf.inputs["Base Color"])
+    L.new(r, bsdf.inputs["Roughness"])
+    L.new(n, bsdf.inputs["Normal"])
     return m
 
 
 def pavement_material():
+    """Kopfsteinpflaster (Feldsteine) mit echter Höhe, Sand und Staub in den Fugen."""
     m, nt, bsdf = node_mat("Pflaster")
-    tc = nt.nodes.new("ShaderNodeTexCoord").outputs["Object"]
-    c, r, n = pbr_set(nt, "cobblestone_floor_08", scaled(nt, tc, 2.0))
-    # großflächige Schmutz-Variation gegen Kachelmuster
-    noise = nt.nodes.new("ShaderNodeTexNoise"); noise.inputs["Scale"].default_value = 0.05
-    nt.links.new(tc, noise.inputs["Vector"])
-    dirt = nt.nodes.new("ShaderNodeMix"); dirt.data_type = "RGBA"; dirt.blend_type = "MULTIPLY"
-    dirt.inputs["Factor"].default_value = 0.35
-    nt.links.new(c, dirt.inputs["A"]); nt.links.new(noise.outputs["Color"], dirt.inputs["B"])
-    nt.links.new(dirt.outputs["Result"], bsdf.inputs["Base Color"])
-    nt.links.new(r, bsdf.inputs["Roughness"])
-    nt.links.new(n, bsdf.inputs["Normal"])
+    N, L = nt.nodes, nt.links
+    tc = N.new("ShaderNodeTexCoord").outputs["Object"]
+    vec = scaled(nt, tc, 1.7)
+    c, r, n = pbr_set(nt, "cobblestone_05", vec)
+    disp = img_node(nt, "cobblestone_05_disp_2k.png", True)
+    L.new(vec, disp.inputs["Vector"])
+    h = disp.outputs["Color"]
+    joint = N.new("ShaderNodeMapRange"); joint.inputs["From Min"].default_value = 0.42
+    joint.inputs["From Max"].default_value = 0.22
+    L.new(h, joint.inputs["Value"])
+    col = mix_rgb(nt, mth(nt, "MULTIPLY", joint.outputs["Result"], 0.85), c, (0.16, 0.13, 0.095, 1))
+    # großflächig Staub und Pferdemist-Spuren gegen Kachelmuster
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.08; nz.inputs["Detail"].default_value = 5
+    L.new(tc, nz.inputs["Vector"])
+    dust = N.new("ShaderNodeMapRange"); dust.inputs["From Min"].default_value = 0.4
+    dust.inputs["From Max"].default_value = 0.7; dust.inputs["To Max"].default_value = 0.45
+    L.new(nz.outputs["Fac"], dust.inputs["Value"])
+    col = mix_rgb(nt, dust.outputs["Result"], col, (0.2, 0.17, 0.13, 1))
+    nz2 = N.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 0.6
+    L.new(tc, nz2.inputs["Vector"])
+    col = mul_rgb(nt, col, mix_rgb(nt, nz2.outputs["Fac"], (0.75, 0.75, 0.75, 1), (1.1, 1.1, 1.1, 1)))
+    # Pferdeäpfel und Strohreste, dunkle Fahrspur in Platzmitte (Abstand zur Fahrlinie als Attribut "spur")
+    vo = N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 0.9
+    L.new(tc, vo.inputs["Vector"])
+    dung = mth(nt, "LESS_THAN", vo.outputs["Distance"], 0.035)
+    col = mix_rgb(nt, mth(nt, "MULTIPLY", dung, 0.9), col, (0.06, 0.045, 0.02, 1))
+    vo2 = N.new("ShaderNodeTexVoronoi"); vo2.inputs["Scale"].default_value = 3.0
+    L.new(tc, vo2.inputs["Vector"])
+    straw = mth(nt, "LESS_THAN", vo2.outputs["Distance"], 0.03)
+    col = mix_rgb(nt, mth(nt, "MULTIPLY", straw, 0.7), col, (0.55, 0.45, 0.2, 1))
+    spur = attr(nt, "spur").outputs["Fac"]
+    tr = N.new("ShaderNodeMapRange"); tr.inputs["From Min"].default_value = 0.0; tr.inputs["From Max"].default_value = 6.0
+    tr.inputs["To Min"].default_value = 0.78
+    L.new(spur, tr.inputs["Value"])
+    col = _scale_rgb(nt, col, tr.outputs["Result"])
+    L.new(col, bsdf.inputs["Base Color"])
+    L.new(mix_f(nt, joint.outputs["Result"], r, 0.95), bsdf.inputs["Roughness"])
+    L.new(n, bsdf.inputs["Normal"])
+    dn = N.new("ShaderNodeDisplacement"); dn.inputs["Scale"].default_value = 0.05
+    dn.inputs["Midlevel"].default_value = 0.5
+    L.new(h, dn.inputs["Height"])
+    out = [x for x in N if x.type == "OUTPUT_MATERIAL"][0]
+    L.new(dn.outputs["Displacement"], out.inputs["Displacement"])
+    m.displacement_method = "BOTH"
     return m
 
 
@@ -308,8 +357,293 @@ def plain_material(name, rgb, rough=0.6):
 
 
 M_FACADE = facade_material()
+
+
+# ---------------------------------------------------------------- Materialien für den Fassaden-Baukasten
+def attr(nt, name):
+    a = nt.nodes.new("ShaderNodeAttribute")
+    a.attribute_name = name
+    return a
+
+
+def mul_rgb(nt, a, b):
+    n = nt.nodes.new("ShaderNodeMix"); n.data_type = "RGBA"; n.blend_type = "MULTIPLY"
+    n.inputs["Factor"].default_value = 1.0
+    for key, v in (("A", a), ("B", b)):
+        if isinstance(v, (tuple, list)):
+            n.inputs[key].default_value = (*v[:3], 1.0)
+        else:
+            nt.links.new(v, n.inputs[key])
+    return n.outputs["Result"]
+
+
+def grime(nt, col, ao_strength=0.5, streaks=0.15, foot=0.35):
+    """Alterung: Umgebungsverdeckung in Ecken, senkrechte Regenspuren, Spritzschmutz am Fuß."""
+    N, L = nt.nodes, nt.links
+    ao = N.new("ShaderNodeAmbientOcclusion"); ao.samples = 6; ao.only_local = True
+    ao.inputs["Distance"].default_value = 0.4
+    aof = N.new("ShaderNodeMapRange")
+    aof.inputs["To Min"].default_value = 1.0 - ao_strength
+    L.new(ao.outputs["AO"], aof.inputs["Value"])
+    pos = N.new("ShaderNodeNewGeometry").outputs["Position"]
+    sc = N.new("ShaderNodeVectorMath"); sc.operation = "MULTIPLY"
+    sc.inputs[1].default_value = (2.5, 2.5, 0.12)
+    L.new(pos, sc.inputs[0])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.0; nz.inputs["Detail"].default_value = 6
+    L.new(sc.outputs[0], nz.inputs["Vector"])
+    st = N.new("ShaderNodeMapRange"); st.inputs["From Min"].default_value = 0.35; st.inputs["From Max"].default_value = 0.7
+    st.inputs["To Min"].default_value = 1.0 - streaks
+    L.new(nz.outputs["Fac"], st.inputs["Value"])
+    hb = attr(nt, "hb").outputs["Fac"]
+    ft = N.new("ShaderNodeMapRange"); ft.inputs["From Min"].default_value = 0.0; ft.inputs["From Max"].default_value = 0.9
+    ft.inputs["To Min"].default_value = 1.0 - foot
+    L.new(hb, ft.inputs["Value"])
+    f = mth(nt, "MULTIPLY", mth(nt, "MULTIPLY", aof.outputs["Result"], st.outputs["Result"]), ft.outputs["Result"])
+    return _scale_rgb(nt, col, f)
+
+
+def _scale_rgb(nt, col, f):
+    n = nt.nodes.new("ShaderNodeVectorMath"); n.operation = "SCALE"
+    nt.links.new(col, n.inputs[0]); nt.links.new(f, n.inputs["Scale"])
+    return n.outputs[0]
+
+
+def uv_m(nt, size, jitter=True):
+    uv = nt.nodes.new("ShaderNodeUVMap").outputs["UV"]
+    if jitter:  # je Haus versetzt, damit sich das Fotomuster nicht wiederholt
+        var = attr(nt, "var").outputs["Fac"]
+        off = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(mth(nt, "MULTIPLY", var, 13.7), off.inputs["X"])
+        nt.links.new(mth(nt, "MULTIPLY", var, 7.3), off.inputs["Y"])
+        a = nt.nodes.new("ShaderNodeVectorMath"); a.operation = "ADD"
+        nt.links.new(uv, a.inputs[0]); nt.links.new(off.outputs[0], a.inputs[1])
+        uv = a.outputs[0]
+    return scaled(nt, uv, size)
+
+
+def k_brick(name="K_Backstein", glazed=False):
+    m, nt, bsdf = node_mat(name)
+    N, L = nt.nodes, nt.links
+    c, r, n = pbr_set(nt, "castle_brick_02_red", uv_m(nt, 1.5))
+    var = attr(nt, "var").outputs["Fac"]
+    hsv = N.new("ShaderNodeHueSaturation")
+    L.new(mth(nt, "ADD", mth(nt, "MULTIPLY", var, 0.035), 0.475), hsv.inputs["Hue"])
+    L.new(mth(nt, "ADD", mth(nt, "MULTIPLY", var, 0.25), 0.95), hsv.inputs["Saturation"])
+    L.new(mth(nt, "ADD", mth(nt, "MULTIPLY", var, 0.3), 0.5), hsv.inputs["Value"])
+    L.new(c, hsv.inputs["Color"])
+    col = hsv.outputs["Color"]
+    if glazed:
+        col = mul_rgb(nt, col, (0.12, 0.16, 0.13))
+        bsdf.inputs["Roughness"].default_value = 0.22
+        bsdf.inputs["Coat Weight"].default_value = 0.6
+    else:
+        L.new(r, bsdf.inputs["Roughness"])
+    L.new(grime(nt, col, 0.55, 0.18, 0.3), bsdf.inputs["Base Color"])
+    L.new(n, bsdf.inputs["Normal"])
+    return m
+
+
+def k_plaster(name, light=0.0, white=None, ao=0.5, streak=0.2, rust=False):
+    m, nt, bsdf = node_mat(name)
+    N, L = nt.nodes, nt.links
+    c, r, n = pbr_set(nt, "painted_plaster_wall", uv_m(nt, 2.0))
+    grey = N.new("ShaderNodeHueSaturation"); grey.inputs["Saturation"].default_value = 0.1
+    grey.inputs["Value"].default_value = 1.35
+    L.new(c, grey.inputs["Color"])
+    tint = attr(nt, "tint").outputs["Color"] if white is None else None
+    base = white if white is not None else tint
+    if light and white is None:
+        base = mix_rgb(nt, light, tint, (0.9, 0.88, 0.84, 1))
+    col = mul_rgb(nt, grey.outputs["Color"], base)
+    nrm = n
+    if rust:
+        # Quaderfugen im Erdgeschoss (nur Putzfassaden mit Rustika)
+        hb = attr(nt, "hb").outputs["Fac"]
+        flag = attr(nt, "flag").outputs["Fac"]
+        inside = mth(nt, "MULTIPLY", mth(nt, "GREATER_THAN", hb, 0.6), mth(nt, "LESS_THAN", hb, 3.95))
+        g = mth(nt, "MULTIPLY", band(nt, hb, 0.42, 0.03, 0.6), mth(nt, "MULTIPLY", inside, flag))
+        col = mix_rgb(nt, mth(nt, "MULTIPLY", g, 0.45), col, (0.1, 0.09, 0.08, 1))
+        bump = N.new("ShaderNodeBump"); bump.inputs["Distance"].default_value = 0.02
+        L.new(mth(nt, "SUBTRACT", 1.0, g), bump.inputs["Height"]); L.new(n, bump.inputs["Normal"])
+        nrm = bump.outputs["Normal"]
+    L.new(grime(nt, col, ao, streak, 0.4), bsdf.inputs["Base Color"])
+    L.new(r, bsdf.inputs["Roughness"])
+    L.new(nrm, bsdf.inputs["Normal"])
+    return m
+
+
+def k_stone():
+    m, nt, bsdf = node_mat("K_Sandstein")
+    c, r, n = pbr_set(nt, "old_sandstone_02", uv_m(nt, 1.53))
+    hsv = nt.nodes.new("ShaderNodeHueSaturation"); hsv.inputs["Saturation"].default_value = 0.45
+    hsv.inputs["Value"].default_value = 1.1
+    nt.links.new(c, hsv.inputs["Color"])
+    col = mul_rgb(nt, hsv.outputs["Color"], attr(nt, "tint").outputs["Color"])
+    nt.links.new(grime(nt, col, 0.5, 0.2, 0.3), bsdf.inputs["Base Color"])
+    nt.links.new(r, bsdf.inputs["Roughness"]); nt.links.new(n, bsdf.inputs["Normal"])
+    return m
+
+
+def k_paint(name, rough=0.4, planks=False):
+    """Gestrichenes Holz (Fensterrahmen, Türen, Läden): Farbe aus dem Attribut tint."""
+    m, nt, bsdf = node_mat(name)
+    N, L = nt.nodes, nt.links
+    tint = attr(nt, "tint").outputs["Color"]
+    if planks:
+        c, r, n = pbr_set(nt, "distressed_painted_planks", uv_m(nt, 1.6, False))
+        g = N.new("ShaderNodeHueSaturation"); g.inputs["Saturation"].default_value = 0.0
+        g.inputs["Value"].default_value = 1.5
+        L.new(c, g.inputs["Color"])
+        col = mul_rgb(nt, tint, mix_rgb(nt, 0.6, (1, 1, 1, 1), g.outputs["Color"]))
+        L.new(r, bsdf.inputs["Roughness"]); L.new(n, bsdf.inputs["Normal"])
+    else:
+        nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 8.0
+        L.new(N.new("ShaderNodeNewGeometry").outputs["Position"], nz.inputs["Vector"])
+        col = mul_rgb(nt, tint, mix_rgb(nt, nz.outputs["Fac"], (0.85, 0.85, 0.85, 1), (1.05, 1.05, 1.05, 1)))
+        bsdf.inputs["Roughness"].default_value = rough
+    L.new(grime(nt, col, 0.45, 0.12, 0.2), bsdf.inputs["Base Color"])
+    return m
+
+
+def k_glass():
+    m, nt, bsdf = node_mat("K_Glas")
+    N, L = nt.nodes, nt.links
+    bsdf.inputs["Base Color"].default_value = (0.92, 0.95, 0.93, 1)
+    bsdf.inputs["Transmission Weight"].default_value = 1.0
+    bsdf.inputs["Roughness"].default_value = 0.015
+    bsdf.inputs["IOR"].default_value = 1.52
+    bsdf.inputs["Thin Wall"].default_value = True
+    # altes Zylinderglas: leicht wellig, jede Scheibe etwas anders
+    var = attr(nt, "var").outputs["Fac"]
+    pos = N.new("ShaderNodeNewGeometry").outputs["Position"]
+    a = N.new("ShaderNodeVectorMath"); a.operation = "ADD"
+    L.new(pos, a.inputs[0]); L.new(var, a.inputs[1])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 2
+    L.new(a.outputs[0], nz.inputs["Vector"])
+    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.04
+    L.new(nz.outputs["Fac"], bump.inputs["Height"]); L.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
+def k_interior():
+    m, nt, bsdf = node_mat("K_Innenraum")
+    N, L = nt.nodes, nt.links
+    var = attr(nt, "var").outputs["Fac"]
+    shop = mth(nt, "GREATER_THAN", var, 0.88)
+    dark = mix_rgb(nt, var, (0.012, 0.010, 0.008, 1), (0.04, 0.03, 0.022, 1))
+    col = mix_rgb(nt, shop, dark, (0.11, 0.085, 0.06, 1))
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.5
+    L.new(N.new("ShaderNodeNewGeometry").outputs["Position"], nz.inputs["Vector"])
+    col = mul_rgb(nt, col, mix_rgb(nt, nz.outputs["Fac"], (0.5, 0.5, 0.5, 1), (1.4, 1.3, 1.2, 1)))
+    L.new(col, bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.8
+    return m
+
+
+def k_curtain():
+    m, nt, bsdf = node_mat("K_Gardine")
+    N, L = nt.nodes, nt.links
+    var = attr(nt, "var").outputs["Fac"]
+    bsdf.inputs["Base Color"].default_value = (0.78, 0.76, 0.7, 1)
+    bsdf.inputs["Roughness"].default_value = 0.9
+    uv = N.new("ShaderNodeUVMap").outputs["UV"]
+    vo = N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 70.0
+    L.new(uv, vo.inputs["Vector"])
+    lace = mth(nt, "GREATER_THAN", vo.outputs["Distance"], 0.25)
+    sheer = mth(nt, "GREATER_THAN", var, 1.0)
+    alpha = mix_f(nt, sheer, mth(nt, "ADD", mth(nt, "MULTIPLY", lace, 0.3), 0.55),
+                  mth(nt, "ADD", mth(nt, "MULTIPLY", lace, 0.25), 0.3))
+    L.new(alpha, bsdf.inputs["Alpha"])
+    bsdf.inputs["Subsurface Weight"].default_value = 0.0
+    return m
+
+
+def k_flat(name, rgb, rough, metallic=0.0, noise=True):
+    m, nt, bsdf = node_mat(name)
+    N, L = nt.nodes, nt.links
+    if noise:
+        nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 8
+        L.new(N.new("ShaderNodeNewGeometry").outputs["Position"], nz.inputs["Vector"])
+        col = mul_rgb(nt, attr(nt, "tint").outputs["Color"] if rgb is None else rgb,
+                      mix_rgb(nt, nz.outputs["Fac"], (0.7, 0.7, 0.7, 1), (1.15, 1.15, 1.15, 1)))
+        L.new(grime(nt, col, 0.4, 0.15, 0.2), bsdf.inputs["Base Color"])
+    else:
+        bsdf.inputs["Base Color"].default_value = (*rgb, 1)
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = metallic
+    return m
+
+
+def k_sidewalk():
+    m, nt, bsdf = node_mat("K_Granitplatten")
+    c, r, n = pbr_set(nt, "granite_tile", uv_m(nt, 2.3))
+    hsv = nt.nodes.new("ShaderNodeHueSaturation"); hsv.inputs["Saturation"].default_value = 0.4
+    hsv.inputs["Value"].default_value = 2.1
+    nt.links.new(c, hsv.inputs["Color"])
+    nt.links.new(grime(nt, hsv.outputs["Color"], 0.4, 0.2, 0.0), bsdf.inputs["Base Color"])
+    nt.links.new(r, bsdf.inputs["Roughness"]); nt.links.new(n, bsdf.inputs["Normal"])
+    return m
+
+
+def k_awning():
+    m, nt, bsdf = node_mat("K_Markise")
+    N, L = nt.nodes, nt.links
+    var = attr(nt, "var").outputs["Fac"]
+    ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.interpolation = "CONSTANT"
+    els = ramp.color_ramp.elements
+    els[0].color = (*lin((0.55, 0.12, 0.1)), 1)
+    els[1].position = 0.3; els[1].color = (*lin((0.2, 0.33, 0.22)), 1)
+    e = els.new(0.6); e.color = (*lin((0.45, 0.32, 0.18)), 1)
+    e = els.new(0.82); e.color = (*lin((0.25, 0.3, 0.4)), 1)
+    L.new(var, ramp.inputs["Fac"])
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(N.new("ShaderNodeUVMap").outputs["UV"], sep.inputs["Vector"])
+    stripe = band(nt, sep.outputs["X"], 0.5, 0.25, 0.0)
+    col = mix_rgb(nt, stripe, ramp.outputs["Color"], (*lin((0.85, 0.82, 0.72)), 1))
+    L.new(grime(nt, col, 0.3, 0.1, 0.0), bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.85
+    bsdf.inputs["Subsurface Weight"].default_value = 0.0
+    if "Sheen Weight" in bsdf.inputs:
+        bsdf.inputs["Sheen Weight"].default_value = 0.3
+    return m
+
+
+def lin(c):
+    return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c)
+
+
+KIT_MATS = {
+    "brick": k_brick(), "glazed": k_brick("K_Glasur", glazed=True),
+    "plaster": k_plaster("K_Putz", rust=True), "trim": k_plaster("K_Stuck", light=0.45, ao=0.6),
+    "niche": k_plaster("K_Nische_weiss", white=(*lin((0.86, 0.85, 0.8)), 1), ao=0.6, streak=0.25),
+    "stone": k_stone(), "frame": k_paint("K_Rahmen", 0.38), "wood": k_paint("K_Holz", planks=True),
+    "glass": k_glass(), "interior": k_interior(), "curtain": k_curtain(),
+    "timber": k_flat("K_Fachwerkholz", None, 0.75), "metal": k_flat("K_Zink", (0.33, 0.34, 0.35), 0.45, 0.6),
+    "sidewalk": k_sidewalk(), "awning": k_awning(),
+}
 M_ROOF = roof_material()
 M_PAVE = pavement_material()
+
+
+def copper_material():
+    """Kupferhelm, dunkel wie auf den Postkarten um 1905-1910 (heute grün; Farbe 1890 unsicher)."""
+    m, nt, bsdf = node_mat("Kupfer_Patina")
+    N, L = nt.nodes, nt.links
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.6; nz.inputs["Detail"].default_value = 8
+    L.new(N.new("ShaderNodeNewGeometry").outputs["Position"], nz.inputs["Vector"])
+    col = mix_rgb(nt, nz.outputs["Fac"], (*lin((0.08, 0.085, 0.08)), 1), (*lin((0.17, 0.2, 0.18)), 1))
+    L.new(col, bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.55
+    bsdf.inputs["Metallic"].default_value = 0.3
+    # senkrechte Falzen der Kupferbahnen
+    pos = N.new("ShaderNodeSeparateXYZ"); L.new(N.new("ShaderNodeTexCoord").outputs["Object"], pos.inputs["Vector"])
+    wav = N.new("ShaderNodeTexWave"); wav.inputs["Scale"].default_value = 1.6
+    L.new(N.new("ShaderNodeTexCoord").outputs["Object"], wav.inputs["Vector"])
+    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.3
+    L.new(wav.outputs["Fac"], bump.inputs["Height"]); L.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
+M_COPPER = copper_material()
 
 # ---------------------------------------------------------------- Gebäude
 # Kirchen ohne Fensterraster; was es 1890 noch nicht gab, wird nicht gebaut (research/1890/faktencheck.md)
@@ -317,6 +651,13 @@ NO_WINDOWS = {"DENILD8700002yTP", "DENILD8700002A7h"}   # St. Johannis, St. Nico
 NOT_IN_1890 = {"DENILD8700002wzU"}                       # Wasserturm (1907)
 coll = bpy.data.collections.new("Gebaeude_LoD2")
 scene.collection.children.link(coll)
+replaced, SIGNS, LANTERNS = set(), [], []
+if BAUKASTEN:
+    import fassaden
+    kit_coll = bpy.data.collections.new("Fassaden_Baukasten")
+    scene.collection.children.link(kit_coll)
+    data["buildings"] = [b for b in data["buildings"] if b["id"] not in NOT_IN_1890]
+    replaced, SIGNS, _, LANTERNS = fassaden.build(data, kit_coll, KIT_MATS, PATH, skip_ids=NO_WINDOWS | NOT_IN_1890)
 built = 0
 for b in data["buildings"]:
     pts = [q for _, p in b["s"] for q in p]
@@ -327,11 +668,13 @@ for b in data["buildings"]:
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
     eave_layer = bm.faces.layers.float.new("eave")
+    hb_layer = bm.verts.layers.float.new("hb")
+    var_layer = bm.faces.layers.float.new("var")
     zmin = min(q[2] for q in pts)
     walls_top = [q[2] for k, p in b["s"] if k == "wall" for q in p]
     eave_h = (max(walls_top) - zmin) if walls_top else 0.0
     for kind, poly in b["s"]:
-        if kind in ("closure", "ground"):
+        if kind in ("closure", "ground") or id(poly) in replaced:
             continue
         verts = [bm.verts.new((q[0], q[1], q[2])) for q in poly]
         try:
@@ -339,7 +682,14 @@ for b in data["buildings"]:
         except ValueError:
             continue
         f.material_index = 0 if kind == "wall" else 1
+        if b["id"] == "DENILD8700002yTP" and kind == "roof" and min(q[2] for q in poly) > zmin + 40:
+            f.material_index = 2  # Turmhelm Kupfer
         f[eave_layer] = -1.0 if b["id"] in NO_WINDOWS else eave_h - 0.6
+        f[var_layer] = 0.35
+        for v in verts:
+            v[hb_layer] = v.co.z - zmin
+        if b["id"] in NO_WINDOWS and kind == "wall":
+            f.material_index = 3  # Kirchen: Backstein wie der Baukasten
         # UV: Wand = (Weg entlang der Wand, Höhe über Gebäudefuß); Dach = Draufsicht
         if kind == "wall":
             a, c = Vector(poly[0][:2]), Vector(poly[1][:2])
@@ -366,17 +716,51 @@ for b in data["buildings"]:
     bm.free()
     me.materials.append(M_FACADE)
     me.materials.append(M_ROOF)
+    me.materials.append(M_COPPER)
+    me.materials.append(KIT_MATS["brick"])
     ob = bpy.data.objects.new(me.name, me)
     coll.objects.link(ob)
     built += 1
 print("Gebäude gebaut:", built)
+
+# ---------------------------------------------------------------- Schilder (Schrift: Old Standard TT / UnifrakturMaguntia, OFL)
+FONTS = {}
+for key, fn in (("antiqua", "OldStandard-Bold.ttf"), ("fraktur", "UnifrakturMaguntia-Book.ttf")):
+    p = os.path.join(HERE, "assets", "fonts", fn)
+    if os.path.exists(p):
+        FONTS[key] = bpy.data.fonts.load(p, check_existing=True)
+M_GOLD = plain_material("Blattgold", (0.83, 0.62, 0.3), 0.3)
+M_GOLD.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
+M_SIGNPAINT = plain_material("Schildfarbe_schwarz", (0.02, 0.02, 0.02), 0.5)
+from mathutils import Matrix
+for fr, font, text, u, z, d, h in SIGNS:
+    cu = bpy.data.curves.new("Schild", "FONT")
+    cu.body = text
+    if font in FONTS:
+        cu.font = FONTS[font]
+    cu.align_x = "CENTER"; cu.align_y = "CENTER"
+    cu.size = h
+    cu.extrude = 0.006
+    ob = bpy.data.objects.new("Schild_" + text, cu)
+    scene.collection.objects.link(ob)
+    pos = fr.P(u, z, d + 0.008)
+    rot = Matrix((fr.U, Vector((0, 0, 1)), fr.N)).transposed().to_4x4()
+    ob.matrix_world = Matrix.Translation(pos) @ rot
+    ob.data.materials.append(M_GOLD if d > 0.05 else M_SIGNPAINT)
+    # Schrift auf die Breite des Schildbretts begrenzen
+    bpy.context.view_layer.update()
+    w = ob.dimensions.x
+    maxw = 3.4 if d > 0.05 else 9.0
+    if w > maxw:
+        cu.size = h * maxw / w
+print("Schilder:", len(SIGNS))
 
 # ---------------------------------------------------------------- Gelände (Pflaster)
 xs = [p[0] for p in PATH]
 ys = [p[1] for p in PATH]
 x0, x1 = min(xs) - KEEP_RADIUS, max(xs) + KEEP_RADIUS
 y0, y1 = min(ys) - KEEP_RADIUS, max(ys) + KEEP_RADIUS
-step = 4.0
+step = 2.0
 nx, ny = int((x1 - x0) / step) + 1, int((y1 - y0) / step) + 1
 bm = bmesh.new()
 grid = []
@@ -392,15 +776,179 @@ for j in range(ny - 1):
 me = bpy.data.meshes.new("Pflaster")
 bm.to_mesh(me)
 bm.free()
+sp = me.attributes.new("spur", "FLOAT", "POINT")
+sp.data.foreach_set("value", [dist_to_path(v.co.x, v.co.y) for v in me.vertices])
 me.materials.append(M_PAVE)
 for p in me.polygons:
     p.use_smooth = True
 ground = bpy.data.objects.new("Pflaster", me)
 scene.collection.objects.link(ground)
+# echte Höhe der Pflastersteine: adaptive Unterteilung (fein nahe der Kamera, grob in der Ferne)
+sub = ground.modifiers.new("Unterteilung", "SUBSURF")
+sub.subdivision_type = "SIMPLE"
+sub.levels = 0
+if hasattr(sub, "use_adaptive_subdivision"):
+    sub.use_adaptive_subdivision = True
+    scene.cycles.dicing_rate = opt("--dicing", 1.5)
+    scene.cycles.offscreen_dicing_scale = 8.0
+
+# ---------------------------------------------------------------- Gaslaternen (Gusseisen, Lüneburg hat Gas seit 1858)
+M_IRON = plain_material("Gusseisen_gruen", lin((0.05, 0.08, 0.06)), 0.45)
+M_LGLASS = KIT_MATS["glass"]
+
+
+def lantern_template():
+    c = bpy.data.collections.new("Vorlage_Gaslaterne")
+    parts = []
+
+    def add(kind, mat, **kw):
+        getattr(bpy.ops.mesh, "primitive_%s_add" % kind)(**kw)
+        o = bpy.context.active_object
+        o.data.materials.append(mat)
+        for col in o.users_collection:
+            col.objects.unlink(o)
+        c.objects.link(o)
+        parts.append(o)
+        return o
+
+    add("cylinder", M_IRON, radius=0.16, depth=0.45, location=(0, 0, 0.22), vertices=16)
+    add("cone", M_IRON, radius1=0.12, radius2=0.06, depth=0.4, location=(0, 0, 0.65), vertices=16)
+    add("cone", M_IRON, radius1=0.06, radius2=0.042, depth=2.3, location=(0, 0, 2.0), vertices=12)
+    for z in (0.9, 3.1):
+        add("torus", M_IRON, major_radius=0.06, minor_radius=0.02, location=(0, 0, z))
+    add("cylinder", M_IRON, radius=0.018, depth=0.7, location=(0, 0, 2.75), rotation=(0, math.radians(90), 0))
+    add("cylinder", M_IRON, radius=0.04, depth=0.12, location=(0, 0, 3.2), vertices=12)
+    add("cone", M_LGLASS, radius1=0.17, radius2=0.26, depth=0.55, location=(0, 0, 3.55), vertices=4,
+        rotation=(0, 0, math.radians(45)))
+    add("cone", M_IRON, radius1=0.32, radius2=0.02, depth=0.3, location=(0, 0, 3.98), vertices=4,
+        rotation=(0, 0, math.radians(45)))
+    add("cylinder", M_IRON, radius=0.27, depth=0.03, location=(0, 0, 3.83), vertices=4, rotation=(0, 0, math.radians(45)))
+    for k in range(4):
+        a = math.radians(45 + 90 * k)
+        add("cylinder", M_IRON, radius=0.012, depth=0.56, location=(0.22 * math.cos(a), 0.22 * math.sin(a), 3.55),
+            rotation=(0, 0, 0))
+    add("uv_sphere", M_IRON, radius=0.04, location=(0, 0, 4.18), segments=12, ring_count=6)
+    return c
+
+
+def cart_template():
+    """Zweirädriger Handkarren (Bäcker, Händler): Kasten aus Brettern, Speichenräder, Deichselholme."""
+    c = bpy.data.collections.new("Vorlage_Handkarren")
+    M_CW = KIT_MATS["wood"]
+    wood = plain_material("Karrenholz", lin((0.36, 0.27, 0.18)), 0.75)
+
+    def add(kind, mat, **kw):
+        getattr(bpy.ops.mesh, "primitive_%s_add" % kind)(**kw)
+        o = bpy.context.active_object
+        o.data.materials.append(mat)
+        for col in o.users_collection:
+            col.objects.unlink(o)
+        c.objects.link(o)
+        return o
+
+    R = 0.55
+    for sx in (-0.62, 0.62):
+        add("torus", M_IRON, major_radius=R, minor_radius=0.035, location=(sx, 0, R), rotation=(0, math.radians(90), 0),
+            major_segments=32, minor_segments=8)
+        add("cylinder", wood, radius=0.09, depth=0.18, location=(sx, 0, R), rotation=(0, math.radians(90), 0))
+        for k in range(10):
+            a = math.pi * k / 10
+            add("cylinder", wood, radius=0.018, depth=2 * R - 0.06, location=(sx, 0, R),
+                rotation=(a, 0, 0))
+    add("cylinder", M_IRON, radius=0.03, depth=1.35, location=(0, 0, R), rotation=(0, math.radians(90), 0))
+    add("cube", wood, size=1, location=(0, 0.05, R + 0.18), scale=(1.1, 1.5, 0.05))
+    for sx in (-0.55, 0.55):
+        add("cube", wood, size=1, location=(sx, 0.05, R + 0.36), scale=(0.04, 1.5, 0.32))
+    for sy in (-0.7, 0.8):
+        add("cube", wood, size=1, location=(0, sy, R + 0.36), scale=(1.1, 0.04, 0.32))
+    for sx in (-0.42, 0.42):
+        add("cylinder", wood, radius=0.03, depth=1.6, location=(sx, 1.4, R - 0.05),
+            rotation=(math.radians(100), 0, 0))
+    return c
+
+
+if LANTERNS:
+    cc = cart_template()
+    rng_k = random.Random(3)
+    for p, ang in LANTERNS[1::4]:
+        e = bpy.data.objects.new("Handkarren", None)
+        e.instance_type = "COLLECTION"; e.instance_collection = cc
+        off = Vector((math.cos(ang), math.sin(ang), 0))
+        side = Vector((-off.y, off.x, 0))
+        q = p + off * 1.3 + side * rng_k.uniform(3.0, 6.0)
+        e.location = (q.x, q.y, terrain_z(q.x, q.y))
+        e.rotation_euler = (math.radians(-9), 0, ang + math.radians(rng_k.uniform(60, 120)))
+        scene.collection.objects.link(e)
+
+if LANTERNS:
+    lc = lantern_template()
+    for p, ang in LANTERNS:
+        e = bpy.data.objects.new("Gaslaterne", None)
+        e.instance_type = "COLLECTION"; e.instance_collection = lc
+        e.location = p; e.rotation_euler = (0, 0, ang)
+        scene.collection.objects.link(e)
+    print("Gaslaternen:", len(LANTERNS))
+
+# ---------------------------------------------------------------- Schornsteine auf den Dächern, Brennerei-Schornstein Nr. 22
+import fassaden as _fk
+chim = _fk.Acc("Schornsteine")
+
+
+def wbox(acc, x, y, z0, z1, sx, sy, ang, tint=(1, 1, 1)):
+    ca, sa = math.cos(ang), math.sin(ang)
+    def P(u, v, z):
+        return Vector((x + u * ca - v * sa, y + u * sa + v * ca, z))
+    cs = [(-sx, -sy), (sx, -sy), (sx, sy), (-sx, sy)]
+    for i in range(4):
+        (u0, v0), (u1, v1) = cs[i], cs[(i + 1) % 4]
+        L = math.hypot(u1 - u0, v1 - v0)
+        acc.add([P(u0, v0, z0), P(u1, v1, z0), P(u1, v1, z1), P(u0, v0, z1)],
+                [(0, z0), (L, z0), (L, z1), (0, z1)], [2, 2, 2, 2], tint, 0.4)
+    acc.add([P(*c_, z1) for c_ in cs], [(c_[0], c_[1]) for c_ in cs], [2] * 4, tint, 0.4)
+
+
+rng_c = random.Random(22)
+for b in data["buildings"]:
+    roofs = [p for k, p in b["s"] if k == "roof"]
+    if not roofs or b["id"] in NO_WINDOWS:
+        continue
+    pts = [q for p in roofs for q in p]
+    cx = sum(q[0] for q in pts) / len(pts); cy = sum(q[1] for q in pts) / len(pts)
+    if dist_to_path(cx, cy) > 90:
+        continue
+    zt = max(q[2] for q in pts)
+    ridge = [q for q in pts if q[2] > zt - 0.25]
+    a, c_ = ridge[0], max(ridge, key=lambda q: (q[0] - ridge[0][0]) ** 2 + (q[1] - ridge[0][1]) ** 2)
+    ang = math.atan2(c_[1] - a[1], c_[0] - a[0])
+    for t in ([0.25, 0.75] if rng_c.random() < 0.5 else [rng_c.uniform(0.2, 0.8)]):
+        x = a[0] + (c_[0] - a[0]) * t; y = a[1] + (c_[1] - a[1]) * t
+        wbox(chim, x, y, zt - 1.5, zt + rng_c.uniform(0.8, 1.6), 0.3, 0.4, ang)
+# Brennerei Wiegels, Am Sande 22: 30 m Schornstein um 1865 im Hof
+for b in data["buildings"]:
+    if "Am Sande 22" in b.get("addr", []):
+        g = [q for k, p in b["s"] if k == "ground" for q in p]
+        gx = sum(q[0] for q in g) / len(g); gy = sum(q[1] for q in g) / len(g); gz = min(q[2] for q in g)
+        # vom Platz weg nach hinten in den Hof
+        d, pnear, _ = __import__("fassaden_analyse").nearest_on_path(gx, gy, PATH)
+        vx, vy = (gx - pnear[0]) / d, (gy - pnear[1]) / d
+        x, y = gx + vx * 14, gy + vy * 14
+        seg = 16
+        for k in range(seg):
+            a0, a1 = 2 * math.pi * k / seg, 2 * math.pi * (k + 1) / seg
+            for z0, z1, r0, r1 in ((gz, gz + 28.5, 1.15, 0.7), (gz + 28.5, gz + 30.0, 0.85, 0.85)):
+                P = [Vector((x + r0 * math.cos(a0), y + r0 * math.sin(a0), z0)),
+                     Vector((x + r0 * math.cos(a1), y + r0 * math.sin(a1), z0)),
+                     Vector((x + r1 * math.cos(a1), y + r1 * math.sin(a1), z1)),
+                     Vector((x + r1 * math.cos(a0), y + r1 * math.sin(a0), z1))]
+                L0 = r0 * (a1 - a0)
+                chim.add(P, [(k * L0, z0), ((k + 1) * L0, z0), ((k + 1) * L0, z1), (k * L0, z1)], [5] * 4, (1, 1, 1), 0.7)
+        print("Brennerei-Schornstein bei", round(x), round(y))
+        break
+chim.to_object(KIT_MATS["brick"], scene.collection)
 
 # ---------------------------------------------------------------- Himmel (echtes HDRI, CC0) mit Sonne
-# 27.8.1890, 10 Uhr Ortszeit: Sonne etwa 40° hoch, Azimut etwa 130° (Südost)
-SUN_EL, SUN_AZ = math.radians(40.0), math.radians(130.0)
+# 27.8.1890, 9 Uhr Ortszeit (Drehbuch: Glockenschlag neun Am Sande): Sonne etwa 31° hoch, Azimut etwa 108° (Ostsüdost)
+SUN_EL, SUN_AZ = math.radians(opt("--sun-el", 31.0)), math.radians(opt("--sun-az", 108.0))
 world = bpy.data.worlds.new("Himmel")
 scene.world = world
 world.use_nodes = True
@@ -430,7 +978,8 @@ wn.links.new(mapping.outputs["Vector"], env.inputs["Vector"])
 bg.inputs["Strength"].default_value = 1.0
 wn.links.new(env.outputs["Color"], bg.inputs["Color"])
 wn.links.new(bg.outputs["Background"], wout.inputs["Surface"])
-print("HDRI-Sonne bei u =", round(u, 3), "Höhe", round(90 - (iy + 0.5) / h * 180, 1), "Grad")
+# Blender speichert Bildzeilen von unten nach oben
+print("HDRI-Sonne bei u =", round(u, 3), "Höhe", round((iy + 0.5) / h * 180 - 90, 1), "Grad")
 
 # ---------------------------------------------------------------- Kutsche nach Referenzbild (Platzhalter bis MPFB2/Pferdemodell)
 rig = bpy.data.objects.new("Kutsche", None)
@@ -463,7 +1012,8 @@ M_COAT = fur_material("Wollrock", (0.022, 0.022, 0.024), (0.010, 0.010, 0.011))
 M_HAT = plain_material("Zylinder", (0.012, 0.012, 0.012), 0.35)
 M_SKIN = plain_material("Haut", (0.55, 0.36, 0.27), 0.5)
 M_HAIR = plain_material("Haar", (0.06, 0.04, 0.025), 0.6)
-M_LEATHER = plain_material("Leder_schwarz", (0.012, 0.010, 0.009), 0.3)
+M_LEATHER = fur_material("Leder", (0.045, 0.028, 0.018), (0.02, 0.013, 0.009))
+M_LEATHER.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.42
 M_BRASS = plain_material("Messing", (0.75, 0.55, 0.25), 0.25)
 M_BRASS.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
 M_WOOD = plain_material("Holz_dunkel", (0.04, 0.025, 0.015), 0.45)
@@ -529,10 +1079,11 @@ def horse(name, x, y0, ground):
 
 
 GROUND = -EYE  # Pflaster relativ zur Augenhöhe
-horse("Pferd_links", -0.55, 2.1, GROUND)
-horse("Pferd_rechts", 0.55, 2.1, GROUND)
-prim("cylinder", "Deichsel", M_WOOD, radius=0.04, depth=3.2, location=(0, 3.2, GROUND + 1.0),
-     rotation=(math.radians(86), 0, 0))
+if PLATZHALTER:
+    horse("Pferd_links", -0.55, 2.1, GROUND)
+    horse("Pferd_rechts", 0.55, 2.1, GROUND)
+    prim("cylinder", "Deichsel", M_WOOD, radius=0.04, depth=3.2, location=(0, 3.2, GROUND + 1.0),
+         rotation=(math.radians(86), 0, 0))
 
 # Bocklehne direkt vor dem Fahrgast, mit Messingstange (wie im Referenzbild)
 prim("cube", "Bocklehne", M_LEATHER, size=1, location=(0, 0.62, -0.62), scale=(1.45, 0.10, 0.42))
@@ -541,35 +1092,36 @@ prim("cylinder", "Messingstange", M_BRASS, radius=0.016, depth=1.5, location=(0,
 prim("cube", "Bock", M_WOOD, size=1, location=(0, 1.3, -1.0), scale=(1.4, 0.9, 0.5))
 prim("cube", "Spritzbrett", M_LEATHER, size=1, location=(0, 1.8, -0.95), scale=(1.3, 0.05, 0.45))
 
-# Kutscher Hinnerk von hinten: Rock, Schultern, Arme zu den Zügeln, Kopf, Zylinder
-K = (-0.38, 1.25, -0.58)  # Kutscher links auf dem Bock, damit die Pferde sichtbar bleiben
-coat = skin_body("Hinnerk_Rock",
-                 [(0, 0, 0), (0, 0, 0.32), (0, 0, 0.58), (0, 0.02, 0.74),
-                  (-0.23, 0.0, 0.64), (-0.27, 0.22, 0.38), (-0.13, 0.42, 0.34),
-                  (0.23, 0.0, 0.64), (0.27, 0.22, 0.38), (0.13, 0.42, 0.34)],
-                 [(0, 1), (1, 2), (2, 3), (2, 4), (4, 5), (5, 6), (2, 7), (7, 8), (8, 9)],
-                 [(0.24, 0.20), (0.22, 0.17), (0.25, 0.16), (0.075, 0.075),
-                  0.10, 0.075, 0.055, 0.10, 0.075, 0.055], M_COAT, loc=K)
-prim("uv_sphere", "Hinnerk_Kopf", M_SKIN, radius=0.105, location=(K[0], K[1] + 0.02, K[2] + 0.88),
-     scale=(0.92, 1.0, 1.08), segments=32, ring_count=16)
-prim("uv_sphere", "Hinnerk_Haar", M_HAIR, radius=0.11, location=(K[0], K[1] + 0.0, K[2] + 0.89),
-     scale=(0.95, 0.98, 1.0), segments=32, ring_count=16)
-prim("cylinder", "Hinnerk_Krempe", M_HAT, radius=0.165, depth=0.014, location=(K[0], K[1] + 0.02, K[2] + 0.975))
-prim("cone", "Hinnerk_Zylinder", M_HAT, radius1=0.10, radius2=0.108, depth=0.17,
-     location=(K[0], K[1] + 0.02, K[2] + 1.06))
+if PLATZHALTER:  # Pferde und Kutscher kommen als KI-Video (konzept/pferde-kutscher-video-prompts.md)
+    # Kutscher Hinnerk von hinten: Rock, Schultern, Arme zu den Zügeln, Kopf, Zylinder
+    K = (-0.38, 1.25, -0.58)  # Kutscher links auf dem Bock, damit die Pferde sichtbar bleiben
+    coat = skin_body("Hinnerk_Rock",
+                     [(0, 0, 0), (0, 0, 0.32), (0, 0, 0.58), (0, 0.02, 0.74),
+                      (-0.23, 0.0, 0.64), (-0.27, 0.22, 0.38), (-0.13, 0.42, 0.34),
+                      (0.23, 0.0, 0.64), (0.27, 0.22, 0.38), (0.13, 0.42, 0.34)],
+                     [(0, 1), (1, 2), (2, 3), (2, 4), (4, 5), (5, 6), (2, 7), (7, 8), (8, 9)],
+                     [(0.24, 0.20), (0.22, 0.17), (0.25, 0.16), (0.075, 0.075),
+                      0.10, 0.075, 0.055, 0.10, 0.075, 0.055], M_COAT, loc=K)
+    prim("uv_sphere", "Hinnerk_Kopf", M_SKIN, radius=0.105, location=(K[0], K[1] + 0.02, K[2] + 0.88),
+         scale=(0.92, 1.0, 1.08), segments=32, ring_count=16)
+    prim("uv_sphere", "Hinnerk_Haar", M_HAIR, radius=0.11, location=(K[0], K[1] + 0.0, K[2] + 0.89),
+         scale=(0.95, 0.98, 1.0), segments=32, ring_count=16)
+    prim("cylinder", "Hinnerk_Krempe", M_HAT, radius=0.165, depth=0.014, location=(K[0], K[1] + 0.02, K[2] + 0.975))
+    prim("cone", "Hinnerk_Zylinder", M_HAT, radius1=0.10, radius2=0.108, depth=0.17,
+         location=(K[0], K[1] + 0.02, K[2] + 1.06))
 
-# Zügel von den Händen zu den Pferdemäulern
-for hx, px_ in ((-0.13, -0.55), (0.13, 0.55)):
-    cu = bpy.data.curves.new("Zuegel", "CURVE"); cu.dimensions = "3D"
-    cu.bevel_depth = 0.006
-    sp = cu.splines.new("BEZIER"); sp.bezier_points.add(1)
-    a = Vector((K[0] + hx, K[1] + 0.42, K[2] + 0.34)); b = Vector((px_, 2.1 + 2.6, GROUND + 1.62))
-    for bp, co in zip(sp.bezier_points, (a, b)):
-        bp.co = co; bp.handle_left_type = bp.handle_right_type = "AUTO"
-    sp.bezier_points[0].handle_right = a + Vector((0, 0.8, -0.35))
-    sp.bezier_points[1].handle_left = b + Vector((0, -0.8, -0.25))
-    ob = bpy.data.objects.new("Zuegel", cu); ob.data.materials.append(M_LEATHER)
-    scene.collection.objects.link(ob); ob.parent = rig
+    # Zügel von den Händen zu den Pferdemäulern
+    for hx, px_ in ((-0.13, -0.55), (0.13, 0.55)):
+        cu = bpy.data.curves.new("Zuegel", "CURVE"); cu.dimensions = "3D"
+        cu.bevel_depth = 0.006
+        sp = cu.splines.new("BEZIER"); sp.bezier_points.add(1)
+        a = Vector((K[0] + hx, K[1] + 0.42, K[2] + 0.34)); b = Vector((px_, 2.1 + 2.6, GROUND + 1.62))
+        for bp, co in zip(sp.bezier_points, (a, b)):
+            bp.co = co; bp.handle_left_type = bp.handle_right_type = "AUTO"
+        sp.bezier_points[0].handle_right = a + Vector((0, 0.8, -0.35))
+        sp.bezier_points[1].handle_left = b + Vector((0, -0.8, -0.25))
+        ob = bpy.data.objects.new("Zuegel", cu); ob.data.materials.append(M_LEATHER)
+        scene.collection.objects.link(ob); ob.parent = rig
 
 # ---------------------------------------------------------------- Kamera und Fahrt
 cam_data = bpy.data.cameras.new("Fahrgast")
@@ -631,7 +1183,9 @@ if os.path.isdir(MODELS):
     bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection
 
 GROUPS = [["wine_barrel_01"], ["wine_barrel_01", "wicker_basket_01"], ["wicker_basket_02", "wicker_basket_01"],
-          ["wooden_lantern_01"], ["wine_barrel_01", "wine_barrel_01"], ["Lantern_01", "wicker_basket_02"]]
+          ["wine_barrel_01", "wine_barrel_01"], ["wooden_crate_01", "wooden_crate_02"], ["wooden_bucket_01"],
+          ["CheeseBox_01", "wooden_crate_01"], ["painted_wooden_bench"], ["wooden_stool_02", "wooden_bucket_02"],
+          ["wooden_crate_02", "wicker_basket_01", "wine_barrel_01"]]
 placed = 0
 if prop_colls:
     depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -656,12 +1210,75 @@ if prop_colls:
                 e.instance_type = "COLLECTION"
                 e.instance_collection = prop_colls[name]
                 p = base + fwd * (k * 0.8 + random.uniform(-0.2, 0.2))
-                e.location = (p.x, p.y, terrain_z(p.x, p.y))
-                e.rotation_euler = (0, 0, random.uniform(0, 2 * math.pi))
+                e.location = (p.x, p.y, max(terrain_z(p.x, p.y), loc.z - 1.0 + 0.1))
+                if name in ("painted_wooden_bench", "wooden_crate_01", "wooden_crate_02", "CheeseBox_01"):
+                    e.rotation_euler = (0, 0, math.atan2(nrm.y, nrm.x) + math.pi / 2 + random.uniform(-0.15, 0.15))
+                else:
+                    e.rotation_euler = (0, 0, random.uniform(0, 2 * math.pi))
                 scene.collection.objects.link(e)
                 placed += 1
         s += random.uniform(6.0, 11.0)
 print("Requisiten gesetzt:", placed)
+
+# ---------------------------------------------------------------- Nachbearbeitung: Morgendunst, Glanz, Objektiv
+def compositor():
+    vl = scene.view_layers[0]
+    vl.use_pass_mist = True
+    world.mist_settings.start = 15.0
+    world.mist_settings.depth = 450.0
+    world.mist_settings.falloff = "LINEAR"
+    ng = bpy.data.node_groups.new("Nachbearbeitung", "CompositorNodeTree")
+    ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    N, L = ng.nodes, ng.links
+    rl = N.new("CompositorNodeRLayers")
+    out = N.new("NodeGroupOutput")
+    # Dunst: Richtung Ferne heller und blasser (Luftperspektive)
+    haze = N.new("ShaderNodeMix"); haze.data_type = "RGBA"
+    haze.inputs["B"].default_value = (0.62, 0.66, 0.72, 1.0)
+    f = N.new("ShaderNodeMath"); f.operation = "MULTIPLY"; f.inputs[1].default_value = opt("--dunst", 0.35)
+    L.new(rl.outputs["Mist"], f.inputs[0])
+    L.new(f.outputs[0], haze.inputs["Factor"])
+    L.new(rl.outputs["Image"], haze.inputs["A"])
+    img = haze.outputs["Result"]
+    gl = N.new("CompositorNodeGlare")
+    try:
+        gl.inputs["Type"].default_value = "Bloom"
+        gl.inputs["Strength"].default_value = 0.25
+        gl.inputs["Threshold"].default_value = 1.2
+        L.new(img, gl.inputs["Image"])
+        img = gl.outputs["Image"]
+    except Exception as e:  # noqa: BLE001
+        print("Glare nicht gesetzt:", e)
+    if "--flat" in argv:
+        ld = N.new("CompositorNodeLensdist")
+        ld.inputs["Dispersion"].default_value = 0.008
+        ld.inputs["Distortion"].default_value = -0.01
+        L.new(img, ld.inputs["Image"])
+        img = ld.outputs["Image"]
+        em = N.new("CompositorNodeEllipseMask")
+        em.inputs["Size"].default_value = (0.95, 0.9)
+        bl = N.new("CompositorNodeBlur"); bl.inputs["Size"].default_value = (300, 300)
+        L.new(em.outputs["Mask"], bl.inputs["Image"])
+        vg = N.new("ShaderNodeMix"); vg.data_type = "RGBA"; vg.blend_type = "MULTIPLY"
+        inv = N.new("ShaderNodeMath"); inv.operation = "MULTIPLY_ADD"
+        inv.inputs[1].default_value = 0.35; inv.inputs[2].default_value = 0.65
+        L.new(bl.outputs["Image"], inv.inputs[0])
+        vg.inputs["Factor"].default_value = 1.0
+        L.new(img, vg.inputs["A"])
+        cmb = N.new("CompositorNodeCombineColor")
+        for k in ("Red", "Green", "Blue"):
+            L.new(inv.outputs[0], cmb.inputs[k])
+        L.new(cmb.outputs["Image"], vg.inputs["B"])
+        img = vg.outputs["Result"]
+    L.new(img, out.inputs["Image"])
+    scene.render.compositor_device = "CPU"
+    scene.compositing_node_group = ng
+
+
+try:
+    compositor()
+except Exception as e:  # noqa: BLE001
+    print("Nachbearbeitung übersprungen:", e)
 
 # ---------------------------------------------------------------- Ausgabe
 os.makedirs(os.path.join(HERE, "render"), exist_ok=True)
@@ -672,13 +1289,13 @@ if "--flat" in argv:
     # Normale 16:9-Ansicht aus dem Fahrgastplatz, zum Vergleich mit dem Referenzbild
     cam_data.type = "PERSP"
     cam_data.sensor_fit = "HORIZONTAL"
-    cam_data.angle = math.radians(opt("--fov", 85.0))
-    cam.rotation_euler = (math.radians(86), 0, 0)
+    cam_data.angle = math.radians(opt("--fov", 75.0))
+    cam.rotation_euler = (math.radians(opt("--tilt", 88.0)), 0, math.radians(opt("--pan", 0.0)))
     scene.render.resolution_x = opt("--res", 1920)
     scene.render.resolution_y = int(scene.render.resolution_x * 9 / 16)
-    scene.frame_set(opt("--frame", scene.frame_end // 2))
+    scene.frame_set(opt("--frame", 1))
     scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = os.path.join(HERE, "render", "flach.png")
+    scene.render.filepath = os.path.join(HERE, "render", opt("--out", "flach") + ".png")
     bpy.ops.render.render(write_still=True)
     print("Flachbild:", scene.render.filepath)
 if "--still" in argv:

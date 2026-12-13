@@ -3,3 +3,5 @@ render/frames/
 *.blend
 *.blend1
 __pycache__/
+render/test*.png
+render/*.png
