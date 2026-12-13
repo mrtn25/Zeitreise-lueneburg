@@ -10,6 +10,8 @@ Stand der Recherche: 13.12.2026. Agent recherche-2035.
 - **(b)** umstritten oder nur gefordert
 - **(c)** Erfindung
 
+**Nachtrag 13.12.2026:** germanzero.de und www.leuphana.de sind jetzt freigegeben und wurden direkt gelesen (Abschnitte 1.2 und 6). localzero.net bleibt gesperrt. Die Aussagen unten zu "gesperrt" gelten für die erste Fassung und sind in 1.2 und 6 überholt.
+
 **Quellenlage und Grenzen:** Erreichbar waren Wikipedia, Websuche mit Auszügen, Landeszeitung (nur als Suchtreffer; Abruf der Artikel wurde mit 403 abgelehnt und nicht umgangen). **Gesperrt (DNS/Proxy):** germanzero.de, leuphana.de, buergerinfo.stadt.lueneburg.de, pv-magazine.de, solarserver.de. Darum stammen viele Angaben aus Suchauszügen und sind mit [Auszug] markiert. Vor dem Drehbuch im Faktencheck gegen das Original prüfen. Quellen stehen nummeriert am Ende [1]–[34].
 
 ---
@@ -22,20 +24,23 @@ Stand der Recherche: 13.12.2026. Agent recherche-2035.
 - (R) Das **1,5-Grad-Gesetzespaket** wurde am 28.2.2022 an die Bundestagsfraktionen übergeben: rund 230 Gesetzesmaßnahmen für Energie, Verkehr, Industrie, Gebäude, Landwirtschaft, CO2-Preis, internationalen Ausgleich. [1] Eine andere Quelle nennt 200 Maßnahmen in neun Sektoren. [2]
 - (R) Auf kommunaler Ebene sind das die **Klimaentscheide**: Bürgerbegehren für ein Klimaneutralitätsziel und einen Klima-Aktionsplan. Essen startete am 1.5.2020, Münster beschloss im August 2020 als erste Stadt einen Klimaentscheid im Rat. 25 Kommunen haben Klimaneutralität bis spätestens 2035 beschlossen. [1] [3]
 
-### 1.2 Maßnahmen für Kommunen nach Sektor
-**Lücke:** Der Maßnahmenkatalog für Kommunen steht auf germanzero.de (gesperrt). Ich konnte keine Primärquelle lesen. Belegt sind nur die Sektoren des Bundesplans (Energie, Industrie, Verkehr, Gebäude/Wärme, Landwirtschaft, Ausgleich) [2]. Das Umweltbundesamt beschreibt als Rahmen für Kommunen vier Einflussbereiche: "Verbrauchen & Vorbild", "Versorgen & Anbieten", "Regulieren & Planen", "Beraten & Motivieren". [4]
+### 1.2 Maßnahmen für Kommunen nach Sektor (echter GermanZero-Katalog, geprüft am 13.12.2026)
+**Aufbau bei GermanZero:** Es gibt zwei Ebenen. (1) Das **1,5-Grad-Gesetzespaket** (Februar 2022, über 230 Maßnahmen, fertige Gesetzentwürfe) und das daraus abgeleitete **Klimanotstandspaket** (39 Kernmaßnahmen). Beide richten sich an Bund und Länder, enthalten aber viele Punkte, die Kommunen betreffen oder umsetzen. [1a] [1b] [1c] (2) **LocalZero / Klimaentscheide**: Teams erreichen per Bürgerbegehren oder Einwohnerantrag einen Ratsbeschluss "klimaneutral bis 2030/2035" und einen Klima-Aktionsplan. Stand laut Website: 44 Teams haben einen solchen Beschluss erreicht, 47 insgesamt "geschafft", mehr als 1000 Aktive. [1d] Mit dem **Klimavisions-Tool** (seit März 2022) erzeugt jede Person für ihre Kommune eine Klimavision mit Maßnahmen "jeweils aufgeschlüsselt nach Sektoren", 5 oder 64 Seiten. [1e]
 
-Die folgende Liste ist deshalb **eine Arbeitsliste aus Allgemeinwissen, nicht quellenbelegt [ungeprüft]**. Sie ist nur als Prüfvorlage für den Faktencheck gedacht und darf nicht als "GermanZero fordert" ins Drehbuch.
+**Lücke:** Der eigentliche kommunale Maßnahmenkatalog von LocalZero steht auf localzero.net. Dieser Host ist im Netz der Sitzung nicht freigegeben und wurde nicht abgerufen. Die Liste unten stammt deshalb aus dem **Gesetzespaket** (PDF, Seitenzahlen = Seiten im PDF) und aus Beispielen von GermanZero. Sie ist ein belegter Katalog, aber keine Lüneburger Vorlage.
 
-| Sektor | Typische kommunale Maßnahmen [ungeprüft] |
-|---|---|
-| Energie | Solarpflicht auf städtischen Dächern, PV auf allen geeigneten Dächern, Ökostrom für städtische Gebäude, Bürgerenergie |
-| Wärme | Kommunale Wärmeplanung, Ausbau und Dekarbonisierung von Wärmenetzen, Sanierungsberatung |
-| Verkehr | Ausbau Rad- und Fußverkehr, ÖPNV-Takt, weniger Parkraum, Tempo 30, Elektrobusse |
-| Gebäude | Sanierungsstandard für städtische Gebäude, klimagerechte Bebauungspläne, Förderprogramme |
-| Grün / Klimaanpassung | Bäume und Entsiegelung, Dach- und Fassadenbegrünung, Hitzeschutz, Regenwassermanagement |
-| Ernährung | Regionale, pflanzenbetonte Kost in städtischen Kantinen und Kitas, Märkte |
-| Verwaltung | Klimacheck für Beschlüsse, Klimaschutzmanagement, CO2-Bilanz und Monitoring, Klima-Haushalt |
+| Sektor | Konkrete Maßnahmen, soweit Kommunen betroffen oder Vorbild | Quelle |
+|---|---|---|
+| **Energie** | Bürgerenergiegemeinschaften stärken; Energiegesetzbuch mit Ausbauzielen "pro Kommune"; Flächenpotenziale jeder Kommune für Wind und PV-Freifläche; Beteiligungsabgabe an betroffene Gemeinden; Ziel 100 % Erneuerbare 2035 | [1b] [1c] |
+| **Wärme** | Verpflichtende **Wärmeplanung durch die Kommunen** (S. 967, Länder führen ein, Flächen für Energie bereitstellen); Fernwärmedekarbonisierungsgesetz (S. 959); Abwärmenutzung (S. 960); Entlastung von Großwärmepumpen (S. 966); Ausstieg aus Öl und Gas bei Heizungen (S. 945) | [1c] |
+| **Verkehr** | ÖPNV ist Sache von Ländern und Kommunen; Kommunen können Arbeitgeberabgabe oder Erschließungsabgabe einführen (S. 741, 746); City-Maut (S. 685); Straßenverkehrsrecht ändern (S. 708); On-Demand-Verkehr und Ride-Pooling fördern (S. 750); Erstzulassungsverbot für Verbrenner (S. 590) | [1c] [1f] |
+| **Gebäude** | **PV-Pflicht** (S. 972); Nullenergiestandard für Neubau; **Vorbildwirkung öffentlicher Liegenschaften** (S. 993): Sanierungsfahrpläne für alle öffentlichen Gebäude, bis 2035 Effizienzklasse A, Neubau mindestens Nullenergiehaus; Vorrang für Recycling-Baustoffe bei öffentlicher Vergabe (S. 1023); Stellplatzregeln (S. 1083) | [1c] |
+| **Grün und Klimaanpassung** | **Begrünungspflicht** (S. 1092, nach dem Muster der Musterbauordnung); ein Anteil der öffentlichen Gebäude erhält jedes Jahr Fassadenbegrünung (Vorbild Wien: 10 städtische Gebäude pro Jahr); Grünflächen beim Umbau öffentlicher Liegenschaften ausweiten; Beispiel Schorndorf: Grünflächen, ÖPNV-Ausbau, Klimaticket, getrennte Rad- und Gehwege statt kostenloser Parkplätze | [1c] [1g] |
+| **Ernährung** | **Vorbildfunktion der öffentlichen Hand** (S. 1323): Vergabekriterien für Gemeinschaftsverpflegung (Kitas, Schulen, Kantinen, Krankenhäuser) mit mehr vegetarischen und veganen Mahlzeiten, saisonale Beschaffung, keine Flugware, öffentlich sichtbare Trinkwasserhähne in öffentlichen Gebäuden, Abfallmanagement gegen Lebensmittelabfälle; Mehrwertsteuer auf tierische Produkte (Bundesebene) | [1c] |
+| **Verwaltung** | Klimaschutzgesetz-Strukturen auch in **Kommunen** (S. 1368); Ratsbeschluss "klimaneutral 2030/2035" plus Klima-Aktionsplan (Muster der Klimaentscheide, in Lüneburg: innerhalb von 12 Monaten); Bürger:innenrat und Online-Plattform im Klimaschutzgesetz; **nachhaltige öffentliche Beschaffung** (S. 535) | [1c] [1d] [1g] |
+
+**Zuordnung zur früheren Arbeitsliste:** Die erste Fassung dieser Tabelle (Solarpflicht, Wärmeplanung, Rad und ÖPNV, Sanierung, Begrünung, Kantinen, Klimacheck) war aus Allgemeinwissen. Sie stimmt mit dem echten Katalog überein, bis auf den "Klimacheck für Beschlüsse" und das "Klima-Haushalt": beides steht nicht im Paket und fällt weg.
+**Vergleich Lüneburg:** Kommunale Wärmeplanung (a), Dach- und Fassadenbegrünung als Förderung (R), PV-Freiflächenkonzept (R) und Klimaentscheid (R) gibt es schon. Eine Begrünungspflicht, eine Kantinenvorgabe oder Sanierungsfahrpläne für alle städtischen Gebäude sind für Lüneburg nicht belegt; das sind dann (c).
 
 ### 1.3 Lüneburg: Klimaentscheid und was daraus wurde
 - (R) Eine Gruppe **"Klimaentscheid Lüneburg"** (Teil der bundesweiten Bewegung, Wikipedia führt Lüneburg unter den neun Initiativen in Niedersachsen) hat ein Bürgerbegehren organisiert. Ob es eine eigene "GermanZero-Lokalgruppe" unter diesem Namen gibt, ist **nicht belegt**; die Rolle übernimmt offenbar der Klimaentscheid Lüneburg. [3] [5]
@@ -192,28 +197,47 @@ Hintergrund (nur als Kontext, nicht als Fall): die Heide hat Dürre und Waldbran
 
 ## 6. Leuphana und der Studiengang der Erzählerin
 
-### 6.1 Reale Studiengänge (geprüft über Suchauszüge, leuphana.de gesperrt)
-- (R) **B.Sc. Artificial Intelligence and Data Science:** 6 Semester, 180 CP, unterrichtet auf Englisch. Aufbau: Leuphana Semester (30 CP), Major (90 CP), Minor (30 CP), Komplementärstudium (30 CP). Die Seite nennt als Profilbeispiele "Finanzanalyse" und "Nachhaltigkeits-Monitoring". [39] [Auszug]
-  - **Nachhaltigkeit als Minor zum AI-and-DS-Major: nicht belegt.** Sichtbar waren als Minors u. a. Artificial Intelligence, Business Law, Business Psychology. Vor Verwendung bei der Leuphana (Kombinationsliste) prüfen. [39]
-- (R) **Major Nachhaltigkeits- und Umweltwissenschaften** (6 Semester, 180 CP). Minors laut Kombinationsliste u. a.: **Artificial Intelligence**, Betriebswirtschaftslehre, Bildungswissenschaft, Earth System Science, **Entrepreneurship**, Geschichte. Die verbindliche Kombinationsliste gilt jeweils pro Semester (Fassung für WS 2026/27 vom 27.2.2026). [39] [Auszug]
-- (R) **Minor Nachhaltigkeitswissenschaften** (30 CP), nicht vollständig auf Deutsch studierbar. [39]
-- (R) **M.Sc. Sustainability Science** (Fakultät Nachhaltigkeit, 2024 neu aufgestellt), u. a. "Ecosystems, Biodiversity and Society" und "Resources, Materials and Chemistry". Bewerbung 1.3. bis 1.6. [42]
-- (R) **M.Sc. Management & Data Science** (Englisch, 4 Semester, 120 CP). **Wird zum WS 2027/28 durch einen neuen M.Sc. "Artificial Intelligence and Data Science" ersetzt.** [42] [Auszug]
-- (R) Die Fakultät Nachhaltigkeit gilt als erste ihrer Art in Deutschland. Etwa 9.500 Studierende (WS 2025/26). [43]
+**Entscheidung der Regie (13.12.2026, nach Einwand der Auftraggeberin):** Jule studiert den **"B.Sc. Transformation & KI"**. Das ist ein für 2035 **erfundener Studiengang (c)**. Warum nicht Data Science: Wenn 2035 KI die Datenarbeit macht, braucht es Menschen, die gestalten, abwägen und umsetzen. Der Studiengang baut auf realen Bausteinen der Leuphana auf (geprüft am 13.12.2026 direkt auf leuphana.de, Host jetzt freigegeben).
 
-### 6.2 Vorschläge für die Erzählerin 2035
-Zeitlogik: Sie ist 2035 etwa 22 bis 24 Jahre alt und im Bachelor-Endspurt oder im Master. Sie hat ihr Studium also etwa 2031 bis 2033 begonnen.
+### 6.1 Reale Bausteine heute
+Das Leuphana-Bachelor-Modell: 180 CP, 6 Semester = Leuphana Semester (30 CP) + Major (90 CP) + Minor (30 CP) + Komplementärstudium (30 CP). [44] [45]
 
-| Vorschlag | Status | Begründung |
+| Baustein | Was ist belegt | URL |
 |---|---|---|
-| **A: Major Nachhaltigkeits- und Umweltwissenschaften mit Minor Artificial Intelligence** | (R) Kombination laut Leuphana-Liste vorhanden (prüfen); Fortschreibung bis 2031 plausibel | Verbindet Klima und KI, genau das Thema der Fahrt. Sie erklärt Energie und Wärme *und* den KI-Alltag glaubwürdig. Entrepreneurship als Komplementärstudium passt zu Utopia. |
-| **B: B.Sc. Artificial Intelligence and Data Science mit Nachhaltigkeits-Minor** | Major (R), Kombination (c)/nicht belegt | Stark in KI, aber Nachhaltigkeits-Minor bisher nicht belegt. Weniger Bezug zur Stadtentwicklung. |
-| **C: "Nachhaltige Städte und digitale Systeme" (plausibel weiterentwickelter Major, c)** | (c) | Zeigt den Wandel 2035, ist aber frei erfunden. Unnötig, wenn A reicht. |
+| **Major Nachhaltigkeits- und Umweltwissenschaften** (B.Sc., 6 Semester, Start Oktober; Varianten UWI deutsch/englisch und GESS englisch) | Fach: Nachhaltigkeit und Umwelt. Seite nennt "lösungsorientiertes Denken und verantwortungsvolles Handeln". Minor **Artificial Intelligence** ist in der Liste der wählbaren Minors. Weitere Minors: Betriebswirtschaftslehre, Bildungswissenschaft, Earth System Science, **Entrepreneurship**, **Futures Thinking (neu ab WS 2027/28)**, Geschichte, Ingenieurwissenschaften (Grundlagen), **Law and the Future Society**, Museum Studies, Philosophie, Politikwissenschaft, Psychology and Society, Soziale Medien und Informationssysteme, VWL, Wirtschaftspsychologie | https://www.leuphana.de/college/bachelor/major-nachhaltigkeits-und-umweltwissenschaften.html [45] |
+| **Minor Artificial Intelligence** | Wählbar zum Major Nachhaltigkeit (siehe oben) und zum Major AI & Data Science. Die Seite des Majors AI & Data Science nennt das Profil "Nachhaltigkeitsmonitoring". | [45] [46] |
+| **Leuphana Semester**, 1. Semester für alle | Module u. a. **"AI Literacy" (5 ECTS)** und **"Transformation" (10 ECTS)**. Das ist der reale Kern, aus dem der erfundene Titel "Transformation & KI" abgeleitet ist. | https://www.leuphana.de/college/bachelor/artificial-intelligence-data-science.html [46] |
+| **Komplementärstudium** | u. a. "Digitalität & Technik", "Wirtschaft & Innovation", "Werte & Identität", "Natur & Umwelt", "Kunst & Kommunikation", "Individuum & Gesellschaft" | [46] |
+| **B.Sc. Artificial Intelligence and Data Science** (Major) | **Abschluss Bachelor of Science, Sprache Englisch, 3 Jahre, 180 CP, AACSB-akkreditiert, Studienbeginn Oktober 2027.** Ziel: Daten analysieren, KI/ML/Deep Learning anwenden, "technologische Entwicklungen kritisch hinterfragen". | https://www.leuphana.de/college/bachelor/artificial-intelligence-data-science.html [46] |
+| **Minors zum B.Sc. AI & DS** | Artificial Intelligence, Bildungswissenschaft, Earth System Science, Entrepreneurship, **Futures Thinking (neu ab WS 2027/28)**, Geschichte, Ingenieurwissenschaften, Law and the Future Society, Museum Studies, Philosophie, Politikwissenschaft, Popular Music Studies, Psychology and Society, Soziale Medien und Informationssysteme, **Sustainability Science (neu ab WS 2027/28)**, VWL, Wirtschaftspsychologie. Die Seite wirbt: KI "in Verbindung mit Psychologie, Nachhaltigkeit, Technik, Recht, Politik, Kultur oder Bildung". | [46] |
+| **Master Management & Data Science** (M.Sc., Englisch, 4 Semester, 120 CP) | Hinweis auf der Seite: wird **zum Wintersemester 2027/28 durch den neuen M.Sc. Artificial Intelligence and Data Science abgelöst**. Zugangsvoraussetzungen folgen. | https://www.leuphana.de/graduate-school/masterstudiengaenge/management-data-science.html [47] |
+| **Master Sustainability Science** (Fakultät Nachhaltigkeit, 2024 neu aufgestellt) | z. B. "Ecosystems, Biodiversity and Society" und "Resources, Materials and Chemistry" | https://www.leuphana.de/graduate-school/masterstudiengaenge/master-in-sustainability-science.html [42] |
+| **Leuphana AI Campus (LAICA)** | KI-Kompetenzen für alle Bachelor-Studierenden | [38] |
+| **Utopia** (Katzenstraße 1a), Praxispartner der Leuphana | Gründungszentrum, Anbindung über Entrepreneurship | [41] |
 
-**Empfehlung: Vorschlag A.** Gründe: (1) real vorhanden, nichts erfinden; (2) deckt Klimawandel, Stadt und KI ab; (3) der Major ist an der ersten Fakultät für Nachhaltigkeit angesiedelt; (4) Utopia/Gründen lässt sich über Entrepreneurship oder Komplementärstudium anbinden; (5) mit dem Master Sustainability Science oder dem neuen M.Sc. AI & Data Science (ab WS 2027/28) gibt es logische Fortsetzungen.
+**Kurze Notiz zu den Prüfpunkten:**
+- Der **B.Sc. AI and Data Science** existiert, Abschluss B.Sc., mit wählbarem Minor **Sustainability Science** ab WS 2027/28 (vorher nur über andere Minors wie Earth System Science). Die Auskunft aus meiner ersten Fassung ("Nachhaltigkeits-Minor nicht belegt") ist damit überholt.
+- Der Major Nachhaltigkeits- und Umweltwissenschaften mit Minor AI ist laut Leuphana-Seite wählbar.
+- Management & Data Science läuft aus und wird durch den M.Sc. AI & Data Science ersetzt (WS 2027/28).
+- Die verbindliche Kombinationsliste pro Semester ist beim Studierendenservice zu prüfen.
 
-**Sprechbarer Satz (c):** "Ich studiere Nachhaltigkeit und KI an der Leuphana. Das passt, denn die Stadt braucht beides."
-Vorsicht: Nicht sagen "Bachelor of Science", wenn offen ist, welcher Abschlussgrad (B.A./B.Sc.) vergeben wird. Im Faktencheck klären.
+### 6.2 Der erfundene Studiengang "B.Sc. Transformation & KI" (c)
+**Aufbau (c), nur aus realen Teilen gedacht:**
+- **Major:** Nachhaltigkeits- und Umweltwissenschaften (heute real), 2035 weiterentwickelt und umbenannt in Transformation. Der Name greift das reale Leuphana-Semester-Modul "Transformation" auf.
+- **Minor:** Artificial Intelligence (heute real) mit Futures Thinking oder Entrepreneurship als Profil (Futures Thinking kommt real ab WS 2027/28).
+- **Komplementär:** Natur und Umwelt, Werte und Identität (heute real).
+- **Titel auf dem Zeugnis (c):** "Bachelor of Science in Transformation & KI". Es gibt ihn heute nicht. Das darf der Film nicht als reale Studienwahl heutiger Schülerinnen darstellen.
+
+**Passt zu 2035, weil:**
+1. KI macht die Datenarbeit (Auswerten, Rechnen, Prognosen). Jule und ihre Kommiliton:innen lernen, **Fragen zu stellen, Ziele zu setzen, Ergebnisse zu bewerten und Entscheidungen zu verantworten**.
+2. Die Fahrt zeigt genau das: Der Bus fährt selbst, die Wärme steuert sich selbst. Menschen entscheiden, wo Schatten, Wasser, Rad und Wohnen hin sollen, und setzen es um (Hochwasserpaket, Schatten, Schwammstadt, siehe Abschnitt 4).
+3. Reale Spur: Die Leuphana betont heute schon "kritisch hinterfragen" (AI&DS-Seite), "verantwortungsvolles Handeln" (Major-Seite) und KI-Literacy für alle (LAICA). Das ist die Linie von heute bis 2035.
+4. Utopia passt: Jule gründet im Utopia (Entrepreneurship, Komplementärstudium).
+
+**Sprechbare Sätze (c):**
+- "Ich studiere Transformation und KI. Die Rechenarbeit macht die KI. Ich lerne, was die Stadt damit anfängt."
+- "Daten kann jeder abfragen. Entscheiden muss man selbst."
+**Hinweis:** Nicht "Data Science" sagen. Nicht behaupten, ein Studiengang "Transformation & KI" sei geplant oder beschlossen.
 
 ---
 
@@ -229,6 +253,7 @@ Legende: (a) real geplant, (b) umstritten, (c) Erfindung. Pro Zeile ein Satz, de
 | Kaum Autos in der Katzenstraße | (b) autoarme Innenstadt umstritten (00, Q8) | "Hier fahren Räder und Busse. Autos haben wir fast vergessen." |
 | Solardach auf dem Nachbarhaus, Bäume im Hof | (a) Solarpflicht [20]; Hof (c) | "Das Dach macht Strom, der Hof macht Schatten." |
 | KI-Assistenz in den Teams | (c), LAICA [38] | "Eine Idee prüft man heute in einem Nachmittag." |
+| Jule studiert "Transformation & KI" und gründet hier | (c) erfundener Studiengang, Bausteine real [45] [46]; Utopia real [41] | "Die KI rechnet. Ich lerne, was wir mit dem Ergebnis machen." |
 
 ### Saline
 | Ding | Status | Satz |
@@ -238,6 +263,7 @@ Legende: (a) real geplant, (b) umstritten, (c) Erfindung. Pro Zeile ein Satz, de
 | Sole und Wärmespeicher im Hof sichtbar | (c) Sole als Quelle nicht belegt | "Im Hof sieht man, wie Wärme gespeichert wird." |
 | Schiefe Häuser mit Messsensoren | (R) 240 Messpunkte [28]; Sensorennetz (c) | "Die Häuser sinken langsam. Wir messen es jeden Tag." |
 | Dachgärten und Schatten im Kurpark | (c) | "Im Sommer ist der Park die kühlste Stelle." |
+| Städtische Gebäude nach Sanierungsfahrplan auf Effizienzklasse A, Fassadenbegrünung an jedem Jahr einem Haus | (c) Vorschlag im GermanZero-Paket (Vorbildwirkung öffentlicher Liegenschaften, bis 2035) [1c]; in Lüneburg nicht beschlossen | "Alle Gebäude der Stadt sind saniert. Jedes Jahr wird eines grün." |
 
 ### Am Sande
 | Ding | Status | Satz |
@@ -247,6 +273,7 @@ Legende: (a) real geplant, (b) umstritten, (c) Erfindung. Pro Zeile ein Satz, de
 | Blumen und Kletterpflanzen an Fassaden | (a) Förderung [13]; Denkmal nur reversibel [24] | "Die Fassaden sind bewachsen, ohne dass die alten Mauern leiden." |
 | Solarziegel auf dem Dach links, Riesenrad mit Solarflächen | (c), Zukunftsbild 03 | "Das Riesenrad macht Strom. Man merkt es nicht." |
 | Lieferroboter auf dem Pflaster | (c) | "Die Roboter bringen Pakete. Sie machen kaum Lärm." |
+| Café-Terrassen auf früheren Parkplätzen | (c); Stellplatzregeln und Rad-/Gehwege statt Gratisparken stehen im GermanZero-Paket und im Schorndorfer Plan [1c] [1g]; Autoarmut in Lüneburg umstritten (b) | "Wo früher Autos standen, sitzen jetzt Menschen." |
 
 ### Am Berge
 | Ding | Status | Satz |
@@ -272,15 +299,16 @@ Legende: (a) real geplant, (b) umstritten, (c) Erfindung. Pro Zeile ein Satz, de
 | Rathaus bleibt unverändert, Solar auf Nachbardächern | (c) Denkmal, § 7 NDSchG [24] | "Das Rathaus bleibt, wie es ist. Der Strom kommt von den Dächern hinter ihm." |
 | "Antrag in Minuten" im Rathaus und per App | (a) Digitalisierungsstrategie [37]; Tempo (c) | "Ein Antrag dauert Minuten, nicht Wochen. Ein Mensch schaut drauf, wenn es schwierig wird." |
 | Bürgerbeteiligung öffentlich, Ratssitzung als Livestream | (c) | "Was der Rat entscheidet, kann jeder sehen." |
-| Trinkbrunnen und Nebel im Hochsommer | (c) Hitzeaktionsplan (00) | "Im Sommer gibt es hier Wasser für alle." |
+| Trinkbrunnen und Nebel im Hochsommer; frei zugängliche Wasserhähne in öffentlichen Gebäuden | (c) Hitzeaktionsplan (00); Wasserhähne als Vorschlag von GermanZero/WBAE [1c] | "Im Sommer gibt es hier Wasser für alle, auch im Rathaus." |
+| Kitas, Schulen und Kantinen kochen saisonal und überwiegend vegetarisch | (c) Vorschlag "Vorbildfunktion der öffentlichen Hand (Ernährung)" [1c]; für Lüneburg nicht belegt | "In den Schulen der Stadt kocht man mit dem, was gerade wächst." |
 
 **Hinweis zu Konfliktstellen (b):** Autoarme Innenstadt, Tram "Lünebahn", Radschnellweg bleiben umstritten. Die Erzählerin darf sie als gelöst zeigen (c), das Drehbuch intern aber als (b) markieren.
 
 ---
 
 ## Lücken (Zusammenfassung)
-1. germanzero.de gesperrt: Kommunaler Maßnahmenkatalog **nicht** belegt (Tabelle 1.2 ist ungeprüfte Arbeitsliste).
-2. leuphana.de gesperrt: Studiengänge nur über Suchauszüge; aktuelle Major-Minor-Kombinationsliste prüfen, Abschlussgrad (B.A./B.Sc.) prüfen.
+1. GermanZero: Tabelle 1.2 stammt aus dem Bundes-Gesetzespaket (germanzero.de, PDF) und Beispielen. Der eigentliche kommunale Katalog liegt auf localzero.net (gesperrt) und fehlt noch.
+2. Leuphana: Studiengänge jetzt direkt geprüft (Abschnitt 6). Offen: "B.Sc. Transformation & KI" ist erfunden; die verbindliche Kombinationsliste pro Semester beim Studierendenservice prüfen.
 3. buergerinfo.stadt.lueneburg.de gesperrt: Ratsbeschlüsse (Wärmeplan 19.6.2025, Wärme aus Abwasser 2026, Klimaschutzplan 2024) nur aus Auszügen.
 4. Landeszeitung-Artikel: Abruf mit 403 abgelehnt, nur Suchauszüge.
 5. Keine Lüneburg-spezifische Regel zu PV/Begrünung in der Altstadt gefunden. Untere Denkmalschutzbehörde fragen.
@@ -337,3 +365,14 @@ Die Nummern [1]–[43] bilden die Reihenfolge der Verwendung. Quellen mit "Auszu
 41. IHK zu Utopia: https://www.ihk.de/ihklw/online-magazin/neuer-inhalt2024-06-nachhaltigkeit/utopia-6150632 ; Leuphana 20.4.2026 "Ein Raum der wirkt": https://www.leuphana.de/news/meldungen-universitaet/ansicht/2026/04/20/ein-raum-der-wirkt.html
 42. Leuphana Graduate School: https://www.leuphana.de/graduate-school/masterstudiengaenge/master-in-sustainability-science.html ; https://www.leuphana.de/en/graduate-school/masters-programmes/management-data-science.html ; Neustrukturierung 2024: https://www.leuphana.de/en/university/events/archive/singleview/2024/04/29/new-sustainability-science-master-programmes-launched.html
 43. Wikipedia Leuphana Universität Lüneburg: https://de.wikipedia.org/wiki/Leuphana_Universität_Lüneburg
+1a. GermanZero, Klimanotstandspaket: https://germanzero.de/loesungen/klimanotstandspaket
+1b. GermanZero, 1,5-Grad-Gesetzespaket: https://germanzero.de/loesungen/1-5-grad-gesetzespaket
+1c. GermanZero, 1,5-Grad-Gesetzespaket, Maßnahmenkatalog mit Gesetzesentwürfen (PDF, Februar 2022): https://germanzero.de/gz-media/pages/assets/bba00f072f-1675869117/1.5-grad-gesetzespaket_germanzero_02_2022.pdf
+1d. GermanZero, LocalZero (Klimaentscheide): https://germanzero.de/loesungen/localzero
+1e. GermanZero, Klimavisions-Tool (16.3.2023): https://germanzero.de/blog/klimavisions-tool
+1f. GermanZero, Verkehrsmaßnahmen: https://germanzero.de/presse/verkehrsmassnahmen-klimanotstandspaket
+1g. GermanZero, Klimaentscheid Schorndorf (11.5.2021): https://germanzero.de/blog/klimaentscheid-schorndorf
+44. Leuphana, Major und Minor (Studienmodell): https://www.leuphana.de/college/studienmodell/major-und-minor.html
+45. Leuphana, Major Nachhaltigkeits- und Umweltwissenschaften (gelesen 13.12.2026): https://www.leuphana.de/college/bachelor/major-nachhaltigkeits-und-umweltwissenschaften.html
+46. Leuphana, B.Sc. Artificial Intelligence and Data Science (gelesen 13.12.2026): https://www.leuphana.de/college/bachelor/artificial-intelligence-data-science.html
+47. Leuphana, M.Sc. Management & Data Science (Ablösehinweis, gelesen 13.12.2026): https://www.leuphana.de/graduate-school/masterstudiengaenge/management-data-science.html
