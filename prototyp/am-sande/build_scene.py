@@ -310,12 +310,11 @@ def plain_material(name, rgb, rough=0.6):
 M_FACADE = facade_material()
 M_ROOF = roof_material()
 M_PAVE = pavement_material()
-M_WOOD = plain_material("Holz", (0.12, 0.06, 0.03), 0.55)
-M_LEATHER = plain_material("Leder", (0.04, 0.025, 0.02), 0.45)
-M_COAT = plain_material("Kutscherrock", (0.03, 0.03, 0.035), 0.8)
-M_HORSE = plain_material("Pferd", (0.10, 0.05, 0.025), 0.5)
 
 # ---------------------------------------------------------------- Gebäude
+# Kirchen ohne Fensterraster; was es 1890 noch nicht gab, wird nicht gebaut (research/1890/faktencheck.md)
+NO_WINDOWS = {"DENILD8700002yTP", "DENILD8700002A7h"}   # St. Johannis, St. Nicolai
+NOT_IN_1890 = {"DENILD8700002wzU"}                       # Wasserturm (1907)
 coll = bpy.data.collections.new("Gebaeude_LoD2")
 scene.collection.children.link(coll)
 built = 0
@@ -323,7 +322,7 @@ for b in data["buildings"]:
     pts = [q for _, p in b["s"] for q in p]
     cx = sum(q[0] for q in pts) / len(pts)
     cy = sum(q[1] for q in pts) / len(pts)
-    if dist_to_path(cx, cy) > KEEP_RADIUS:
+    if dist_to_path(cx, cy) > KEEP_RADIUS or b["id"] in NOT_IN_1890:
         continue
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -340,7 +339,7 @@ for b in data["buildings"]:
         except ValueError:
             continue
         f.material_index = 0 if kind == "wall" else 1
-        f[eave_layer] = eave_h - 0.6
+        f[eave_layer] = -1.0 if b["id"] in NO_WINDOWS else eave_h - 0.6
         # UV: Wand = (Weg entlang der Wand, Höhe über Gebäudefuß); Dach = Draufsicht
         if kind == "wall":
             a, c = Vector(poly[0][:2]), Vector(poly[1][:2])
@@ -433,42 +432,144 @@ wn.links.new(env.outputs["Color"], bg.inputs["Color"])
 wn.links.new(bg.outputs["Background"], wout.inputs["Surface"])
 print("HDRI-Sonne bei u =", round(u, 3), "Höhe", round(90 - (iy + 0.5) / h * 180, 1), "Grad")
 
-# ---------------------------------------------------------------- Kutsche (einfacher Platzhalter)
+# ---------------------------------------------------------------- Kutsche nach Referenzbild (Platzhalter bis MPFB2/Pferdemodell)
 rig = bpy.data.objects.new("Kutsche", None)
 scene.collection.objects.link(rig)
 
 
-def box(name, size, loc, mat, parent=rig):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+def fur_material(name, base, dark, sheen=0.0):
+    m, nt, bsdf = node_mat(name)
+    N, L = nt.nodes, nt.links
+    tc = N.new("ShaderNodeTexCoord")
+    noise = N.new("ShaderNodeTexNoise"); noise.inputs["Scale"].default_value = 3.0
+    noise.inputs["Detail"].default_value = 8.0
+    L.new(tc.outputs["Object"], noise.inputs["Vector"])
+    col = mix_rgb(nt, noise.outputs["Fac"], (*dark, 1), (*base, 1))
+    L.new(col, bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.55
+    if sheen and "Sheen Weight" in bsdf.inputs:
+        bsdf.inputs["Sheen Weight"].default_value = sheen
+    fine = N.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 180.0
+    L.new(tc.outputs["Object"], fine.inputs["Vector"])
+    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.15
+    L.new(fine.outputs["Fac"], bump.inputs["Height"])
+    L.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
+M_FUR = fur_material("Fell_braun", (0.16, 0.07, 0.03), (0.06, 0.025, 0.012), sheen=0.3)
+M_MANE = plain_material("Maehne", (0.02, 0.012, 0.008), 0.7)
+M_COAT = fur_material("Wollrock", (0.022, 0.022, 0.024), (0.010, 0.010, 0.011))
+M_HAT = plain_material("Zylinder", (0.012, 0.012, 0.012), 0.35)
+M_SKIN = plain_material("Haut", (0.55, 0.36, 0.27), 0.5)
+M_HAIR = plain_material("Haar", (0.06, 0.04, 0.025), 0.6)
+M_LEATHER = plain_material("Leder_schwarz", (0.012, 0.010, 0.009), 0.3)
+M_BRASS = plain_material("Messing", (0.75, 0.55, 0.25), 0.25)
+M_BRASS.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
+M_WOOD = plain_material("Holz_dunkel", (0.04, 0.025, 0.015), 0.45)
+
+
+def skin_body(name, verts, edges, radii, mat, subdiv=2, parent=rig, loc=(0, 0, 0)):
+    """Glatter Körper aus einem Skelett (Skin-Modifier)."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, edges, [])
+    ob = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(ob)
+    ob.parent = parent
+    ob.location = loc
+    sk = ob.modifiers.new("Skin", "SKIN")
+    sk.use_smooth_shade = True
+    for i, r in enumerate(radii):
+        me.skin_vertices[0].data[i].radius = r if isinstance(r, tuple) else (r, r)
+    me.skin_vertices[0].data[0].use_root = True
+    ob.modifiers.new("Subsurf", "SUBSURF").levels = subdiv
+    ob.modifiers["Subsurf"].render_levels = subdiv
+    me.materials.append(mat)
+    return ob
+
+
+def prim(kind, name, mat, parent=rig, **kw):
+    getattr(bpy.ops.mesh, "primitive_%s_add" % kind)(**kw)
     o = bpy.context.active_object
     o.name = name
-    o.scale = size
     o.data.materials.append(mat)
-    bpy.ops.object.modifier_add(type="BEVEL")
-    o.modifiers["Bevel"].width = 0.02
     o.parent = parent
+    bpy.ops.object.shade_smooth()
     return o
 
 
-# Koordinaten relativ zur Kamera (Fahrgast), +y = Fahrtrichtung, z = 0 auf Augenhöhe
-box("Bock_Lehne", (1.3, 0.06, 0.45), (0, 0.9, -0.55), M_WOOD)
-box("Bock_Sitz", (1.3, 0.45, 0.08), (0, 1.15, -0.65), M_LEATHER)
-box("Spritzbrett", (1.2, 0.05, 0.6), (0, 1.75, -0.95), M_WOOD)
-box("Seitenwand_L", (0.05, 1.6, 0.35), (-0.75, 0.3, -0.85), M_WOOD)
-box("Seitenwand_R", (0.05, 1.6, 0.35), (0.75, 0.3, -0.85), M_WOOD)
-# Kutscher von hinten (nur Silhouette, bis die Figur aus MPFB2 kommt)
-body = box("Kutscher_Ruecken", (0.5, 0.32, 0.7), (0.15, 1.2, -0.2), M_COAT)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, location=(0.15, 1.2, 0.3))
-head = bpy.context.active_object; head.name = "Kutscher_Kopf"; head.data.materials.append(M_COAT); head.parent = rig
-bpy.ops.mesh.primitive_cylinder_add(radius=0.17, depth=0.03, location=(0.15, 1.2, 0.40))
-brim = bpy.context.active_object; brim.name = "Hutkrempe"; brim.data.materials.append(M_COAT); brim.parent = rig
-bpy.ops.mesh.primitive_cylinder_add(radius=0.11, depth=0.16, location=(0.15, 1.2, 0.49))
-hat = bpy.context.active_object; hat.name = "Hut"; hat.data.materials.append(M_COAT); hat.parent = rig
-# zwei Pferde als einfache Körper
-for sx in (-0.45, 0.45):
-    box("Pferd_Rumpf", (0.55, 1.6, 0.65), (sx, 3.4, -0.75), M_HORSE)
-    box("Pferd_Hals", (0.3, 0.6, 0.7), (sx, 4.3, -0.35), M_HORSE)
-    box("Pferd_Kopf", (0.25, 0.55, 0.28), (sx, 4.65, -0.05), M_HORSE)
+def horse(name, x, y0, ground):
+    """Pferd von hinten gesehen, Kopf in +y. Maße eines Kaltblut-Kreuzes, Widerrist etwa 1.6 m."""
+    V = [(0, 0, 1.45), (0, 0.3, 1.43), (0, 0.95, 1.40), (0, 1.55, 1.33), (0, 1.75, 1.55),
+         (0, 2.05, 1.80), (0, 2.30, 2.02), (0, 2.62, 1.62)]
+    R = [(0.26, 0.24), (0.33, 0.33), (0.31, 0.36), (0.29, 0.36), (0.20, 0.22),
+         (0.14, 0.22), (0.10, 0.12), (0.07, 0.09)]
+    E = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7)]
+    for sx in (-0.19, 0.19):
+        b = len(V)
+        V += [(sx, 0.25, 1.15), (sx * 1.05, 0.05, 0.55), (sx, 0.12, 0.06),  # Hinterbein
+              (sx, 1.50, 1.05), (sx, 1.52, 0.50), (sx, 1.55, 0.06)]          # Vorderbein
+        R += [0.17, 0.075, 0.065, 0.13, 0.07, 0.065]
+        E += [(1, b), (b, b + 1), (b + 1, b + 2), (3, b + 3), (b + 3, b + 4), (b + 4, b + 5)]
+    body = skin_body(name, V, E, R, M_FUR, loc=(x, y0, ground))
+    # Schweif und Mähne
+    tail = skin_body(name + "_Schweif", [(0, 0, 1.45), (0, -0.16, 1.25), (0, -0.2, 0.75)], [(0, 1), (1, 2)],
+                     [0.06, 0.07, 0.11], M_MANE, loc=(x, y0, ground))
+    mane = skin_body(name + "_Maehne", [(0, 1.78, 1.72), (0, 2.05, 1.98), (0, 2.27, 2.16)], [(0, 1), (1, 2)],
+                     [(0.04, 0.09), (0.04, 0.08), (0.03, 0.05)], M_MANE, loc=(x, y0, ground))
+    for ex in (-0.06, 0.06):
+        skin_body(name + "_Ohr", [(ex, 2.27, 2.08), (ex * 1.3, 2.25, 2.24)], [(0, 1)], [0.035, 0.012], M_FUR,
+                  subdiv=1, loc=(x, y0, ground))
+    # Kumtgeschirr: Kragen um den Hals, Rückengurt
+    prim("torus", name + "_Kumt", M_LEATHER, major_radius=0.30, minor_radius=0.06,
+         location=(x, y0 + 1.72, ground + 1.45), rotation=(math.radians(70), 0, 0))
+    prim("torus", name + "_Gurt", M_LEATHER, major_radius=0.38, minor_radius=0.025,
+         location=(x, y0 + 1.15, ground + 1.35), rotation=(math.radians(90), 0, 0))
+    return body
+
+
+GROUND = -EYE  # Pflaster relativ zur Augenhöhe
+horse("Pferd_links", -0.55, 2.1, GROUND)
+horse("Pferd_rechts", 0.55, 2.1, GROUND)
+prim("cylinder", "Deichsel", M_WOOD, radius=0.04, depth=3.2, location=(0, 3.2, GROUND + 1.0),
+     rotation=(math.radians(86), 0, 0))
+
+# Bocklehne direkt vor dem Fahrgast, mit Messingstange (wie im Referenzbild)
+prim("cube", "Bocklehne", M_LEATHER, size=1, location=(0, 0.62, -0.62), scale=(1.45, 0.10, 0.42))
+prim("cylinder", "Messingstange", M_BRASS, radius=0.016, depth=1.5, location=(0, 0.56, -0.36),
+     rotation=(0, math.radians(90), 0))
+prim("cube", "Bock", M_WOOD, size=1, location=(0, 1.3, -1.0), scale=(1.4, 0.9, 0.5))
+prim("cube", "Spritzbrett", M_LEATHER, size=1, location=(0, 1.8, -0.95), scale=(1.3, 0.05, 0.45))
+
+# Kutscher Hinnerk von hinten: Rock, Schultern, Arme zu den Zügeln, Kopf, Zylinder
+K = (-0.38, 1.25, -0.58)  # Kutscher links auf dem Bock, damit die Pferde sichtbar bleiben
+coat = skin_body("Hinnerk_Rock",
+                 [(0, 0, 0), (0, 0, 0.32), (0, 0, 0.58), (0, 0.02, 0.74),
+                  (-0.23, 0.0, 0.64), (-0.27, 0.22, 0.38), (-0.13, 0.42, 0.34),
+                  (0.23, 0.0, 0.64), (0.27, 0.22, 0.38), (0.13, 0.42, 0.34)],
+                 [(0, 1), (1, 2), (2, 3), (2, 4), (4, 5), (5, 6), (2, 7), (7, 8), (8, 9)],
+                 [(0.24, 0.20), (0.22, 0.17), (0.25, 0.16), (0.075, 0.075),
+                  0.10, 0.075, 0.055, 0.10, 0.075, 0.055], M_COAT, loc=K)
+prim("uv_sphere", "Hinnerk_Kopf", M_SKIN, radius=0.105, location=(K[0], K[1] + 0.02, K[2] + 0.88),
+     scale=(0.92, 1.0, 1.08), segments=32, ring_count=16)
+prim("uv_sphere", "Hinnerk_Haar", M_HAIR, radius=0.11, location=(K[0], K[1] + 0.0, K[2] + 0.89),
+     scale=(0.95, 0.98, 1.0), segments=32, ring_count=16)
+prim("cylinder", "Hinnerk_Krempe", M_HAT, radius=0.165, depth=0.014, location=(K[0], K[1] + 0.02, K[2] + 0.975))
+prim("cone", "Hinnerk_Zylinder", M_HAT, radius1=0.10, radius2=0.108, depth=0.17,
+     location=(K[0], K[1] + 0.02, K[2] + 1.06))
+
+# Zügel von den Händen zu den Pferdemäulern
+for hx, px_ in ((-0.13, -0.55), (0.13, 0.55)):
+    cu = bpy.data.curves.new("Zuegel", "CURVE"); cu.dimensions = "3D"
+    cu.bevel_depth = 0.006
+    sp = cu.splines.new("BEZIER"); sp.bezier_points.add(1)
+    a = Vector((K[0] + hx, K[1] + 0.42, K[2] + 0.34)); b = Vector((px_, 2.1 + 2.6, GROUND + 1.62))
+    for bp, co in zip(sp.bezier_points, (a, b)):
+        bp.co = co; bp.handle_left_type = bp.handle_right_type = "AUTO"
+    sp.bezier_points[0].handle_right = a + Vector((0, 0.8, -0.35))
+    sp.bezier_points[1].handle_left = b + Vector((0, -0.8, -0.25))
+    ob = bpy.data.objects.new("Zuegel", cu); ob.data.materials.append(M_LEATHER)
+    scene.collection.objects.link(ob); ob.parent = rig
 
 # ---------------------------------------------------------------- Kamera und Fahrt
 cam_data = bpy.data.cameras.new("Fahrgast")
@@ -512,11 +613,74 @@ for f in range(scene.frame_start, scene.frame_end + 1, max(1, FPS // 2)):
     rig.keyframe_insert("rotation_euler", frame=f)
 print(f"Fahrt: {SECONDS} s, {SPEED * SECONDS:.0f} m von {total:.0f} m Fahrlinie")
 
+# ---------------------------------------------------------------- Requisiten (Poly Haven, CC0) an den Hausfronten
+MODELS = os.path.join(HERE, "assets", "polyhaven", "modelle")
+prop_colls = {}
+if os.path.isdir(MODELS):
+    for name in sorted(os.listdir(MODELS)):
+        g = os.path.join(MODELS, name, name + ".gltf")
+        if not os.path.exists(g):
+            continue
+        c = bpy.data.collections.new("Req_" + name)
+        scene.collection.children.link(c)
+        lc = bpy.context.view_layer.layer_collection.children[c.name]
+        bpy.context.view_layer.active_layer_collection = lc
+        bpy.ops.import_scene.gltf(filepath=g)
+        scene.collection.children.unlink(c)  # nur noch als Vorlage für Instanzen
+        prop_colls[name] = c
+    bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection
+
+GROUPS = [["wine_barrel_01"], ["wine_barrel_01", "wicker_basket_01"], ["wicker_basket_02", "wicker_basket_01"],
+          ["wooden_lantern_01"], ["wine_barrel_01", "wine_barrel_01"], ["Lantern_01", "wicker_basket_02"]]
+placed = 0
+if prop_colls:
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    s = 0.0
+    while s < total:
+        x, y = point_at(s)
+        xa, ya = point_at(s + 1.0)
+        fwd = Vector((xa - x, ya - y, 0)).normalized()
+        for side in (-1, 1):
+            if random.random() > 0.45:
+                continue
+            d = Vector((-fwd.y, fwd.x, 0)) * side
+            z = terrain_z(x, y)
+            hit, loc, nrm, *_ = scene.ray_cast(depsgraph, Vector((x, y, z + 1.0)), d, distance=45.0)
+            if not hit:
+                continue
+            base = loc + nrm * 0.7
+            for k, name in enumerate(random.choice(GROUPS)):
+                if name not in prop_colls:
+                    continue
+                e = bpy.data.objects.new("Req", None)
+                e.instance_type = "COLLECTION"
+                e.instance_collection = prop_colls[name]
+                p = base + fwd * (k * 0.8 + random.uniform(-0.2, 0.2))
+                e.location = (p.x, p.y, terrain_z(p.x, p.y))
+                e.rotation_euler = (0, 0, random.uniform(0, 2 * math.pi))
+                scene.collection.objects.link(e)
+                placed += 1
+        s += random.uniform(6.0, 11.0)
+print("Requisiten gesetzt:", placed)
+
 # ---------------------------------------------------------------- Ausgabe
 os.makedirs(os.path.join(HERE, "render"), exist_ok=True)
 if "--save" in argv:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "am_sande.blend"))
     print("gespeichert: am_sande.blend")
+if "--flat" in argv:
+    # Normale 16:9-Ansicht aus dem Fahrgastplatz, zum Vergleich mit dem Referenzbild
+    cam_data.type = "PERSP"
+    cam_data.sensor_fit = "HORIZONTAL"
+    cam_data.angle = math.radians(opt("--fov", 85.0))
+    cam.rotation_euler = (math.radians(86), 0, 0)
+    scene.render.resolution_x = opt("--res", 1920)
+    scene.render.resolution_y = int(scene.render.resolution_x * 9 / 16)
+    scene.frame_set(opt("--frame", scene.frame_end // 2))
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.filepath = os.path.join(HERE, "render", "flach.png")
+    bpy.ops.render.render(write_still=True)
+    print("Flachbild:", scene.render.filepath)
 if "--still" in argv:
     scene.frame_set(opt("--frame", scene.frame_end // 2))
     scene.render.image_settings.file_format = "PNG"
