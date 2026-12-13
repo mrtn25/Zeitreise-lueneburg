@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Dasselbe Haus. Zwei Zeiten. Faltblatt Zeitreise Lüneburg</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Faltblatt, Text siehe faltblatt.md.
+  Druck: A5 quer, vier Seiten (je Seite 210 x 148 mm). Im Druckdialog: Ränder "Keine", Hintergrundgrafiken an.
+  Falz-Variante: Auf A4 quer ausschießen (Seite 4 und 1 außen, 2 und 3 innen) und in der Mitte falzen. Die Seiten selbst bleiben unverändert.
+  Eine einzige Datei, keine externen Ressourcen.
+-->
+<style>
+  :root {
+    --ziegel: #9a3b2b;
+    --ziegel-dunkel: #6f2a1f;
+    --salz: #f8f5ee;
+    --salz-dunkel: #ece6d8;
+    --gruen: #2e6b4d;
+    --gruen-hell: #dfeadf;
+    --text: #2a2623;
+    --grau: #5f5a54;
+  }
+  @page { size: A5 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html { background: #cfc9bd; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.4;
+    color: var(--text);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 148mm;
+    margin: 8mm auto;
+    padding: 9mm 10mm 8mm;
+    background: var(--salz);
+    overflow: hidden;
+    position: relative;
+    break-after: page;
+    page-break-after: always;
+    box-shadow: 0 1px 6px rgba(0,0,0,.25);
+  }
+  @media print {
+    html { background: none; }
+    .page { margin: 0; box-shadow: none; }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; }
+  h2 { font-size: 12pt; line-height: 1.15; margin-bottom: 2.2mm; color: var(--ziegel); }
+  h3 { font-size: 9.6pt; line-height: 1.2; margin: 0 0 1.6mm; }
+  p { margin: 0 0 1.8mm; }
+  ul, ol { margin: 0 0 1.8mm; padding-left: 4mm; }
+  li { margin-bottom: 1.3mm; }
+  .cols { display: grid; gap: 7mm; height: 100%; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+  .cols-3 { grid-template-columns: 1fr 1fr 1fr; gap: 5mm; }
+  .col { min-width: 0; }
+
+  /* Seite 1: Titel */
+  .cover { background: var(--ziegel); color: var(--salz); padding: 0; display: grid; grid-template-columns: 1.35fr 1fr; }
+  .cover .links { padding: 16mm 10mm 12mm 14mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover h1 { font-size: 30pt; line-height: 1.08; letter-spacing: -.2pt; }
+  .cover .unter { font-size: 12pt; line-height: 1.35; margin-top: 6mm; max-width: 95mm; }
+  .cover .fuss { font-size: 8.4pt; line-height: 1.45; opacity: .92; }
+  .cover .rechts { background: var(--gruen); padding: 16mm 10mm 12mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .jahr { font-family: Georgia, serif; font-size: 36pt; line-height: 1; font-weight: 700; }
+  .cover .jahr small { display: block; font-size: 8.4pt; font-family: "Segoe UI", Arial, sans-serif; font-weight: 400; letter-spacing: .6pt; text-transform: uppercase; margin-bottom: 1.5mm; opacity: .9; }
+  .cover .rechts .jahr + .jahr { margin-top: 5mm; }
+  .cover .haus { font-size: 8.4pt; border-top: 1px solid rgba(248,245,238,.6); padding-top: 3mm; }
+
+  /* Seite 2 */
+  .intro h2 { color: var(--text); }
+  .fakten { background: #fff; border-left: 2.2mm solid var(--ziegel); padding: 5mm 6mm 4mm; height: 100%; }
+  .fakten h2 { color: var(--ziegel); }
+  .fakten ol { list-style: none; counter-reset: f; padding: 0; }
+  .fakten li { counter-increment: f; position: relative; padding-left: 7mm; margin-bottom: 2.4mm; }
+  .fakten li::before { content: counter(f); position: absolute; left: 0; top: -.3mm; width: 5mm; height: 5mm; border-radius: 50%; background: var(--ziegel); color: var(--salz); font-size: 7.6pt; font-weight: 700; text-align: center; line-height: 5mm; }
+  .quelle { font-size: 7.8pt; color: var(--grau); }
+  .belegt { font-weight: 700; color: var(--ziegel-dunkel); }
+
+  /* Seite 3 */
+  .p3 { padding-top: 8mm; }
+  .p3 h2 { color: var(--gruen); }
+  .tag { display: inline-block; font-size: 6.4pt; font-weight: 700; letter-spacing: .5pt; text-transform: uppercase; padding: .4mm 1.8mm; border-radius: 1mm; margin-right: 1mm; vertical-align: .3mm; }
+  .tag.real { background: var(--gruen); color: #fff; }
+  .tag.plan { border: 1px solid var(--gruen); color: var(--gruen); }
+  .tag.disk { background: var(--salz-dunkel); color: var(--text); border: 1px solid #b9b2a2; }
+  .tag.erf { border: 1px dashed var(--ziegel); color: var(--ziegel); }
+  .p3 .col { font-size: 8pt; line-height: 1.32; }
+  .p3 ul { padding-left: 3.4mm; }
+  .p3 li { margin-bottom: 1.1mm; }
+  .p3 h2 { font-size: 10.8pt; }
+  .p3 h3 { font-size: 8.4pt; font-family: "Segoe UI", Arial, sans-serif; text-transform: uppercase; letter-spacing: .4pt; margin-top: 2mm; color: var(--gruen); }
+  .zone { padding: 3.2mm 3.6mm 2.2mm; border-radius: 1.5mm; height: 100%; }
+  .zone.real { background: var(--gruen-hell); }
+  .zone.plan { background: #fff; border: 1px solid #d8d1c0; }
+  .zone.erf { background: var(--salz); border: 1px dashed var(--ziegel); }
+  .zone.erf h2 { color: var(--ziegel); }
+  .hinweis { font-weight: 700; margin-top: 2mm; }
+
+  /* Seite 4 */
+  .p4 h2 { color: var(--text); }
+  .frage { font-family: Georgia, serif; font-size: 14pt; line-height: 1.15; color: var(--gruen); margin: 0 0 3mm; font-weight: 700; }
+  .ph { background: #fff3c4; border: 1px dashed #b38b00; padding: 0 1mm; border-radius: .8mm; color: #5a4600; }
+  .kontakt { display: grid; grid-template-columns: 1fr 27mm; gap: 4mm; align-items: start; margin-top: 3mm; }
+  .qr { width: 27mm; height: 27mm; border: 1.6px dashed var(--gruen); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 6.6pt; line-height: 1.2; color: var(--gruen); font-weight: 700; background: #fff; padding: 1.5mm; }
+  .impressum { font-size: 7.8pt; line-height: 1.34; color: var(--grau); border-left: 1px solid #c9c2b2; padding-left: 6mm; }
+  .impressum h2 { font-size: 9.6pt; color: var(--text); }
+  .impressum p { margin-bottom: 1.4mm; }
+  .impressum strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- Seite 1: Titel -->
+<section class="page cover" id="s1">
+  <div class="links">
+    <div>
+      <h1>Dasselbe Haus.<br>Zwei Zeiten.</h1>
+      <p class="unter">Was du im Utopia gesehen hast, und was davon wirklich ist.</p>
+    </div>
+    <p class="fuss">Zeitreise Lüneburg, 1890 und 2035<br>Faltblatt zum Erlebnis im Utopia Lüneburg, Katzenstraße 1a</p>
+  </div>
+  <div class="rechts">
+    <div>
+      <div class="jahr"><small>Schule</small>1890</div>
+      <div class="jahr"><small>Utopia</small>2035</div>
+    </div>
+    <p class="haus">Katzenstraße 1a. Dasselbe Haus, dieselbe Runde.</p>
+  </div>
+</section>
+
+<!-- Seite 2: Erlebnis und 1890 -->
+<section class="page" id="s2">
+  <div class="cols cols-2">
+    <div class="col intro">
+      <h2>Was du erlebt hast</h2>
+      <p>Du bist zweimal aus demselben Haus getreten. 1890 stand hier eine Schule, und eine Kutsche wartete. 2035 ist es das Utopia, und ein Bus wartete. Beide Male bist du dieselbe Runde gefahren: Saline, Am Sande, Hafen, Markt, zurück.</p>
+      <p>Jule hat dir 2035 erzählt, als wäre es ganz selbstverständlich. Das war Absicht. Sie zeigt eine Zukunft, die man sich wünschen kann. Hier steht, was davon stimmt.</p>
+      <p style="margin-top:6mm;line-height:1.9"><span class="tag real">Real</span> heute belegt<br>
+         <span class="tag plan">Geplant</span> beschlossen oder in Arbeit<br>
+         <span class="tag disk">Diskutiert</span> offen, umstritten<br>
+         <span class="tag erf">Ausgedacht</span> von uns oder aus dem Zukunftsbild</p>
+    </div>
+    <div class="col">
+      <div class="fakten">
+        <h2>1890 in fünf Fakten</h2>
+        <p class="belegt">Alles belegt.</p>
+        <ol>
+          <li>Das Schulhaus an der Katzenstraße entstand 1877/78 nach Plänen von Stadtbaumeister Maske, an der Stelle eines alten Stalls.</li>
+          <li>Die Saline siedete mitten in der Stadt. Das Salz fuhr mit Fuhrwerken zum Bahnhof und weiter mit der Bahn.</li>
+          <li>Der Alte Kran stand seit etwa 1860 still.</li>
+          <li>Die Linden am Markt waren jung. Der Markt war 1887 neu gestaltet worden.</li>
+          <li>Bismarck war seit März 1890 nicht mehr Kanzler. In Lüneburg lebten gut 20&nbsp;000 Menschen.</li>
+        </ol>
+        <p class="quelle">Quelle: Faktencheck des Projektteams, Belege auf Anfrage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seite 3: 2035 -->
+<section class="page p3" id="s3">
+  <div class="cols cols-3">
+    <div class="col">
+      <div class="zone real">
+        <h2><span class="tag real">Real</span> Das gibt es heute schon</h2>
+        <ul>
+          <li><strong>Klimaentscheid.</strong> Der Rat der Stadt trat dem Bürgerbegehren am 21.12.2021 bei. Ziel: klimaneutral bis 2030. (Ratsbeschluss, Vorlage VO/09819/21)</li>
+          <li><strong>Fahrradstraßen.</strong> Weitere Fahrradstraßen gehören zum Nachhaltigen Urbanen Mobilitätsplan (NUMP). Der Rat beschloss die Umsetzung am 28.11.2024.</li>
+          <li><strong>Denkmalschutz.</strong> Seit 2022 sollen in Niedersachsen Solaranlagen an Baudenkmalen im Regelfall genehmigt werden, wenn man sie wieder entfernen kann (§ 7 NDSchG). Eine eigene Regel für Lüneburgs Altstadt haben wir nicht gefunden.</li>
+          <li><strong>Utopia.</strong> Seit 2023 Gründungszentrum und Praxispartner der Leuphana.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="zone plan">
+        <h2>Was die Stadt plant oder diskutiert</h2>
+        <h3><span class="tag plan">Geplant</span></h3>
+        <ul>
+          <li><strong>Großwärmepumpe am Klärwerk.</strong> Wärme aus gereinigtem Abwasser, rund 10,4 Megawatt, für das Fernwärmenetz Mitte. Laut Betreibern ab etwa 2030. Gebaut ist sie noch nicht. (Avacon Natur, AGL, Hansestadt)</li>
+          <li>Wärmeplanung (Pflicht bis Ende 2026), Klimaanpassungskonzept mit Hitzeaktionsplan, Sanierung des Salzmuseums im Bestand.</li>
+        </ul>
+        <h3><span class="tag disk">Diskutiert</span></h3>
+        <ul>
+          <li><strong>Autoarme Innenstadt.</strong> Umstritten. Laut IHK-Umfrage befürchten 42 Prozent weniger Kundschaft. Ein Beschluss ist nicht belegt.</li>
+          <li>Straßenbahn (Initiative Lünebahn), Radschnellweg nach Hamburg, Novelle des Denkmalschutzgesetzes 2026: Ideen und Entwürfe, keine Zusagen.</li>
+        </ul>
+        <p>Für Am Sande, Stintmarkt, Kran und Hafenufer haben wir keine Umbauplanung gefunden.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="zone erf">
+        <h2><span class="tag erf">Ausgedacht</span> Was wir uns ausgedacht haben</h2>
+        <ul>
+          <li><strong>Jule Harms und ihr Startup Soletakt.</strong> Es gibt sie nicht.</li>
+          <li><strong>Die Präzedenzfälle:</strong> Hochwasser im Februar 2029, Hitzewoche im Juli 2031, Starkregen im August 2032, dazu die schnellen Beschlüsse danach. Alles erfunden.</li>
+          <li><strong>Der Studiengang "Transformation &amp; KI".</strong> Gibt es nicht. Die Module "Transformation" und "AI Literacy" gibt es im Leuphana Semester.</li>
+          <li><strong>"Klimaneutral seit 2033."</strong> Beschlossen ist das Ziel 2030. Ob es klappt, ist offen.</li>
+          <li><strong>Bus, KI-Steuerung, Riesenrad, Luftschiff, Roboter, Wasserlauf am Sande.</strong> Sie stammen aus dem Zukunftsbild, nicht aus Plänen der Stadt.</li>
+        </ul>
+        <p>Viele Maßnahmen, die Jule als selbstverständlich erzählt, etwa Wärme, Radwege, Schatten und Begrünung, folgen Vorschlägen des gemeinnützigen Vereins GermanZero (1,5-Grad-Gesetzespaket, Februar 2022, germanzero.de). In Lüneburg ist davon nur ein Teil beschlossen. Wir haben das Bundespaket gelesen, nicht den kommunalen Katalog.</p>
+        <p class="hinweis">Der Film zeigt keine Zusage der Stadt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seite 4: Mitmachen und Impressum -->
+<section class="page p4" id="s4">
+  <div class="cols cols-2" style="grid-template-columns: 1.1fr 1fr;">
+    <div class="col">
+      <h2>Mitmachen</h2>
+      <p class="frage">Was würdest du hier bauen?</p>
+      <p>Schreib deine Idee auf eine Karte und häng sie an die Wand. Ein Satz reicht.</p>
+      <p>Willst du mehr daraus machen? Das Utopia ist ein Gründungszentrum für soziale und nachhaltige Ideen. Sprich uns an. Wir versprechen nicht, dass etwas gebaut wird. Wir helfen dir beim ersten Schritt.</p>
+      <p>Prüf die Pläne selbst. Ratssitzungen und Vorlagen der Stadt sind öffentlich. Auch Initiativen vor Ort suchen Leute, die mitdenken.</p>
+      <div class="kontakt">
+        <p><strong>Kontakt:</strong> <span class="ph">[Platzhalter: Name, E-Mail, Telefon, Ansprechperson im Utopia]</span></p>
+        <div class="qr" aria-label="QR-Code Platzhalter">QR-Code<br>[Platzhalter: Quellen und Ideenwand, URL folgt]</div>
+      </div>
+    </div>
+    <div class="col impressum">
+      <h2>Impressum und Namensnennung</h2>
+      <p>Das Zukunftsbild "Lüneburg 2045" stammt von Reinventing Society (Zentrum für Realutopien, Berlin) und Render Vision, Lizenz CC BY-NC-SA 4.0. Die Szenen von 2035 sind Ableitungen davon und stehen unter derselben Lizenz.</p>
+      <p><strong>Musik und Ton:</strong> <span class="ph">[Platzhalter: Titel, Urheber, Lizenz]</span></p>
+      <p><strong>Gefördert von:</strong> <span class="ph">[Platzhalter: Förderer]</span></p>
+      <p><strong>Partner:</strong> <span class="ph">[Platzhalter: Utopia Lüneburg, Leuphana, weitere]</span></p>
+      <p><strong>Herausgeber, verantwortlich:</strong> <span class="ph">[Platzhalter: Träger, Anschrift]</span></p>
+      <p>Stand: Dezember 2026.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
