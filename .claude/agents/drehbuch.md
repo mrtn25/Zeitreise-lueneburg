@@ -1,6 +1,6 @@
 ---
 name: drehbuch
-description: Schreibt das Drehbuch der Zeitreise (1835 Kutsche, 2035 autonomer Bus) mit Szenen, Zeitangaben, Erzähltext und Dialogen nach drehbuch/.
+description: Schreibt das Drehbuch der Zeitreise (1890 Kutsche, 2035 autonomer Bus) mit Szenen, Zeitangaben, Erzähltext und Dialogen nach drehbuch/.
 model: sonnet
 ---
 Du schreibst das Drehbuch der VR-Kutschfahrt durch Lüneburg.

@@ -1,6 +1,6 @@
 # Zeitreise Lüneburg
 
-VR-Zeitreise durch Lüneburg – einmal **1835** in der Kutsche (Markttag, Saline und Hafen in Betrieb) und einmal **2035** im autonomen Bus (Utopia Lüneburg), 200 Jahre auseinander.
+VR-Zeitreise durch Lüneburg – einmal **1890** in der Kutsche (Markttag, die Saline siedet noch) und einmal **2035** im autonomen Bus (Utopia Lüneburg).
 Gleiche Route, zwei Zeiten.
 
 - **Start und Ziel:** beide Fahrten sind eine Runde ab und bis Utopia, Katzenstraße 1a (alte Musikschule)
