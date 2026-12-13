@@ -14,7 +14,7 @@ Stand 13.12.2026 (Regie). Gebaut wird nicht die ganze Stadt, sondern nur, was ma
 
 | Fahrt | Grundlage | Was gebaut wird |
 |---|---|---|
-| 1890 | Scan der heutigen Route (Gaussian Splatting oder Photogrammetrie) | Rückbau im Korridor: moderne Schilder, Schaufenster, Laternen, Poller, Markierungen entfernen; ergänzen, was 1890 anders war (Lamberti fehlt dann, Saline-Siedehäuser, Gaslaternen, Pflaster, Fassaden vor dem Umbau). Liste: research/1890/10-bauten-fuer-modellierer.md und research/1890/faktencheck.md ("nicht zeigen"). |
+| 1890 | Scan der heutigen Route (Gaussian Splatting oder Photogrammetrie) | Rückbau im Korridor: moderne Schilder, Schaufenster, Laternen, Poller, Markierungen entfernen; ergänzen, was 1890 anders war (Saline-Siedehäuser, Gaslaternen, Pflaster, Fassaden vor dem Umbau). Liste: research/1890/10-bauten-fuer-modellierer.md und research/1890/faktencheck.md ("nicht zeigen"). |
 | 2035 | 360°-Aufnahme der heutigen Route | Fast nichts bauen: nur VFX-Ergänzungen (Bus, Grün, Radspuren, Wasserlauf, Riesenrad, Solar auf Dächern). Autos und Schilder entfernen. |
 
 ## Straßen im Korridor (Reihenfolge der Fahrt)
@@ -35,4 +35,4 @@ Länge der Route etwa 2,6 km, davon zwei Stichfahrten. Grob geschätzt [S] liege
 
 1. Machbarkeitsprobe: nur Am Sande (eine Minute Film).
 2. Danach Station für Station in der Reihenfolge der Fahrt.
-3. Sculta nur für Blockouts und Bauten, die es heute nicht mehr gibt (Lamberti, Siedehäuser der Saline 1890); Feinarbeit in Blender.
+3. Sculta nur für Blockouts und für Bauten, die es heute nicht mehr gibt (Siedehäuser und Schornstein der Saline 1890, St. Nicolai ohne fertigen Turm); Feinarbeit in Blender. St. Lamberti ist 1890 schon abgerissen und wird nicht gebaut.
