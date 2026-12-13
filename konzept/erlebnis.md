@@ -19,8 +19,8 @@ Sitzmöbel im echten Raum: eine Bank, die zugleich Kutschbank und Busbank ist (g
 ## 2. Erzählfiguren
 
 - **1890: Kutscher Hinnerk** (wie bisher), fährt und erzählt in der Welt von 1890.
-- **Rahmen und 2035: eine Person aus der Zukunft**, die 2035 im Utopia arbeitet (z. B. Gründerin oder Gründer eines Startups). Sie begrüßt in Teil A per Video, trifft einen in Teil D persönlich, fährt in Teil E im Bus mit und verabschiedet in Teil G. Sie ersetzt die Busstimme "Lune" als Erzählerin. Der Bus darf weiter kurze Hinweistöne oder Sätze haben.
-- Sie kennzeichnet weiter, was wirklich geplant, was umstritten und was ausgedacht ist (wie im Drehbuch).
+- **Rahmen und 2035: eine Studentin der Leuphana aus dem Jahr 2035**, die im Utopia ein Startup gründet (Studiengang mit KI-Schwerpunkt, siehe PLAN.md). Sie begrüßt in Teil A per Video, trifft einen in Teil D persönlich, fährt in Teil E im Bus mit und verabschiedet in Teil G. Sie ersetzt die Busstimme "Lune" als Erzählerin. Der Bus darf weiter kurze Hinweistöne oder Sätze haben.
+- Sie erzählt **normativ**: 2035 ist einfach so. Was real, geplant oder erfunden ist, steht nur intern im Drehbuch (Zeile "Belege/Status").
 
 ## 3. Produktionsweg: gefilmt statt "Spielegrafik"
 
