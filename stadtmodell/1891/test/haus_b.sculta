@@ -1,0 +1,91 @@
+# ===========================================================================
+# Lueneburger Backstein-Giebelhaus (Backsteingotik) - Bausteine fuer Sculta-Pipe
+# Einheit Meter, Z-up. Fassade liegt in der Ebene y=0, das Haus erstreckt sich
+# nach +y (Tiefe d), die Strasse liegt bei y<0. x = Strassenrichtung,
+# Hausmitte bei x=0 (spaeter per move() in die Zeile schieben).
+#
+# Aufruf-Signatur aller Teile (identisch, damit sie zusammenpassen):
+#   teil(w, d, n, st, arch, nb, gx, dx, dw, ut, utx)
+#   w     Fassadenbreite (m)            d   Haustiefe (m)
+#   n     Geschosse bis zur Traufe (EG + n-1 OG), plus Giebel darueber
+#   st    Anzahl Stufen des Treppengiebels (4..7)
+#   arch  0 = Rechteckfenster/-tuer, 1 = Spitzbogen (gotisch)
+#   nb    Fensterachsen in den Obergeschossen
+#   gx    Liste x-Positionen der EG-Fenster, z.B. [-2.0, 2.0] oder []
+#   dx,dw Tuer: x-Mitte und Breite (1.3 = Haustuer, 2.6 = Dielentor)
+#   ut    1 = mit Utlucht, 0 = ohne      utx  x-Mitte der Utlucht
+# Teile: wand (Backstein+Giebel), dach, gesims (Sandstein/Putz), glas,
+#        rahmen (Sprossen), tuer (Holz: Tuer + Ladeluke)
+# ===========================================================================
+h0 = 4.0      # Hoehe Erdgeschoss (Diele) in m
+hs = 3.2      # Hoehe Obergeschosse in m
+gt = 0.45     # Staerke der Giebelwand in m
+pitch = 1.3   # Dachneigung (Hoehe/halbe Breite), ca. 52 Grad
+ww = 1.0      # Fensterbreite
+wh = 2.0      # Fensterhoehe
+
+def Htr(n) = h0 + (n-1)*hs
+def Rh(w) = 0.5*w*pitch
+def sh(w, st) = Rh(w)/st
+def hrz(a, b) = b - 0.866*a
+
+# Spitzbogenoeffnung (gleichseitiger Spitzbogen), Breite a, Gesamthoehe b, Tiefe t (in -y)
+def pwin(a, b, t) = extrude2d([(-a/2,0),(a/2,0)] + [(-a/2 + a*cos(i*10*pi/180), hrz(a,b) + a*sin(i*10*pi/180)) for i in range(0,7)] + [(a/2 + a*cos((120+i*10)*pi/180), hrz(a,b) + a*sin((120+i*10)*pi/180)) for i in range(1,7)], 0, t) | rot(90,0,0)
+def rwin(a, b, t) = box(a, t, b, at=(0,-t/2,b/2))
+def otool(a, b, t, arch) = union([pwin(a,b,t) for i in range(arch)] + [rwin(a,b,t) for i in range(1-arch)])
+
+def dh(dw) = 2.4 + 0.5*dw
+def upos(w, nb, n) = [(-w/2 + w*((j % nb)+0.5)/nb, h0 + (j // nb)*hs + 0.85) for j in range(nb*(n-1))]
+def fpos(w, nb, n, gx) = upos(w,nb,n) + [(x, 1.0) for x in gx]
+
+def utl(utx) = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0, h0-0.25) | move(utx,0,0)
+
+def wand(w, d, n, st, arch, nb, gx, dx, dw, ut, utx) = union([box(w, d, Htr(n), at=(0, d/2, Htr(n)/2))]
+    + [box(w*(1-k/st), gt, sh(w,st)+0.05, at=(0, gt/2, Htr(n)+(k+0.5)*sh(w,st)-0.025)) for k in range(st)]
+    + [cone(0.3, 0.05, 1.0, segs=8, at=(0, gt/2, Htr(n)+Rh(w)+0.45))]
+    + [utl(utx) for i in range(ut)])
+  | cut(move(otool(ww,wh,0.4,arch),0,0.3,0), at=[(x,0,z) for (x,z) in fpos(w,nb,n,gx)])
+  | cut(move(otool(ww,wh,0.4,arch),0,-0.6,0), at=[(utx,0,0.9) for i in range(ut)])
+  | cut(move(otool(dw,dh(dw)+0.1,0.7,arch),dx,0.35,-0.1))
+  | cut(move(otool(0.9,1.6,0.4,arch),0,0.3,0), at=[(0,0,Htr(n)+0.35)])
+  | cut(move(otool(0.6,1.1,0.4,arch),0,0.3,0), at=[(0,0,Htr(n)+2*sh(w,st)+0.25) for i in range(floor(st/5))])
+  | cut(move(otool(min(0.6,w/st-0.5),sh(w,st)-0.4,0.3,1),0,0.12,0), at=[(0,0,Htr(n)+k*sh(w,st)+0.2) for k in range(3,st)])
+
+def dach(w, d, n, st, arch, nb, gx, dx, dw, ut, utx) = extrude2d([(-w/2+0.25,0),(w/2-0.25,0),(0,Rh(w)-0.45)], -(d+0.4), -0.35) | rot(90,0,0) | move(0,0,Htr(n))
+
+def gesims(w, d, n, st, arch, nb, gx, dx, dw, ut, utx) = union([box(w+0.1, 0.14, 0.5, at=(0,-0.07,0.25))]
+    + [box(w+0.1, 0.1, 0.18, at=(0,-0.05,h0+(f-1)*hs)) for f in range(1,n)]
+    + [box(w/(2*st)+0.04, gt+0.1, 0.12, at=((1-2*(j % 2))*(w/2*(1-(j//2+1)/st)+w/(4*st)), gt/2, Htr(n)+(j//2+1)*sh(w,st)+0.02)) for j in range(2*(st-1))]
+    + [box(w/st+0.1, gt+0.1, 0.12, at=(0,gt/2,Htr(n)+Rh(w)+0.02))]
+    + [box(ww+0.3, 0.2, 0.1, at=(x,-0.08,z-0.05)) for (x,z) in fpos(w,nb,n,gx)]
+    + [box(1.4, 0.3, 0.1, at=(utx,-0.7,0.85)) for i in range(ut)]
+    + [box(2.8, 1.25, 0.2, at=(utx,-0.4,h0-0.25+0.1)) for i in range(ut)])
+  | cut(move(otool(dw,dh(dw)+0.1,0.7,arch),dx,0.35,-0.1))
+  | add(box(dw+0.5, 0.6, 0.18, at=(dx,-0.2,0.09)))
+
+def glas(w, d, n, st, arch, nb, gx, dx, dw, ut, utx) = union([move(otool(ww-0.1,wh-0.1,0.03,arch),x,0.25,z+0.05) for (x,z) in fpos(w,nb,n,gx)]
+    + [move(otool(ww-0.1,wh-0.1,0.03,arch),utx,-0.65,0.95) for i in range(ut)]
+    + [move(otool(0.5,1.0,0.03,arch),0,0.25,Htr(n)+2*sh(w,st)+0.3) for i in range(floor(st/5))])
+
+def rahmen(w, d, n, st, arch, nb, gx, dx, dw, ut, utx) = union([box(0.07, 0.08, wh-0.2, at=(x,0.2,z+(wh-0.2)/2)) for (x,z) in fpos(w,nb,n,gx)]
+    + [box(ww-0.1, 0.08, 0.07, at=(x,0.2,z+(1-arch)*0.62*wh+arch*hrz(ww,wh))) for (x,z) in fpos(w,nb,n,gx)]
+    + [box(0.07, 0.08, wh-0.2, at=(utx,-0.7,0.9+(wh-0.2)/2)) for i in range(ut)]
+    + [box(ww-0.1, 0.08, 0.07, at=(utx,-0.7,0.9+(1-arch)*0.62*wh+arch*hrz(ww,wh))) for i in range(ut)])
+
+def tuer(w, d, n, st, arch, nb, gx, dx, dw, ut, utx) = union([move(otool(dw-0.12,dh(dw)-0.1,0.06,arch),dx,0.36,0)]
+    + [move(otool(0.8,1.5,0.06,arch),0,0.36,Htr(n)+0.4)])
+
+def ziegel(m, tone) = m | mat("ziegel_"+tone, color=(0.50+0.05*tone, 0.20+0.015*tone, 0.14), roughness=0.92)
+def dachmat(m) = m | mat("dachpfanne", color=(0.27,0.13,0.10), roughness=0.85)
+def stein(m) = m | mat("sandstein_putz", color=(0.74,0.68,0.56), roughness=0.9)
+def glasmat(m) = m | mat("fensterglas", color=(0.10,0.14,0.18), metallic=0.0, roughness=0.12)
+def rahmenmat(m) = m | mat("fensterrahmen_weiss", color=(0.84,0.81,0.72), roughness=0.6)
+def holzmat(m) = m | mat("holz_dunkel", color=(0.22,0.13,0.07), roughness=0.75)
+
+# --- Haus haus_b ---
+haus_b_wand = ziegel(wand(8.6, 12, 3, 6, 1, 3, [0.9, 2.9], -2.4, 2.6, 0, 0), 2) | move(0,0,0) | group("haus_b")
+haus_b_dach = dachmat(dach(8.6, 12, 3, 6, 1, 3, [0.9, 2.9], -2.4, 2.6, 0, 0)) | move(0,0,0) | group("haus_b")
+haus_b_gesims = stein(gesims(8.6, 12, 3, 6, 1, 3, [0.9, 2.9], -2.4, 2.6, 0, 0)) | move(0,0,0) | group("haus_b")
+haus_b_glas = glasmat(glas(8.6, 12, 3, 6, 1, 3, [0.9, 2.9], -2.4, 2.6, 0, 0)) | move(0,0,0) | group("haus_b")
+haus_b_rahmen = rahmenmat(rahmen(8.6, 12, 3, 6, 1, 3, [0.9, 2.9], -2.4, 2.6, 0, 0)) | move(0,0,0) | group("haus_b")
+haus_b_tuer = holzmat(tuer(8.6, 12, 3, 6, 1, 3, [0.9, 2.9], -2.4, 2.6, 0, 0)) | move(0,0,0) | group("haus_b")
