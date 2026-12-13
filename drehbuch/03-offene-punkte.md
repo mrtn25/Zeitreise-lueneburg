@@ -143,3 +143,11 @@ Vorgabe der Auftraggeberin (13.12.2026): 2035 wird normativ erzählt. Kennzeichn
 | I7 | **Normativer Ton und Glaubwürdigkeit:** Ohne Kennzeichnung im Text können Gäste Erfindung für Plan halten. | Gegenmaßnahmen: A2, Texttafel in D, Abspann, Faltblatt, G3. | AG | Entscheidung, ob das reicht. |
 | I8 | **Platzhalter:** Keiner mehr im Text. Alle früheren [GZ-DETAIL] und [STUDIENGANG] sind ersetzt. | erledigt | | Nur [NAME] des Gastgebers in A1 bleibt. |
 | I9 | **Bus-Ansage:** Drei Kurzsätze ("Nächster Halt: Saline.", "Bitte festhalten.", "Tür öffnet."). | Vorschlag. | AG | Streichbar, dann nur Töne. |
+
+## J. Entscheidungen der Auftraggeberin (13.12.2026)
+
+- Gruppengröße: zwei bis vier Personen pro Bank (Vorschlag angenommen). Moderation vor Ort durch das Utopia (Vorschlag angenommen, Name offen).
+- Platt: Hinnerk wie bisher, zwei bis vier Wörter pro Szene.
+- Route Hafen zum Markt: über An den Brodbänken, wie auf der Karte.
+- Streit Handel gegen autoarme Innenstadt: wird im gesprochenen Text nicht erwähnt (2035 normativ). Intern im Status bleibt der Hinweis.
+- Busstimme Lune entfällt, Erzählerin ist Jule (bestätigt).
