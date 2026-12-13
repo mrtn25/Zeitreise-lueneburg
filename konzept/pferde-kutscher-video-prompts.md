@@ -1,0 +1,57 @@
+# Prompts für die Pferde- und Kutscher-Videos
+
+Stand: 13.12.2026. Die Videos werden fest vor der Kamera in die 3D-Szene gehängt (Video-Card mit Tiefenrelief). Deshalb gilt für alle Clips:
+
+- **Blickwinkel immer gleich:** vom Fahrgastsitz hinter dem Kutschbock, Augenhöhe etwa 2 m über dem Boden, Blick geradeaus in Fahrtrichtung. Die Kamera bewegt sich mit der Kutsche, also **keine Kamerabewegung relativ zu den Pferden**.
+- **Hintergrund einfarbig grün** (Chroma-Key), damit Pferde und Geschirr sauber freigestellt werden können. Boden nur als grüne Fläche, keine Straße.
+- **Licht weich und leicht bewölkt, von oben**, damit es in jeder Fahrtrichtung passt.
+- **Kein Schnitt, keine Zoomfahrt, keine Kamerawackler.** 16:9, mindestens 1080p, besser 4K, 24 oder 30 Bilder/s.
+- Schleifen-Clips: Anfang und Ende in derselben Haltung (für nahtlose Wiederholung). Lieber 8 bis 10 s erzeugen, die Schleife schneide ich.
+- Historisch: Lüneburg 1890, zwei braune Kutschpferde (Hannoveraner-Typ, kräftig, nicht Kaltblut), **Kumtgeschirr aus schwarzem Leder mit Messingbeschlägen, Scheuklappen**, Deichsel zwischen den Pferden, Zügel laufen nach unten aus dem Bild zum Kutscher. Keine Federbüsche, keine Hochzeitsdekoration, keine modernen Details.
+
+Die Prompts sind auf Englisch, weil die meisten Video-KIs damit am besten arbeiten.
+
+## 1. Pferde im Schritt (Schleife, wichtigster Clip)
+
+```
+Rear view from the passenger seat of an 1890 horse-drawn carriage, looking forward over the driver's box. Two bay carriage horses walking side by side at a calm walk, seen from behind: hindquarters, backs, necks and ears, heads slightly bobbing. Black leather collar harness with brass fittings, blinkers, breeching straps, a wooden carriage pole between the horses, reins running down out of the bottom of the frame. Tails swishing gently. Camera locked to the carriage, no camera movement relative to the horses, static framing, eye height about 2 meters. Plain uniform chroma key green background and green ground, no street, no buildings. Soft even overcast daylight from above. Photorealistic, natural horse anatomy and gait, 16:9, 4K, 25 fps, single continuous shot, no cuts, seamless loop, start and end in the same stride position.
+```
+
+## 2. Pferde halten an
+
+```
+Same framing as before: rear view from the passenger seat of an 1890 carriage, two bay horses in black leather collar harness with brass fittings and blinkers, wooden pole between them. The horses slow down from a calm walk and come to a full stop over about 3 seconds, one horse shakes its head, both stand still. Camera locked to the carriage, static framing, eye height 2 meters. Plain chroma key green background and ground. Soft overcast daylight. Photorealistic, 16:9, 4K, 25 fps, single continuous shot, no cuts.
+```
+
+## 3. Pferde stehen (Schleife)
+
+```
+Same framing: rear view from the passenger seat of an 1890 carriage, two bay horses standing still in black leather collar harness with brass fittings and blinkers, wooden pole between them. Small natural movements only: ears turning, one horse shifts its weight to a hind leg, tail swishes away a fly, a light head shake. Camera locked, static framing, eye height 2 meters. Plain chroma key green background and ground. Soft overcast daylight. Photorealistic, 16:9, 4K, 25 fps, single continuous shot, no cuts, seamless loop.
+```
+
+## 4. Pferde fahren an
+
+```
+Same framing: rear view from the passenger seat of an 1890 carriage, two bay horses in black leather collar harness with brass fittings and blinkers, wooden pole between them. The horses lean into the collars and start walking from a standstill, reaching a calm walk after about 3 seconds. Camera locked to the carriage, static framing, eye height 2 meters. Plain chroma key green background and ground. Soft overcast daylight. Photorealistic, 16:9, 4K, 25 fps, single continuous shot, no cuts.
+```
+
+## 5. Kutscher Hinnerk (Ergänzung, gleicher Blickwinkel)
+
+Hinnerk sitzt auf dem Bock **links vor dem Fahrgast**, etwa 1 m entfernt, man sieht ihn von hinten. Eigene Clips, ohne Pferde, damit sich beide Ebenen frei kombinieren lassen.
+
+```
+Rear view from the passenger seat of an 1890 carriage, close behind the coachman on the driver's box, slightly to the left. A man in his mid fifties, sturdy, wearing a dark grey wool coachman's coat, a black silk top hat, a dark neckerchief, leather gloves, holding the reins in both hands. He sits upright and sways gently with the carriage. Camera locked to the carriage, static framing, eye height 2 meters. Plain chroma key green background, no horses, no street. Soft overcast daylight. Photorealistic, 16:9, 4K, 25 fps, single continuous shot, seamless loop.
+```
+
+Varianten (an den Prompt oben anhängen, jeweils eigener Clip):
+- **Umdrehen und sprechen:** "He turns his head and upper body to the right over his shoulder towards the camera, smiles and talks for about four seconds, then turns back to the front."
+- **Kratzen:** "He lifts his right hand and scratches the back of his neck under the hat, then takes the reins again."
+- **Zeigen:** "He points with the whip to the left at something in the distance, then lowers the whip."
+- **Hut lüften:** "He briefly lifts his top hat to greet someone on the right side, then puts it back on."
+
+## Was ich daraus mache
+
+1. Grün freistellen (freie Werkzeuge, z. B. DaVinci Resolve oder Blender-Compositor).
+2. Tiefe aus dem Video schätzen (freies Modell "Depth Anything") und die Video-Card damit verformen, damit Pferde und Kutscher in der VR-Brille räumlich wirken.
+3. In Blender fest an die Kutsche hängen; Schleifen und Übergänge (Schritt, Anhalten, Stehen, Anfahren) im Schnitt an die Fahrt anpassen.
+4. Schatten der Pferde auf dem Pflaster erzeugt Blender aus der Video-Card mit.
