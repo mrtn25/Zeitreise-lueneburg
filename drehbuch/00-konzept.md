@@ -95,7 +95,7 @@ Dauer etwa 37 Minuten. In der Brille sind es etwa 24 Minuten (B bis F). Teil B i
 1. Verheerende Naturkatastrophen wurden zu prägenden Präzedenzfällen ("Nach den großen Fluten und den Hitzesommern hat man anders entschieden.").
 2. Danach wurde viel schneller entschieden, Bürokratie wurde abgebaut ("Ein Antrag dauert Tage, keine Jahre.").
 3. Der Denkmalschutz ließ Solar und Begrünung an den alten Häusern zu ("Die Giebel sind noch alt, aber auf den Dächern dahinter wird Strom gemacht. Beides ging zusammen, weil man beides wollte." Solar liegt auf Hof- und Rückdächern, nicht auf den Fassaden der Giebelhäuser.). Einmal, Am Sande (E3), beim Blick auf die Dächer.
-4. Die Maßnahmen des Klimaplans für Kommunen (GermanZero) gelten als umgesetzt, werden aber nur als Selbstverständlichkeit erzählt (Wärme aus Abwasser, Schatten, Schwamm-Stadt, Antrag in Minuten) und nie mit Namen genannt. **Jule sagt nie "GermanZero fordert".** Real belegt und erwähnbar: Lüneburg ist 2021 dem Klimaentscheid beigetreten, Ziel klimaneutral 2030. Jule: "Wir wollten bis dreißig klimaneutral sein. Es hat drei Jahre länger gedauert. Seit dreiunddreißig sind wir es." (c)
+4. Die Maßnahmen des Klimaplans für Kommunen (GermanZero) gelten als umgesetzt, werden aber nur als Selbstverständlichkeit erzählt (Wärme aus Abwasser, Schatten, Schwamm-Stadt, Antrag in Minuten) und nie mit Namen genannt. **Jule sagt nie "GermanZero fordert".** Real belegt und erwähnbar: Lüneburg ist 2021 dem Klimaentscheid beigetreten, Ziel klimaneutral 2030. Jule: "Die Stadt hat sich einundzwanzig vorgenommen, bis dreißig klimaneutral zu sein. Es hat drei Jahre länger gedauert. Seit dreiunddreißig sind wir es." (c)
 5. Die drei fiktiven Präzedenzfälle aus 05, Abschn. 4.3, würdig und ohne Opferzahlen: Winterhochwasser Februar 2029 (E5), Hitzewoche Juli 2031 (E6), Starkregen August 2032 (E3). Alle (c), nie als reale Ereignisse ausgegeben.
 
 **KI in der Stadt 2035** (selbstverständlich, unaufgeregt, hilfreich, keine Show):
@@ -121,6 +121,7 @@ Dauer etwa 37 Minuten. In der Brille sind es etwa 24 Minuten (B bis F). Teil B i
    - **(a)** beschlossen oder geplant, belegt in research/2035/00
    - **(b)** diskutiert oder gefordert, Ausgang offen
    - **(c)** Erfindung (dazu zählen das Zukunftsbild "Lüneburg 2045" und die normativen Setzungen der Regie)
+   - **(R)** heute real, belegt
 
 ## 5. Der Bus 2035
 
@@ -144,7 +145,7 @@ Jede Zeile nennt, was 1890 und was 2035 belegt oder erfunden ist. Ein Spiegel da
 | 6 | Alter Kran | Seit 1860 außer Betrieb **[B, eine Quelle]**, hat Lokomotiven gehoben **[B]** | Keine Planung gefunden, alles am Hafen **(c)**. Sperrwerk saniert, Wasserviertel Sanierung **(a)** | Gleiche Kamerastelle. Dort Stille und Wasser, hier Stimmen und Wasser. |
 | 7 | Markt | Markttag, junge Linden (1887), Lunabrunnen, Barockfassade 1720. **[B]** | Wochenmarkt heute mittwochs und samstags **[B]**. Reparatur-Café, Tauschstand, Schattenbäume **(c)**. Hitzeaktionsplan **(a, Beschlussstatus offen)** | Gleiche Fassade, gleicher Brunnen. Händlerruf wird Einladung. |
 | 8 | Licht | Gaslaternen **[B]**, Straßen offen. Nur als Pfosten im Bild. | Warmes, bewegungsgesteuertes Licht **(c)** | Nur Bildmotiv, kein gesprochener Satz. |
-| 9 | Glocken | St. Johannis schlägt die Stunden **[B]**, kein Glockenspiel. | Johannis schlägt wie damals. Das Rathaus hat heute ein Glockenspiel. | Derselbe Stundenschlag neun in Szene 3 beider Fahrten. Das Glockenspiel hört nur Fahrt 2035. |
+| 9 | Glocken | St. Johannis schlägt die Stunden **[B]**, kein Glockenspiel. | Johannis schlägt wie damals. Das Rathaus hat heute ein Glockenspiel. | Derselbe Stundenschlag neun in Szene 3 beider Fahrten. Das Glockenspiel wird in Fahrt 2035 nur erwähnt, es spielt dort nicht. |
 | **10** | **Klassenzimmer 1890 und Utopia 2035 im selben Haus (neu)** | Innen bauzeitlich (1878) hellgrau in Leimfarbe, Türen und Holzeinbauten braun holzimitierend lasiert mit heller abgesetzten Füllungen, Klassenräume, Treppenhaus, Türen und Fenster weitgehend erhalten **[B, Untersuchungsbericht 2022]**. Dass es 1890 noch so aussah, ist plausibel, nicht belegt. Schulbänke, Tafel, Kreide **[S]**. | Gründerzentrum mit Teams, Werkbänken, Bildschirmen **(c)**. Raumhülle bleibt, Farben und Türen bleiben sichtbar. | **Gleiche Wand, gleiche Tür, gleiche Fensterlinie, gleiche Bankposition**, vier Zeiten in einem Raum: heute (A), 1890 (B), 2035 (D), heute (F und G). Wo 1890 die Tafel hängt, hängt 2035 die Ideenwand. Wo die Schiefertafeln lagen, liegen die Prototypen. |
 | **11** | **Zwei Erzähler, zwei Handwerke (neu)** | Hinnerk fährt und zeigt. Droschkenkutscher. | Jule rechnet, steuert, gründet. Studentin der KI, Gründerin. | Beide sehen die Stadt von der Straße aus. Jule erwähnt Hinnerk höchstens zweimal beiläufig (Salzkorn, Pferdemist). Kein "Nachfahre". |
 

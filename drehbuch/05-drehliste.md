@@ -87,9 +87,11 @@ Stand: 13.12.2026, Agent drehbuch, Version 2. Grundlage: konzept/erlebnis.md (Ab
 | E2 | Saline | 08:30 | 08:30 bis 08:50 |
 | E3 | Am Sande | 09:00 (Glocke neun) | 08:55 bis 09:15 |
 | E4 | Am Berge | 09:30 | 09:25 bis 09:40 |
-| E5 | Hafen | 09:30 bis 09:45 | 09:40 bis 10:05 |
-| E6 | Markt | 10:00 (Glockenspiel) | 09:55 bis 10:25 |
+| E5 | Hafen | 09:30 bis 09:45 | 09:30 bis 09:50 |
+| E6 | Markt | 10:00 (Stundenschlag St. Johannis) | 09:55 bis 10:25 |
 | E7 | Bäckerstraße, Katzenstraße | 11:00 | 10:45 bis 11:15 |
+
+Hinweis: Das Rathaus-Glockenspiel spielt gegen 8, 12 und 18 Uhr, nicht um 10 Uhr. Die Aufnahme "Glockenspiel" gehört auf 08:00 oder 12:00. Um 10:00 in E6 ist nur der Stundenschlag von St. Johannis zu hören. Die Fenster E4 (09:25 bis 09:40) und E5 (09:30 bis 09:50) überlappen sich nach der Korrektur um 10 Minuten. Vor dem Dreh festlegen, z. B. E5 erst ab 09:40.
 
 - **Tag:** Ein **Mittwoch** Ende August oder Anfang September (Markttag, Sonnenstand wie am 29. August), gutes Wetter mit leichter Bewölkung (Cirrus passt), Reservetage am folgenden Mittwoch. Für Am Sande ohne Autos: Sonntag früh als zusätzlicher Dreh, Marktaufnahmen am Mittwoch.
 - **Darsteller und Komparsen:** keine für den Dreh. Menschen im Bild: echte Passanten, Gesichter im Hintergrund unkenntlich oder durch D04-Figuren ersetzt (Persönlichkeitsrechte).
@@ -110,7 +112,7 @@ Stand: 13.12.2026, Agent drehbuch, Version 2. Grundlage: konzept/erlebnis.md (Ab
 
 ### D07 Dreh im echten Utopia (Teil D und F)
 
-- **Ort:** Utopia, Katzenstraße 1a: **Raum R** (bauzeitlicher Klassenraum, möglichst EG), Flur zum Portal, Portal, Foyer.
+- **Ort:** Utopia, Katzenstraße 1a: **Raum R** (bauzeitlicher Klassenraum im Obergeschoss), Flur zum Portal, Portal, Foyer.
 - **Szenen:** D, F.
 - **Aufbau:** 360°-Stereo-Kamera auf der **Bankposition**, Sitzhöhe (Augenhöhe etwa 1,2 m über dem Boden), Gegenbank 1,2 m entfernt für Jule. Gleitfahrt durch den Flur auf Dolly (etwa 0,8 m/s, ohne Drehung). Kamera stationär für D2 und D3, 360° ohne Blickrichtungsvorgabe, Hauptgeschehen vorne und halb links und rechts. Tageslicht vormittags.
 - **Darsteller und Komparsen:** Jule, 14 Darsteller:innen in sechs Teams (Soletakt 3, Pegelpost 3, Rollkontor 3, Mehrmarkt 2, Altbau-Sprechstunde 2 plus Tischlermeister als Mentor, Zweitblick 3), 5 Studierende an der Ideenwand, 6 Komparsen. Einige Rollen in F doppelt (Gründerinnen vor dem Portal).
@@ -222,7 +224,7 @@ Stand: 13.12.2026, Agent drehbuch, Version 2. Grundlage: konzept/erlebnis.md (Ab
 
 ## 6. Offene Fragen an die Auftraggeberin
 
-- Raum R: welcher Raum im Utopia, ist er ein bauzeitlicher Klassenraum, wie groß, im Erdgeschoss?
+- Raum R: welcher Raum im Utopia, ist er ein bauzeitlicher Klassenraum, wie groß, im Obergeschoss (so setzt es das Drehbuch voraus)?
 - Studio und Greenscreen: Gibt es ein Studio, oder Anmietung?
 - Budget und Termine: Hauptdrehtage vs. Wetterfenster Ende August.
 - Pferde: Variante 1 oder 2 für das Gespann.

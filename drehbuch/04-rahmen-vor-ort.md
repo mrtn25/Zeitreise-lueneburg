@@ -21,7 +21,7 @@ Stand: 13.12.2026, Agent drehbuch, Version 2. Diese Datei enthält alles, was im
 ### A1 Begrüßung (Gastgeber live, etwa 90 Sekunden)
 
 "Herzlich willkommen im Utopia. Ich bin [NAME].
-In den nächsten vierzig Minuten fahren Sie zweimal durch Lüneburg.
+In der nächsten guten halben Stunde fahren Sie zweimal durch Lüneburg.
 Zuerst im Jahr achtzehnhundertneunzig, mit dem Kutscher Hinnerk.
 Danach im Jahr zweitausendfünfunddreißig, in einem Bus. Mit Jule. Sie arbeitet hier im Haus.
 Es ist dieselbe Runde, und sie beginnt und endet in diesem Haus.
@@ -90,10 +90,10 @@ Und jetzt: Brille auf."
 
 **Text**
 *Jule (Stimme, nah am Ohr, nur in B2):*
-"Schaut euch den Raum an. Dasselbe Zimmer. Hundertfünfundvierzig Jahre früher.
+"Schaut euch den Raum an. Dasselbe Zimmer. Im Jahr achtzehnhundertneunzig.
 Hinnerk wartet unten. Geht ruhig."
 
-*Lehrkraft (B3):* "Pause. Alle hinaus."
+*Lehrkraft (B3):* "Ihr da. Hinaus mit euch, der Kutscher wartet."
 *Hinnerk (von draußen, gedämpft, B3):* "Wo bleiben die Herrschaften? Hü!"
 
 **Status 1890:** Innenfarben und Türen: **[B]** Untersuchungsbericht Blohm & Tillwick 2022 (B 23 in research/1800/00-route.md), bauzeitlich 1878; für 1890 plausibel. Schulbänke, Tafel, Kreide: **[S]**. Kein Schulname. Raum R als ehemaliger Klassenraum: Angabe der Auftraggeberin (13.12.2026); welcher Raum genau, vor Ort mit dem Utopia klären.
@@ -120,10 +120,10 @@ Hinnerk wartet unten. Geht ruhig."
 - **Station:** Raum R und Flur, Utopia 2035; am Ende das Portal mit Haltestelle
 - **Zeitfenster:** 00:00 bis 03:00 (180 Sekunden). Filmzeit acht Uhr, Spätsommermorgen, Sonne durch die Fenster.
 
-**Ablauf:** D1 Texttafel und Weiß (00:00 bis 00:08). D2 Raum R als Utopia 2035, Teams bei der Arbeit (00:08 bis 01:10). D3 Jule setzt sich gegenüber und zeigt die Teams (01:10 bis 02:25). D4 Gleitfahrt zum Portal, Haltestelle, der Bus (02:25 bis 03:00).
+**Ablauf:** D1 Texttafel auf Schwarz (00:00 bis 00:08). D2 Raum R als Utopia 2035, Teams bei der Arbeit (00:08 bis 01:10). D3 Jule setzt sich gegenüber und zeigt die Teams (01:10 bis 02:25). D4 Gleitfahrt zum Portal, Haltestelle, der Bus (02:25 bis 03:00).
 
 **Was man sieht**
-- **D1:** Weiß. Texttafel (vier Sekunden, weißer Text auf Schwarz, eingeblendet vor dem Raum): "Eine Vision nach Plänen der Stadt und eigenen Ideen. Mittwoch, 29. August 2035."
+- **D1:** Schwarz. Texttafel (vier Sekunden, weißer Text auf Schwarz, danach Überblendung in den Raum): "Eine Vision nach Plänen der Stadt und eigenen Ideen. Mittwoch, 29. August 2035."
 - **D2 (Kamera an der Bankposition, Bank steht im Raum, Fenster und Tür wie bei B):** Derselbe Raum, hell, die Wände in ihrer heutigen Farbe, die Türen wie in B (die Bauzeit ist sichtbar, das Haus ist alt). Wo die Tafel hing, hängt die **Ideenwand** mit Klebezetteln. Statt der Schulbänke Tische, Werkbänke, Regale, Pflanzen. Auf Bildschirmen die Arbeit der Teams. **Sechs Teams** (siehe unten), etwa 14 Darsteller:innen und 6 Komparsen, die sich bewegen, reden, löten, zeichnen, tippen. Draußen vor dem Fenster zieht ein Lastenrad vorbei, ein Bus hält am Portal (nur angedeutet, durch die offene Tür im Flur).
 - **D3:** Jule kommt von ihrem Tisch (links vorn, Soletakt) herüber, setzt sich auf die Gegenbank (1,2 m entfernt, Spiegel zu E). Gleiche Sitzposition wie im Bus. Sie zeigt mit Blick und Hand auf einzelne Teams.
 - **D4:** Jule steht auf, geht Richtung Tür. Die Kamera folgt ihr in einer langsamen, geraden Gleitfahrt (etwa zehn Sekunden, Schritttempo, keine Drehung) durch den Flur zum Portal. Draußen die Haltestelle mit Info-Stele, der Bus, silber-weiß mit blauem Lichtband, die Tür gleitet auf. Weiß, Überblendung in E1.
@@ -205,8 +205,8 @@ Kommt."
 "So. Hier trennen sich unsere Wege.
 Ich muss zum Pitch. Es geht um die Wärme.
 Ihr seid wieder in eurem Raum. Das ist gut so.
-Nehmt die Brille ab, langsam.
-Ich habe gleich noch eine Frage an euch."
+Ich habe gleich noch eine Frage an euch.
+Jetzt könnt ihr die Brille abnehmen. Langsam."
 
 *Gastgeber (F3, live):* "Willkommen zurück. Lassen Sie sich Zeit. Trinken Sie einen Schluck Wasser. Wir sitzen gleich zusammen."
 
@@ -219,8 +219,9 @@ Ich habe gleich noch eine Frage an euch."
 **Blicklenkung 360°**
 - 00:00: Blick geradeaus ins Foyer, Jule links vor der Tür.
 - 00:10: "Hier trennen sich unsere Wege": Jule schaut zum Gast, Blick bleibt bei ihr.
-- 00:25: "Nehmt die Brille ab": Jule schaut nach unten, Blick wandert mit, das Bild wird weich.
+- 00:25: Jule schaut nach unten, Blick wandert mit, das Bild wird weich.
 - 00:40: Ton wechselt zum echten Raum, die Sicht öffnet sich.
+- 00:50: "Jetzt könnt ihr die Brille abnehmen": Jules Stimme, nah am Ohr, das Bild des echten Raums steht.
 
 **Herstellung:** Gefilmt: Jule am Portal, Dreh im echten Utopia (D07) an der Eingangstür, Kamera an Position der Gäste (Schwelle, Augenhöhe stehend 1,6 m), Gründerinnen und Komparsen aus E7 dazu. Gleitfahrt durch die Tür mit Dolly. Passthrough: echter Raum R live von den Brillen-Kameras, Überblendung per Echtzeit-Player (D08 liefert den Scan als Zwischenstufe). VFX: Farbangleichung zwischen Foyer und Raum, Schärfeverlauf. Aufwand: niedrig.
 
@@ -253,7 +254,7 @@ Ich lese die Karten, wenn ich vorbeikomme."
 
 *(Der letzte Satz ist nur zulässig, wenn die Karten tatsächlich gelesen werden, offener Punkt H5.)*
 
-*Gastgeber (nach dem Video):* "Das ist die Frage. Sie haben jetzt zwei Stationen gesehen, zwei Mal dieselbe Stadt. Suchen Sie sich einen Ort auf der Karte aus. Und schreiben Sie auf: Was würden Sie dort bauen?"
+*Gastgeber (nach dem Video):* "Das ist die Frage. Sie haben jetzt zwei Zeiten gesehen, zweimal dieselbe Stadt. Suchen Sie sich einen Ort auf der Karte aus. Und schreiben Sie auf: Was würden Sie dort bauen?"
 
 ### G2 Karten schreiben (etwa 150 Sekunden)
 

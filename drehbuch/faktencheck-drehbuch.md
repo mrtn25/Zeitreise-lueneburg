@@ -212,3 +212,44 @@ Alle Szenen passen. **E2 ist knapp:** 61 s Text in 65 s, dazu 43 Wörter Dialog.
 - utopia-lueneburg.de, Startseite
 - hansestadt-lueneburg.de, Pressemitteilung zur Ratssitzung im Livestream
 - germanzero.de/localzero
+
+## 7. Umsetzung (13.12.2026)
+
+Die Korrekturen sind in 00-konzept.md, 01-fahrt-1890.md, 02-fahrt-2035.md, 03-offene-punkte.md, 04-rahmen-vor-ort.md und 05-drehliste.md eingearbeitet. Zeitangaben und Szenenlängen sind nicht verändert. Nicht committet.
+
+| Punkt | erledigt in Datei/Szene | Bemerkung |
+|---|---|---|
+| F1 Katzenstraße, Seiten | 01 C1 (Was man sieht, Erzähltext, Blicklenkung 00:40); 02 E1 (Was man sieht, Erzähltext, Blicklenkung 00:45); 02 E7 (Blicklenkung 09:00); 03 A6 | Feuerwache und Schulhaus rechts, Nr. 2 links, Tisch "oben rechts", Portal in E7 links. Vorbehalt "Seite am Plan 1889 prüfen" steht in C1, E1 und 03 A6. Zusätzlich angepasst: das Horn der Feuerwache in C1 (Blicklenkung 00:40) klingt jetzt rechts, sonst widersprach es dem Erzähltext. C7 blieb unverändert ("Feuerwehrhaus links" stimmt dort). |
+| F2 Glockenspiel um zehn | 02 E6 (Ablauf, Erzähltext, Status, Geräusche, Musik, Blicklenkung 07:55, Herstellung, Übergang E7); 05 D05 (Tabelle E6, Hinweis); 03 B12; 00 Spiegel 9 | Um zehn schlägt nur Johannis. Das Glockenspiel wird nur erwähnt (acht, zwölf, sechs Uhr). Die Aufnahme Glockenspiel gehört auf 08:00 oder 12:00. In 00 Spiegel 9 blieb der Satz "Das Rathaus hat heute ein Glockenspiel." stehen. Der Schlusssatz "Das Glockenspiel hört nur Fahrt 2035." war nicht mehr richtig und lautet jetzt "wird in Fahrt 2035 nur erwähnt, es spielt dort nicht". |
+| F3 Luna "von 1532" | 02 E6 (Erzähltext, Status); 03 A21 | Neuer Satz mit "fünfzehnhundertzweiunddreißig" ist die einzige Stelle mit dieser Schreibweise. |
+| F4 Senkung am falschen Ort | 02 E4 (Erzähltext, Status, Blicklenkung 04:37 gestrichen); 02 E2 (Erzähltext, Status, Blicklenkung 01:28 neu) | Der Satz steht jetzt in E2 nach dem Satz zur Saline. Zum Ausgleich in E2 gestrichen: "Strom und Wärme sind in der Stadt komplett erneuerbar." und die beiden Sätze zum Salzmuseum. Erzähltext E2 vorher 140, jetzt 142 Wörter (Sprechzeit praktisch gleich, 65 Sekunden bleiben). Nur ein Satz zu kürzen hätte E2 um etwa 5 Sekunden verlängert. Wenn der Strom-Satz oder die Salzmuseum-Sätze zurückkommen sollen, muss dafür anderes weichen. Die neue Cue-Zeile 01:28 liegt innerhalb des Szenenfensters. |
+| F5 Lehrkraft widerspricht sich | 04 B3 (Text); 01 C1 (Dialoge) | B3: "Ihr da. Hinaus mit euch, der Kutscher wartet." C1: Regieanweisung "(zu den Kindern auf der Straße)". |
+| F6 Uniformfarben | 01 C6 (Erzähltext); 03 A23 | "Blau und gelb." gestrichen. Der Satz "Mensch, wie die glänzen." stand schon in der nächsten Zeile und wurde nicht doppelt gesetzt. Farben bleiben im Bild als Stimmung. |
+| F7 Klimaziel-Satz | 02 E2 (Erzähltext); 00 Abschn. 4 Nr. 4; 03 B5 | Gleicher Wortlaut in allen drei Dateien. |
+| F8 "Hundertfünfundvierzig Jahre früher" | 04 B2 (Text Jule) | "Im Jahr achtzehnhundertneunzig." |
+| F9 "zwei Stationen" | 04 G1 (Gastgeber) | "zwei Zeiten gesehen, zweimal dieselbe Stadt". |
+| F10 Status-Zeilen, Legende | 02 E1, E2, E5, E6 (Status); 02 Legende; 00 Legende; 03 I1, I2 | E1 und E2: Satz zu Tabelle 1.2 und LocalZero-Katalog. E3: Dort stand kein "Katalog nicht belegt", daher keine Änderung. E5: Sperrwerk jetzt (R). E6: "Livestream der Ratssitzung: (R)." Legende: "(R) heute real, belegt" in 02 (Erzählhaltung und Lesehilfe) und in 00. |
+| F11 Abspann und Lizenz | 02 Abspann; 03 C5, H6 | Lizenztext mit Link, Bearbeitungshinweis und ShareAlike. Neuer Satz zum Erfundenen (Jule, Studiengang, Startups, 2029, 2031, 2032) mit dem vorhandenen Satz "Dieser Film zeigt keine Zusage der Stadt." zusammengeführt. Das Faltblatt existiert (konzept/faltblatt.md), H6 ist entsprechend aktualisiert. Der Abspanntext wird trotzdem wie vorgeschlagen ergänzt. Der Satz "Wortlaut mit den Urhebern abstimmen." bleibt. |
+| K1 Muss i denn | 01 C2 (Musik) | "Volkslied". |
+| K2 Kamerahöhe | 01 C3 (Blicklenkung 02:25) | 1,9 Meter. 03 E2 nennt weiter 2,2 Meter für den Kutschbock (Faktenblatt), das ist eine andere Größe und blieb. |
+| K3 Schütting | 01 C3 (Was man sieht) | "ohne Schild mit Namen". |
+| K4 Zehn-Uhr-Schlag | 01 C6 (Geräusche) | "Vom Turm St. Johannis der Zehn-Uhr-Schlag." |
+| K5 Spätvormittag | 02 E3 (Ablauf) | "Morgen". |
+| K6 "immer zu eng" | 02 E4 (Erzähltext) | Satz gestrichen. |
+| K7 Brille abnehmen | 04 F (Text, Blicklenkung) | Satz ans Ende gesetzt, neu bei 00:50. Die Blicklenkung 00:25 nennt den Satz nicht mehr. |
+| K8 Fläche in D1 | 04 D (Ablauf, D1) | Festgelegt: "Weißer Text auf Schwarz". Die Fläche heißt jetzt "Schwarz", die Tafel geht danach in den Raum über. |
+| K9 vierzig Minuten | 04 A1 | "In der nächsten guten halben Stunde". |
+| K10 38 und 25 Minuten | 03 H7, D4 | 37 und 24 Minuten. D4 hatte dieselben Zahlen und wurde mitgeändert. |
+| K11 Aufnahmefenster | 05 D05 (Tabelle) | E5 09:30 bis 09:50, E6 09:55 bis 10:25. Neuer Konflikt: E5 überlappt jetzt 10 Minuten mit E4 (09:25 bis 09:40). Das steht als Hinweis unter der Tabelle. Entscheidung offen. |
+| K12 Raum R | 05 D07, Abschn. 6 | "bauzeitlicher Klassenraum im Obergeschoss". Die offene Frage in Abschn. 6 fragt jetzt nach dem Obergeschoss. |
+| Unsicher 1 Brücke rechts/links | 03 A31 | Nur als offener Punkt. Text in C5 und E5 nicht geändert. |
+| Unsicher 2 Luna als Name | 01 C6 (Erzähltext, Anmerkung); 03 A21 | "Die Leute nennen sie Luna." Die Anmerkung unter dem Erzähltext in C6 zur Mondgöttin wurde angepasst. |
+| Unsicher 3 Am Berge | 01 C4; 02 E4; 03 A32 | Steigung nur angedeutet (Beschreibung, Blicklenkung, Musik). "Dat zieht ein bisschen." gestrichen. Lastenradfahrer: "Festhalten, gleich wird's holprig." |
+| Unsicher 4 Ratsbeitritt | 02 Abspann; 03 C8, I1 | Abspann nennt nur den Klimaschutzplan vom 8.6.2021 mit Ziel 2030. Der Ratsbeitritt vom 21.12.2021 steht in 03 C8 als "vor Druck prüfen". Die internen Status-Zeilen in 02 (E2, E3), die Erzählhaltung in 02 und Abschn. 4 in 00 nennen ihn noch. Sie wurden nicht verändert, weil nur der Abspann verlangt war. |
+| Unsicher 5 Leuphana und Studiengang | 02 Abspann; 03 I2 | Abspann sagt, dass der Studiengang erfunden ist. In 03 I2 steht, dass die Leuphana vorher informiert wird. |
+| Unsicher 6 Schulferien | 03 A3 | Hinweis auf den Schulkalender ergänzt. H11 verweist schon auf A3. |
+| Unsicher 7 Welche Schule | 03 A2 | Schon abgedeckt (kein Schulname, "welche Schule ist unsicher"). Keine Änderung. |
+| Unsicher 8 Flagge und Stadtwappen | 03 C9 | Offener Punkt: Genehmigung beim Stadtwappen anfragen oder Flagge ohne Wappen. In E3 nichts geändert. |
+| Unsicher 9 Status E2 trennen | 02 E2 (Status); 03 B16 | Großwärmepumpe (nur Auszug belegt) und Sole als Wärmequelle (c) stehen getrennt. |
+| Vorgabe: Kaiser-Walzer | 03 A25 | Gestrichen. Der Leierkasten spielt "Muss i denn". Im Drehbuch selbst (01, 02) stand der Walzer nicht mehr. |
+| Vorgabe: Musik der Dragoner | 03 A25, C6 | Der Marsch wird aus gemeinfreien Noten digital erzeugt (Notensatz oder Sequencer mit Instrumenten-Samples), keine Live-Kapelle. |
