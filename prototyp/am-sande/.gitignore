@@ -1,0 +1,5 @@
+assets/
+render/frames/
+*.blend
+*.blend1
+__pycache__/
