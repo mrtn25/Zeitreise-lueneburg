@@ -8,19 +8,19 @@ Man sitzt im Utopia Lüneburg (Katzenstraße 1a) auf einer Bank und fährt zweim
 
 ## 2. Gesamtablauf A bis G
 
-Dauer etwa 38 Minuten. In der Brille sind es etwa 25 Minuten (B bis F). Pro Durchgang ein Slot von 50 Minuten mit Auf- und Abbau (offener Punkt H7).
+Dauer etwa 37 Minuten. In der Brille sind es etwa 24 Minuten (B bis F). Teil B ist bewusst kurz (40 Sekunden), weil man gleich aus dem Haus geht. Pro Durchgang ein Slot von 50 Minuten mit Auf- und Abbau (offener Punkt H7).
 
 | Teil | Ort | Inhalt | Dauer | Lauf (min:s) | Datei |
 |---|---|---|---|---|---|
 | A Ankommen | echter Raum | Begrüßung, Einführung Lüneburg, Salz, Haus, Videobotschaft von Jule, Einweisung Brille und Bank | 06:00 | 00:00 bis 06:00 | 04 |
-| B Übergang | echter Raum wird zum Klassenzimmer 1890 | Passthrough, Scan, Verwandlung der Wände, Tür öffnet sich | 02:00 | 06:00 bis 08:00 | 04 |
-| C Fahrt 1890 | VR | Kutscher Hinnerk, sieben Szenen C1 bis C7 | 09:20 | 08:00 bis 17:20 | 01 |
-| D Utopia 2035 | VR | Dasselbe Haus 2035, Gründerteams, Jule trifft man persönlich, Einsteigen | 03:00 | 17:20 bis 20:20 | 04 |
-| E Fahrt 2035 | VR | Bus, Jule sitzt mit im Bus, sieben Szenen E1 bis E7 | 09:35 | 20:20 bis 29:55 | 02 |
-| F Rückkehr | VR, dann echter Raum | Bus hält, Jule verabschiedet, Bild wird zum echten Raum, Brille ab | 01:15 | 29:55 bis 31:10 | 04 |
-| G Nachklang | echter Raum | Frage "Was würdest du hier bauen?", Ideenwand, Gespräch | 07:00 | 31:10 bis 38:10 | 04 |
+| B Übergang | echter Raum wird zum Klassenzimmer 1890 | Passthrough, kurze Verwandlung, Tür öffnet sich | 00:40 | 06:00 bis 06:40 | 04 |
+| C Fahrt 1890 | VR | Kutscher Hinnerk, sieben Szenen C1 bis C7 | 09:20 | 06:40 bis 16:00 | 01 |
+| D Utopia 2035 | VR | Dasselbe Haus 2035, Gründerteams, Jule trifft man persönlich, Einsteigen | 03:00 | 16:00 bis 19:00 | 04 |
+| E Fahrt 2035 | VR | Bus, Jule sitzt mit im Bus, sieben Szenen E1 bis E7 | 09:35 | 19:00 bis 28:35 | 02 |
+| F Rückkehr | VR, dann echter Raum | Bus hält, Jule verabschiedet, Bild wird zum echten Raum, Brille ab | 01:15 | 28:35 bis 29:50 | 04 |
+| G Nachklang | echter Raum | Frage "Was würdest du hier bauen?", Ideenwand, Gespräch | 07:00 | 29:50 bis 36:50 | 04 |
 
-**Raum und Sitz.** Eine Bank steht im echten Raum und ist zugleich Schulbank (B), Kutschbank (C), Foyer-Bank (D) und Busbank (E). Gleiche Sitzhöhe in allen Teilen. Die Bank wird auf dem Boden markiert, damit Scan, Passthrough und Dreh dieselbe Position haben. Wünschenswert ist, dass der Raum ein bauzeitlicher Klassenraum von 1877/78 ist und der Dreh von Teil D im selben Raum und im anschließenden Flur stattfindet (offener Punkt H1). Dieser Raum heißt im Drehbuch **Raum R**.
+**Raum und Sitz.** Eine Bank steht im echten Raum und ist zugleich Schulbank (B), Kutschbank (C), Foyer-Bank (D) und Busbank (E). Gleiche Sitzhöhe in allen Teilen. Die Bank wird auf dem Boden markiert, damit Scan, Passthrough und Dreh dieselbe Position haben. Der Raum ist laut Auftraggeberin ein ehemaliges Klassenzimmer (heute vermutlich der leise oder laute Coworking-Raum); der Dreh von Teil D findet im selben Raum und im anschließenden Flur statt. Dieser Raum heißt im Drehbuch **Raum R**.
 
 **Ton.** Kopfhörer, räumlich (Ambisonics). Der Ton dreht sich mit der Kopfbewegung. Teil A und G laufen über Lautsprecher im Raum.
 
@@ -168,24 +168,24 @@ Zeiten: Filmzeit im Teil und Laufzeit des gesamten Erlebnisses. "Herstellung" is
 | Nr. | Teil und Szene | Ort | Zeit im Teil | Lauf gesamt | Erzähler | Herstellung (kurz) | Datei |
 |---|---|---|---|---|---|---|---|
 | A | Ankommen | echter Raum | 00:00 bis 06:00 | 00:00 bis 06:00 | Gastgeber live, Jule per Video | Video Jule im Utopia (D09), Rest live | 04 |
-| B | Übergang, Klassenzimmer 1890 | Raum R, Scan | 00:00 bis 02:00 | 06:00 bis 08:00 | Jule (Stimme), dann Hinnerk (Ruf) | Scan des Raums (D08), Rückbau in Blender, Lehrkraft vor Greenscreen (D03) | 04 |
-| C1 | Katzenstraße, aus der Schule in die Kutsche | Utopia | 00:00 bis 01:15 | 08:00 bis 09:15 | Hinnerk | Greenscreen Hinnerk auf Bock (D01), Figuren (D03), Gespann (D10), Scan (D06) | 01 |
-| C2 | Saline und Lambertiplatz | Saline | 01:15 bis 02:25 | 09:15 bis 10:25 | Hinnerk | Scan Saline, 3D Siedehäuser, Dampf per VFX, Greenscreen Arbeiter | 01 |
-| C3 | Am Sande, Blick auf St. Johannis | Am Sande | 02:25 bis 04:00 | 10:25 bis 12:00 | Hinnerk | Scan Platzfassaden, Rückbau, Greenscreen Menschen und Niederrad | 01 |
-| C4 | Am Berge | Am Berge | 04:00 bis 04:35 | 12:00 bis 12:35 | Hinnerk | Scan, wenig 3D, Greenscreen Menschen | 01 |
-| C5 | Hafen, Stintmarkt, Kran, Kaufhaus | Hafen | 04:35 bis 06:15 | 12:35 bis 14:15 | Hinnerk | Scan Hafen, 3D Kähne, Wasser aus Aufnahme, Greenscreen Menschen | 01 |
-| C6 | Markt und Rathaus | Markt | 06:15 bis 08:15 | 14:15 bis 16:15 | Hinnerk | Scan Markt, 3D Brunnen und Linden, Greenscreen Marktleute und Dragoner (D11) | 01 |
-| C7 | Große Bäckerstraße, Rückkehr | Bäckerstraße, Katzenstraße | 08:15 bis 09:20 | 16:15 bis 17:20 | Hinnerk | Scan, Greenscreen Bäcker und Kinder, Hinnerk (D01) | 01 |
-| D | Utopia 2035, Gründerteams | Raum R, Flur, Portal | 00:00 bis 03:00 | 17:20 bis 20:20 | Jule (im Bild) | **Dreh im echten Utopia** (D07), Jule auf der Bank (D02), VFX Bildschirme und Pflanzen | 04 |
-| E1 | Katzenstraße, im Bus | Utopia | 00:00 bis 01:10 | 20:20 bis 21:30 | Jule im Bus | 360° Katzenstraße (D05), Jule auf Busbank vor Greenscreen (D02), Bus 3D | 02 |
-| E2 | Saline und Lambertiplatz | Saline | 01:10 bis 02:15 | 21:30 bis 22:35 | Jule | 360° Route, VFX Wärmespeicher, Grün, Umriss der Kirche | 02 |
-| E3 | Am Sande, "Lüneburg 2045" als Stand 2035 | Am Sande | 02:15 bis 04:15 | 22:35 bis 24:35 | Jule | 360° Route, VFX Riesenrad, Luftschiff, Wasserlauf, Solar auf Dächern, Roboter | 02 |
-| E4 | Am Berge | Am Berge | 04:15 bis 04:50 | 24:35 bis 25:10 | Jule | 360° Route, Radler vor Greenscreen (D04) | 02 |
-| E5 | Hafen, Stintmarkt, Kran, Kaufhaus | Hafen | 04:50 bis 06:25 | 25:10 bis 26:45 | Jule | 360° Hafen, VFX Pontons, Solarboot, Sitzstufen | 02 |
-| E6 | Markt und Rathaus | Markt | 06:25 bis 08:25 | 26:45 bis 28:45 | Jule | 360° Markt am Mittwoch, VFX Schattenbäume, Stände, Komparsen | 02 |
-| E7 | Große Bäckerstraße, Rückkehr zum Utopia | Bäckerstraße, Katzenstraße | 08:25 bis 09:35 | 28:45 bis 29:55 | Jule | 360° Route, Greenscreen Jule und Passanten | 02 |
-| F | Rückkehr | Portal, Raum R | 00:00 bis 01:15 | 29:55 bis 31:10 | Jule | Dreh im Utopia (D07), Passthrough und Scan (D08) | 04 |
-| G | Nachklang | echter Raum | 00:00 bis 07:00 | 31:10 bis 38:10 | Moderation live, Jule per Video | Video Jule (D09), Ideenwand real | 04 |
+| B | Übergang, Klassenzimmer 1890 (kurz) | Raum R, Scan | 00:00 bis 00:40 | 06:00 bis 06:40 | Jule (Stimme), dann Hinnerk (Ruf) | Scan des Raums (D08), Rückbau in Blender, Lehrkraft vor Greenscreen (D03) | 04 |
+| C1 | Katzenstraße, aus der Schule in die Kutsche | Utopia | 00:00 bis 01:15 | 06:40 bis 07:55 | Hinnerk | Greenscreen Hinnerk auf Bock (D01), Figuren (D03), Gespann (D10), Scan (D06) | 01 |
+| C2 | Saline und Lambertiplatz | Saline | 01:15 bis 02:25 | 07:55 bis 09:05 | Hinnerk | Scan Saline, 3D Siedehäuser, Dampf per VFX, Greenscreen Arbeiter | 01 |
+| C3 | Am Sande, Blick auf St. Johannis | Am Sande | 02:25 bis 04:00 | 09:05 bis 10:40 | Hinnerk | Scan Platzfassaden, Rückbau, Greenscreen Menschen und Niederrad | 01 |
+| C4 | Am Berge | Am Berge | 04:00 bis 04:35 | 10:40 bis 11:15 | Hinnerk | Scan, wenig 3D, Greenscreen Menschen | 01 |
+| C5 | Hafen, Stintmarkt, Kran, Kaufhaus | Hafen | 04:35 bis 06:15 | 11:15 bis 12:55 | Hinnerk | Scan Hafen, 3D Kähne, Wasser aus Aufnahme, Greenscreen Menschen | 01 |
+| C6 | Markt und Rathaus | Markt | 06:15 bis 08:15 | 12:55 bis 14:55 | Hinnerk | Scan Markt, 3D Brunnen und Linden, Greenscreen Marktleute und Dragoner (D11) | 01 |
+| C7 | Große Bäckerstraße, Rückkehr | Bäckerstraße, Katzenstraße | 08:15 bis 09:20 | 14:55 bis 16:00 | Hinnerk | Scan, Greenscreen Bäcker und Kinder, Hinnerk (D01) | 01 |
+| D | Utopia 2035, Gründerteams | Raum R, Flur, Portal | 00:00 bis 03:00 | 16:00 bis 19:00 | Jule (im Bild) | **Dreh im echten Utopia** (D07), Jule auf der Bank (D02), VFX Bildschirme und Pflanzen | 04 |
+| E1 | Katzenstraße, im Bus | Utopia | 00:00 bis 01:10 | 19:00 bis 20:10 | Jule im Bus | 360° Katzenstraße (D05), Jule auf Busbank vor Greenscreen (D02), Bus 3D | 02 |
+| E2 | Saline und Lambertiplatz | Saline | 01:10 bis 02:15 | 20:10 bis 21:15 | Jule | 360° Route, VFX Wärmespeicher, Grün, Umriss der Kirche | 02 |
+| E3 | Am Sande, "Lüneburg 2045" als Stand 2035 | Am Sande | 02:15 bis 04:15 | 21:15 bis 23:15 | Jule | 360° Route, VFX Riesenrad, Luftschiff, Wasserlauf, Solar auf Dächern, Roboter | 02 |
+| E4 | Am Berge | Am Berge | 04:15 bis 04:50 | 23:15 bis 23:50 | Jule | 360° Route, Radler vor Greenscreen (D04) | 02 |
+| E5 | Hafen, Stintmarkt, Kran, Kaufhaus | Hafen | 04:50 bis 06:25 | 23:50 bis 25:25 | Jule | 360° Hafen, VFX Pontons, Solarboot, Sitzstufen | 02 |
+| E6 | Markt und Rathaus | Markt | 06:25 bis 08:25 | 25:25 bis 27:25 | Jule | 360° Markt am Mittwoch, VFX Schattenbäume, Stände, Komparsen | 02 |
+| E7 | Große Bäckerstraße, Rückkehr zum Utopia | Bäckerstraße, Katzenstraße | 08:25 bis 09:35 | 27:25 bis 28:35 | Jule | 360° Route, Greenscreen Jule und Passanten | 02 |
+| F | Rückkehr | Portal, Raum R | 00:00 bis 01:15 | 28:35 bis 29:50 | Jule | Dreh im Utopia (D07), Passthrough und Scan (D08) | 04 |
+| G | Nachklang | echter Raum | 00:00 bis 07:00 | 29:50 bis 36:50 | Moderation live, Jule per Video | Video Jule (D09), Ideenwand real | 04 |
 
 ## 8. Blicklenkung: Regeln für beide Fahrten
 

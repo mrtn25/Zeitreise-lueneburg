@@ -2,7 +2,7 @@
 
 Stand: 13.12.2026, Agent drehbuch, Version 2. Diese Datei enthält alles, was im Utopia um die beiden Fahrten herum passiert: A Ankommen, B Übergang, D Utopia 2035, F Rückkehr, G Nachklang. Die Fahrten selbst stehen in 01-fahrt-1890.md (Teil C) und 02-fahrt-2035.md (Teil E). Ablauf und Zeiten: 00-konzept.md Abschnitt 2. Dreh-Kürzel D01 bis D14: 05-drehliste.md.
 
-**Raum R:** der echte Raum im Utopia, in dem die Bank steht. Wünschenswert: ein bauzeitlicher Klassenraum von 1877/78 mit erhaltener Fassung, möglichst im Erdgeschoss nahe dem Portal (offener Punkt H1). Dieselbe Bankposition gilt in A, B, D, F, G, markiert auf dem Boden.
+**Raum R:** der echte Raum im Utopia, in dem die Bank steht: ein ehemaliges Klassenzimmer von 1877/78, heute nach Angabe der Auftraggeberin vermutlich der leise oder laute Coworking-Raum (vor Ort bestätigen). Dieselbe Bankposition gilt in A, B, D, F, G, markiert auf dem Boden.
 
 **Normative Haltung 2035:** Wie in 02. Jule sagt in D, F und G nicht "geplant" oder "ausgedacht". Die Ehrlichkeit trägt die Moderation in A und G (Text unten), die Texttafel zu Beginn von D und der Abspann.
 
@@ -76,52 +76,36 @@ Und jetzt: Brille auf."
 
 ---
 
-## Teil B: Übergang, der Raum wird zum Klassenzimmer von 1890
+## Teil B: Übergang, der Raum wird kurz zum Klassenzimmer von 1890
 
-- **Station:** Raum R, Passthrough, dann Scan, dann Klassenzimmer
-- **Zeitfenster:** 00:00 bis 02:00 (120 Sekunden)
+- **Station:** Raum R (laut Auftraggeberin ein ehemaliges Klassenzimmer, heute vermutlich der leise oder laute Coworking-Raum), Passthrough, dann Klassenzimmer
+- **Zeitfenster:** 00:00 bis 00:40 (40 Sekunden). **Kurz:** Man geht gleich aus dem Haus.
 
-**Ablauf:** B1 Passthrough (00:00 bis 00:20): Man sieht den echten Raum durch die Brille. B2 Verwandlung (00:20 bis 01:20): Der Raum wird Schicht für Schicht zum Klassenzimmer. B3 Klassenzimmer 1890 (01:20 bis 01:45): Ruhe, Lehrkraft, Datum an der Tafel. B4 Tür (01:45 bis 02:00): Die Tür öffnet sich, Hinnerk ruft, Anschluss an C1.
+**Ablauf:** B1 Passthrough (00:00 bis 00:06): der echte Raum durch die Brille. B2 Verwandlung in einem Zug (00:06 bis 00:24): Technik löst sich auf, Wände werden hellgrau, Türen braun, Schulbänke und Tafel erscheinen, Morgenlicht. B3 Klassenzimmer und Tür (00:24 bis 00:40): Kreide quietscht, Handglocke, die Tür geht auf, Kinderlärm im Flur, Hinnerk ruft von draußen. Anschluss an C1.
 
 **Was man sieht**
-- **B1:** Der echte Raum: die Wände, die Tür, die Fenster, die Gastgeberin, die anderen auf der Bank. Alles, was die Kamera der Brille sieht, in Echtzeit.
-- **B2 in fünf Schritten, jeweils etwa 12 Sekunden:**
-  1. **Technik verschwindet:** Rauchmelder, Steckdosen, Lampen, Projektion, Schilder, Kabel, Tisch mit Brillen lösen sich auf wie Staub.
-  2. **Passthrough wird Scan:** Das Livebild wird weich und körnig und geht in den Scan desselben Raums über (gleiche Geometrie, gleiche Bankposition). Die Gastgeberin und die Mitfahrenden bleiben als Silhouetten, dann sind sie nicht mehr zu sehen, nur die Bank bleibt.
-  3. **Farben:** Wände und Decke werden hellgrau, matt, in Leimfarbe (bauzeitlich, NCS S 2002-B50G laut Untersuchungsbericht 2022, belegt für 1878). Türen und Holzeinbauten werden braun, holzimitierend lasiert, mit heller abgesetzten Füllungen (belegt für 1878, für 1890 plausibel). Fenster und Türen bleiben an ihren Stellen.
-  4. **Einrichtung [S]:** Holzdielen, Schulbänke in Reihen, die Bank wird eine Schulbank, ein Pult, eine Tafel an der Wand, Schiefertafeln, Kreide. Nichts davon ist belegt, es sind Stimmungsbilder. Keine Wandbilder, keine Kaiserbilder, keine Karten ohne Beleg.
-  5. **Licht und Luft:** Morgenlicht durch die Fenster, Staub im Licht, der Raum riecht nach Kreide und Bohnerwachs (optional Duft, offener Punkt H8).
-- **B3:** Der Raum steht still. Hinter der Tafel steht eine **Lehrkraft** (Darsteller:in, dunkler Rock, etwa 40 Jahre) mit dem Rücken zur Bank und schreibt das Datum an die Tafel: "Mittwoch, den 27. August 1890" in Kurrentschrift [S]. Keine Kinder im Bild. Stimmen von draußen im Flur.
-- **B4:** Die Lehrkraft dreht sich zur Tür und winkt die Gäste hinaus: "Pause." Die Tür geht auf, Flur, Licht, Kinderlärm.
+- **B1:** der echte Raum mit Wänden, Tür, Fenstern, Gastgeberin und Mitfahrenden.
+- **B2:** in einer einzigen fließenden Verwandlung: Steckdosen, Lampen, Kabel und Schilder lösen sich auf; die Mitfahrenden werden zu Silhouetten und verschwinden, die Bank bleibt; Wände und Decke werden hellgrau in Leimfarbe (bauzeitlich 1878, NCS S 2002-B50G laut Untersuchungsbericht 2022), Türen braun holzimitierend mit hellen Füllungen; Dielen, Schulbänke, Pult und Tafel erscheinen [S]; Morgenlicht durch die Fenster, Staub im Licht.
+- **B3:** Eine Lehrkraft (Darsteller:in, dunkler Rock) steht an der Tafel, schreibt kurz, dreht sich zur Tür und zeigt hinaus. Die Tür geht auf.
 
 **Text**
-*Jule (Stimme, nur bis Ende B2, Raum-Ton, nah am Ohr):*
-"Gut so. Schaut euch den Raum noch einmal an. Das ist er. Dasselbe Zimmer.
-Ich drehe die Uhr ein bisschen zurück.
-Hundertfünfundvierzig Jahre. Ungefähr.
-Seht ihr die Wände? Hellgrau. Das ist die alte Farbe. Die hat man unter dem Putz gefunden.
-Die Tür. Braun, mit hellen Füllungen. Die ist noch dieselbe.
-Das Pult. Die Tafel. Das war der Raum, hier saßen die Kinder.
+*Jule (Stimme, nah am Ohr, nur in B2):*
+"Schaut euch den Raum an. Dasselbe Zimmer. Hundertfünfundvierzig Jahre früher.
 Hinnerk wartet unten. Geht ruhig."
 
-*Lehrkraft (B3, ruhig, ohne Pathos):* "Mittwoch. Der siebenundzwanzigste August. Wir schreiben das Datum."
-*Lehrkraft (B4):* "Pause. Alle hinaus."
-*Hinnerk (aus der Ferne, gedämpft, von draußen, B4):* "Wo bleiben die Herrschaften? Hü!" (Er ruft im Scherz, kurz.)
+*Lehrkraft (B3):* "Pause. Alle hinaus."
+*Hinnerk (von draußen, gedämpft, B3):* "Wo bleiben die Herrschaften? Hü!"
 
-**Status 1890:** Innenfarben, Türen und Erhalt von Klassenräumen: **[B]** Untersuchungsbericht Blohm & Tillwick 2022 (Quelle B 23 in research/1800/00-route.md, nicht im Repo), bauzeitlich 1878. Dass 1890 noch dieselbe Fassung sichtbar war: plausibel, nicht belegt. Schulbänke, Tafel, Kreide, Kurrent: **[S]**. Kein Schulname, keine Aussage zu Jungen oder Mädchen. Die Aussage "Dasselbe Zimmer" setzt voraus, dass Raum R ein bauzeitlicher Klassenraum ist (offener Punkt H1).
+**Status 1890:** Innenfarben und Türen: **[B]** Untersuchungsbericht Blohm & Tillwick 2022 (B 23 in research/1800/00-route.md), bauzeitlich 1878; für 1890 plausibel. Schulbänke, Tafel, Kreide: **[S]**. Kein Schulname. Raum R als ehemaliger Klassenraum: Angabe der Auftraggeberin (13.12.2026); welcher Raum genau, vor Ort mit dem Utopia klären.
 
-**Geräusche:** B1 Raumklang des echten Raums, Klimaanlage oder Stimmen. B2 dieser Klang schwindet, der Raum wird leiser und trockener, Dielen knarren, Fenster klirren leise, eine Fliege. Kinderstimmen im Flur, Schritte. Tafelkreide quietscht. B4 Handglocke, Tür.
+**Geräusche:** Raumklang schwindet, Dielen knarren, Kreide quietscht, Handglocke, Tür, Kinderstimmen im Flur.
 
-**Musik:** keine. Ein sehr leiser, tiefer Ton beim Übergang von Passthrough zu Scan, der in die Glocke übergeht.
+**Musik:** keine. Ein leiser tiefer Ton während der Verwandlung, der in die Handglocke übergeht.
 
 **Blicklenkung 360°**
-- 00:00 bis 00:20: Blick frei, Jules Stimme von vorne, Gastgeberin links.
-- 00:35: Ton der Technik fällt weg, Blick geht nach oben zur Decke (Lampen verschwinden).
-- 00:55: "Seht ihr die Wände?": Ton vorne, Blick an die Wand vorne.
-- 01:05: "Die Tür": Ton rechts, Blick zur Tür.
-- 01:20: Kreide quietscht vorne, Blick zur Tafel, die Lehrkraft schreibt. Hauptmoment, drei Sekunden Stille.
-- 01:45: Handglocke von rechts, Blick zur Tür, Lehrkraft zeigt hin.
-- 01:55: Hinnerks Ruf von draußen, Blick bleibt an der Tür. Nahtlos in C1.
+- 00:06: Jules Stimme von vorne, Blick an die Wand vorne, die sich verfärbt.
+- 00:24: Kreide quietscht vorne, Blick zur Tafel.
+- 00:32: Handglocke und Tür von rechts, Blick zur Tür, Hinnerks Ruf von draußen. Nahtlos in C1.
 
 **Herstellung:** Scan des echten Raums R (D08): Fotogrammetrie oder Laserscan plus 360°-Stereo-Aufnahme von der Bankposition, möglichst bei Tageslicht, Raum leer und aufgeräumt, Bankmarkierung am Boden. 3D: Rückbau in Blender (Technik entfernen, Wandfarben und Türen nach Befund, Fensterlaibungen, Dielen, Schulbänke, Pult, Tafel, Schiefertafeln als 3D, Kurrent-Datum als Textur). Gefilmt: Lehrkraft vor Greenscreen auf Bodenmarke 4 m vor der Bank, Rücken zur Kamera beim Schreiben, Wendung zur Kamera, Kamerahöhe Sitzhöhe Bank (D03). Insert: Kreide an der Tafel (D13). Jules Stimme: Tonaufnahme (D09). Technik: Der Übergang Passthrough zu Scan zu Film braucht einen Echtzeit-Player (Unity oder Unreal oder Brillen-SDK mit Passthrough-Layer), kein reiner Videoplayer. VFX: Staub im Licht, Auflösungseffekt der Technik, Lichtstimmung. Aufwand: hoch (Technik, Scan, Rückbau).
 
