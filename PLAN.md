@@ -2,17 +2,10 @@
 
 ## Entscheidungen
 
-- **Zeit:** um 1590 (ca. 1587–1596), Spätblüte der Salz- und Hansestadt. Begründung: research/jahreswahl.md. 1891 bleibt als Recherche-Archiv in research/1891/.
-- **Erzähljahr:** 1590. Alles, was später entstand, kommt nicht ins Bild (z. B. Ratsmühle 1597, Am Sande 30 und 52, Glocken ab 1600).
-- **Tag:** ein normaler Sonntag, 1590 wie 2035, im Spätsommer/Frühherbst. Die Saline siedet auch sonntags (Dauerbetrieb, laut Faktencheck mittel bis hoch sicher). Kran und Salzfuhren ruhen vermutlich, Markt ist geschlossen.
-- **Verbindliche Korrekturen aus dem Faktencheck** (research/1590/faktencheck.md):
-  1. Saline raucht und arbeitet auch sonntags.
-  2. Marienglocke von 1491 hängt 1590 in St. Lamberti (bei der Saline), nicht in St. Nicolai.
-  3. Im Lüneburger Hafen liegen Ewer und Kähne, keine Stecknitz-Prahme.
-  4. Marienkirche liegt westlich des Rathauses, das Herzogshaus nördlich.
-  5. Kran und Heringshaus stehen am Ostufer der Ilmenau, der Stintmarkt gegenüber am Westufer.
-- **Route:** Bardowicker Tor → Hafen (Kran, Heringshaus) → Markt/Rathaus → Am Sande/St. Johannis → Saline, ca. 3 km. Alternative zum Prüfen: Start am Lüner Tor direkt am Hafen.
-- **Wichtig:** Der heutige Alte Kran (1797), das Kaufhaus (1741–45), die Rathausfassade (1720) und der Turm von St. Nicolai (1869–95) gab es 1590 noch nicht. Vorgänger rekonstruieren.
+- **Zeit:** um 1800 (ca. 1798–1805). Gründe: Das Rathaus hat schon seine heutige Barockfassade (1720), Kaufhaus (1741–45) und der heutige Alte Kran (1797) stehen und sind in Betrieb, die Saline siedet (bis 1980). Viele Bauten stehen heute noch und können als Vorlage gescannt werden.
+- **Tag:** ein Markttag mit Markt Am Sande und auf dem Marktplatz vor dem Rathaus. Lebhafte Markt-Szene, ruhigere Abschnitte davor und danach.
+- **Route (Entwurf):** Stadttor → Hafen (Alter Kran, Kaufhaus, Stintmarkt) → Markt/Rathaus → Am Sande/St. Johannis → Saline. Wird von der Recherche 1800 geprüft.
+- **Frühere Stände:** 1891 (research/1891/) und 1590 (research/1590/, mit Faktencheck; drehbuch/ und figuren/ dort nur angefangen) bleiben als Archiv. Die Bauten-Recherche 1590 hilft weiter, weil die gotischen Giebelhäuser um 1800 noch stehen.
 
 ## Agent-Team und Modelle
 
@@ -22,7 +15,7 @@ Grundregel: **Opus** für Planung und Aufsicht, **Sonnet** für Schreiben, Reche
 |---|---|---|---|
 | Regie (Koordinator) | `regie.md` | opus | Plan, Reihenfolge, Abnahme aller Übergaben |
 | Faktencheck | `faktencheck.md` | opus | Prüft Drehbuch, Figuren und Modelle gegen die Quellen |
-| Recherche 1590 | `recherche-1590.md` | sonnet | Faktenblätter pro Station mit Quellen (Stadt/Bauten und Menschen/Sonntag) |
+| Recherche 1800 | `recherche-1800.md` | sonnet | Faktenblätter pro Station mit Quellen (Stadt/Bauten und Menschen/Markttag) |
 | Recherche 2035 | `recherche-2035.md` | sonnet | Reale Zukunftspläne der Stadt + plausible Utopie |
 | Drehbuch | `drehbuch.md` | sonnet | Szenen mit Zeitangaben, Erzähltext, Dialoge |
 | Figuren | `figuren.md` | sonnet | Figurenbögen + Prompts für Bild-zu-3D |
@@ -36,8 +29,9 @@ Grundregel: **Opus** für Planung und Aufsicht, **Sonnet** für Schreiben, Reche
 
 1. **Grundlagen** (erledigt): Recherche 1891 (Archiv), Recherche 2035, Sculta-Test, Jahreswahl
 1b. **Recherche 1590** (erledigt, Faktencheck: bedingt freigegeben)
-2. **Inhalt** (läuft): Drehbuch 1590, Figuren 1590, Bausteine 1590 für den Prototyp Am Sande
-3. **Prototyp:** eine Minute Fahrt über Am Sande um 1590 als 360°-Video
+1c. **Umstellung auf um 1800, Markttag** (läuft): Recherche 1800, danach Faktencheck
+2. **Inhalt:** Drehbuch und Figuren 1800, Bausteine für den Prototyp Am Sande
+3. **Prototyp:** eine Minute Fahrt über den Markt Am Sande um 1800 als 360°-Video
 4. **Ausbau:** restliche Stationen, dann die Fahrt 2035
 5. **Feinschliff:** Ton, Erzähler, Test auf der Brille
 

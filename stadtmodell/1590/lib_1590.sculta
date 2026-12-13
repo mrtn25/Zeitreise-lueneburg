@@ -1,0 +1,200 @@
+# ===========================================================================
+# Lueneburger Bausteine um 1590 (Sculta-Pipe, Einheit Meter, Z-up)
+# Weiterentwicklung von stadtmodell/1891/test/lib_giebelhaus.sculta.
+# Fassade liegt in der Ebene y=0, das Haus erstreckt sich nach +y (Tiefe d),
+# die Strasse liegt bei y<0. x = Strassenrichtung, Hausmitte bei x=0.
+#
+# QUELLEN: research/1590/10-bauten-fuer-modellierer.md, 03-am-sande-st-johannis.md,
+#          faktencheck.md (hat Vorrang). Kennzeichnung der Masse: [B] belegt,
+#          [U] unsicher/Deutung, [S] Schaetzung.
+# NICHT 1590 (daher NICHT modelliert): Volutengiebel, Zargenfenster, Ladeneinbauten,
+#          Putzfassaden des 19. Jh., Gauben/Schornsteine ohne Beleg.
+#
+# Aufruf aller Teile mit identischer Signatur:
+#   teil(w, d, n, st, gx, tr, ut, bs)
+#   w, d  Fassadenbreite, Haustiefe (m)
+#   n     Geschosse bis zur Traufe (EG + n-1 OG), darueber der Giebel
+#   st    Stufen des Staffelgiebels (5..7)           [B: 5- bis 7-teilig]
+#   gx    Liste x-Positionen der EG-Fenster (Dielenfenster), [] moeglich
+#   tr    Liste (x, breite, z0, hoehe) fuer Tueren, Dielentor (breit) und Ladeluken
+#   ut    Liste x-Mitten der Utluchten ([] = keine)   [B: Nr. 1, 16, 30, 46]
+#   bs    Liste x-Mitten der Beischlaege ([] = keine) [B: Nr. 16, 46]
+# Globale Parameter (vor jedem Haus setzen, werden beim Aufruf gelesen):
+#   h0 hs     Hoehe Erdgeschoss (Diele) / Obergeschosse             [S]
+#   pitch     Dachneigung = Hoehe/halbe Breite (1.4 = 54 Grad)      [S, Bild 50-60 Grad]
+#   ww wh sl  Fensterbreite, -hoehe, Brueestungshoehe               [U: Format nicht belegt]
+#   ar        Fensterform 0 Rechteck, 1 Segmentbogen, 2 Rund, 3 Spitzbogen
+#   nb        Fensterachsen je Obergeschoss
+#   zw        1 = Zwillingsfenster mit Mittelpfosten                [B: Nr. 53 15. Jh.]
+#   bv        1 = Bleiruten-Raster als Option                       [U: nicht belegt]
+#   fw        1 = Fachwerk-Obergeschosse (vorkragend), kr = Kragung [U: generisch, nach 1590]
+#   ag        Bogenform der Giebelluken, nl = Anzahl Giebelluken
+#   uh        Geschosse der Utlucht (1)
+#   tm        1 = glasierte Terrakotta-Medaillons                   [B: Nr. 1/2]
+#   wb        1 = Windenbalken am Giebel                            [B]
+#   dar       Bogenform der Tueren (2 Rundbogen)                    [B: Nr. 16]
+# Teile: wand (Backstein+Giebel+Utluchtkoerper), dach, gesims (Sandstein),
+#   putz (helle Blendfuellung), glas, holz (Tueren, Luken, Kreuzstock, Balken),
+#   blei (optional), terra (Medaillons/Wappen), fach+gefach (nur fw=1)
+# ===========================================================================
+h0 = 5.0
+hs = 3.2
+gt = 0.45
+pitch = 1.4
+ww = 0.85
+wh = 1.35
+sl = 0.9
+ar = 1
+nb = 3
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 2
+uh = 1
+tm = 0
+wb = 1
+dar = 2
+
+def Htr(n) = h0 + (n-1)*hs
+def Hb(n) = h0 + (1-fw)*(n-1)*hs
+def Rh(w) = 0.5*w*pitch
+def sh(w,st) = Rh(w)/st
+def nh(w,st) = min(1.3, 1.7*sh(w,st)-0.3)
+def ind(k,v) = floor(1.01 - min(1, abs(k-v)))
+def hrz(a,b) = b - 0.866*a
+
+# Oeffnungswerkzeuge (Tiefe t in -y, Breite a, Hoehe b)
+def awin(a,b,t,rs) = extrude2d([(-a/2,0),(a/2,0)] + [((a/2)*cos(i*pi/8), b-rs+rs*sin(i*pi/8)) for i in range(0,9)], 0, t) | rot(90,0,0)
+def pwin(a, b, t) = extrude2d([(-a/2,0),(a/2,0)] + [(-a/2 + a*cos(i*10*pi/180), hrz(a,b) + a*sin(i*10*pi/180)) for i in range(0,7)] + [(a/2 + a*cos((120+i*10)*pi/180), hrz(a,b) + a*sin((120+i*10)*pi/180)) for i in range(1,7)], 0, t) | rot(90,0,0)
+def rwin(a, b, t) = box(a, t, b, at=(0,-t/2,b/2))
+def otool(a,b,t,k) = union([rwin(a,b,t) for i in range(ind(k,0))] + [awin(a,b,t,0.15*a) for i in range(ind(k,1))] + [awin(a,b,t,0.5*a) for i in range(ind(k,2))] + [pwin(a,b,t) for i in range(ind(k,3))])
+
+# Fensterpositionen
+def FW(q) = ww + zw*(ww+0.14)
+def upos(w,n2) = [(-w/2 + w*((j % nb)+0.5)/nb, h0 + (j // nb)*hs + sl) for j in range(nb*(n2-1))]
+def epos(gx) = [(x, 1.2) for x in gx]
+gx2 = []
+def LU(w,n) = [(-w/2 + w*(((j // (1+zw)) % nb)+0.5)/nb + ((j % (1+zw)) - zw/2)*(ww+0.14), 0.25-kr*fw, h0+((j // (1+zw)) // nb)*hs+sl+0.05) for j in range((1+zw)*nb*(n-1))]
+def LE(gx) = [(x - zw*(ww+0.14)/2, 0.25, 1.25) for x in gx] + [(x + (ww+0.14)/2, 0.25, 1.25) for x in gx2]
+def lite(w,n,gx) = LE(gx) + LU(w,n)
+def rv(q) = (ww-0.1)*(0.15*ind(ar,1) + 0.5*ind(ar,2) + 0.866*ind(ar,3))
+
+# Utlucht: Grundriss Trapez (Breite 2.6 an der Wand, 1.7 vorn, Vorsprung 0.9) [S, Quelle: 1.2-1.5 m]
+def utk(x) = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, h0-0.45+(uh-1)*hs) | move(x,0,0)
+def utsock(x) = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9) | move(x,0,0)
+def utslab(x) = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], h0-0.45+(uh-1)*hs, h0-0.33+(uh-1)*hs) | move(x,0,0)
+def utdach(x) = loft([(h0-0.33+(uh-1)*hs, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (h0-0.33+(uh-1)*hs+0.9, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])]) | move(x,0,0)
+def stool(s) = otool(0.55,2.3,0.4,0) | rot(0,0,s*63.4)
+def sglas(s) = otool(0.5,2.2,0.03,0) | rot(0,0,s*63.4)
+
+# Beischlag: Plattform 0.85 hoch, Freitreppe vorn, Wangen mit Wappen [B], Masse [S]
+def bsl(x) = union([box(2.5,1.8,0.85, at=(x,-0.9,0.425)), box(2.1,0.35,0.57, at=(x,-1.975,0.285)), box(1.7,0.35,0.28, at=(x,-2.325,0.14))] + [box(0.3,0.9,1.5-0.4*(j//2), at=(x+(1-2*(j % 2))*1.4,-0.45-0.9*(j//2),(1.5-0.4*(j//2))/2)) for j in range(6)])
+
+# Tuergewaende (Sandstein), unten offen
+def gtuer(x,wd,z0,h) = otool(wd+0.5,h+0.25,0.16,dar) | cut(move(otool(wd,h+0.05,0.4,dar),0,0.06,-0.01)) | move(x,0,z0)
+
+# ---------------------------------------------------------------------------
+# wand: Backsteinkoerper. Bei fw=1 nur das Erdgeschoss (Obergeschosse = gefach).
+# ---------------------------------------------------------------------------
+def wand(w, d, n, st, gx, tr, ut, bs) = union([box(w, d, Hb(n), at=(0, d/2, Hb(n)/2))]
+    + [box(w*(1-k/st), gt, sh(w,st)+0.05, at=(0, gt/2, Htr(n)+(k+0.5)*sh(w,st)-0.025)) for k in range(st*(1-fw))]
+    + [cone(0.3, 0.05, 1.0, segs=8, at=(0, gt/2, Htr(n)+Rh(w)+0.45)) for i in range(1-fw)]
+    + [box(0.28,0.07,Htr(n)-0.7, at=((1-2*(j % 2))*(w/2-0.14),-0.035,(Htr(n)-0.7)/2+0.5)) for j in range(2*(1-fw))]
+    + [utk(x) for x in ut])
+  | cut(move(otool(FW(0),wh,0.4,ar),0,0.3,0), at=[(x,0,z) for (x,z) in epos(gx)+upos(w,1+(1-fw)*(n-1))])
+  | cut(move(otool(1.3,2.3,0.4,0),0,-0.6,0), at=[(x,0,1.5) for x in ut])
+  | cut(stool(1), at=[(x+0.8515,-0.288,1.5) for x in ut])
+  | cut(stool(-1), at=[(x-0.8515,-0.288,1.5) for x in ut])
+  | cut(union([move(otool(wd,h+0.02,0.7,dar),x,0.35,z0-0.02) for (x,wd,z0,h) in tr]))
+  | cut(move(otool(0.95,1.4,0.4,ag),0,0.3,0), at=[(0,0,Htr(n)+0.45) for i in range(min(1,nl)*(1-fw))])
+  | cut(move(otool(0.8,1.1,0.4,ag),0,0.3,0), at=[(0,0,Htr(n)+2.15) for i in range(max(0,min(1,nl-1))*(1-fw))])
+  | cut(move(otool(0.65,0.8,0.4,ag),0,0.3,0), at=[(0,0,Htr(n)+3.85) for i in range(max(0,min(1,nl-2))*(1-fw))])
+  | cut(move(otool(0.5,nh(w,st),0.3,2),0,0.12,0), at=[((1-2*(j % 2))*(w*(1-(j//2+1)/st)/2-0.5), 0, Htr(n)+(j//2)*sh(w,st)+0.15) for j in range(2*(st-2)*(1-fw))])
+
+# Putz-Fuellung der Blendnischen (heller Putz vor rotem Stein [B])
+def putz(w, d, n, st, gx, tr, ut, bs) = union([move(otool(0.46,nh(w,st)-0.04,0.07,2),(1-2*(j % 2))*(w*(1-(j//2+1)/st)/2-0.5),0.13,Htr(n)+(j//2)*sh(w,st)+0.17) for j in range(2*(st-2))]
+    + [box(w-0.7,0.05,0.4, at=(0,-0.02,h0+(f-1)*hs-0.45)) for f in range(1,1+(n-1))])
+
+# Dach: Ziegel [B], steil [S]. Massiv hinter dem Staffelgiebel; bei Fachwerk als Schale.
+def dachsolid(w,d,n) = extrude2d([(-w/2+0.25,0),(w/2-0.25,0),(0,Rh(w)-0.45)], -(d+0.4), -0.35) | rot(90,0,0) | move(0,0,Htr(n))
+def dachfw(w,d,n) = extrude2d([(-w/2+0.05,0.07+0.04),(0,Rh(w)+0.04),(w/2-0.05,0.07+0.04),(w/2-0.05,0.07+0.30),(0,Rh(w)+0.30),(-w/2+0.05,0.07+0.30)], -(d+0.4), kr+0.4) | rot(90,0,0) | move(0,0,Htr(n))
+def dach(w, d, n, st, gx, tr, ut, bs) = union([dachsolid(w,d,n) for i in range(1-fw)]
+    + [dachfw(w,d,n) for i in range(fw)]
+    + [utdach(x) for x in ut])
+
+def gesims(w, d, n, st, gx, tr, ut, bs) = union([box(w+0.1, 0.14, 0.5, at=(0,-0.07,0.25))]
+    + [box(w+0.1, 0.1, 0.18, at=(0,-0.05,h0+(f-1)*hs)) for f in range(1,1+(1-fw)*(n-1))]
+    + [cyl(0.05, w+0.1, segs=8, axis="x", at=(0,-0.03,h0+(f-1)*hs+0.16)) for f in range(1,1+(1-fw)*(n-1))]
+    + [box(w/(2*st)+0.04, gt+0.1, 0.12, at=((1-2*(j % 2))*(w/2*(1-(j//2+1)/st)+w/(4*st)), gt/2, Htr(n)+(j//2+1)*sh(w,st)+0.02)) for j in range(2*(st-1)*(1-fw))]
+    + [box(w/st+0.1, gt+0.1, 0.12, at=(0,gt/2,Htr(n)+Rh(w)+0.02)) for i in range(1-fw)]
+    + [box(FW(0)+0.3, 0.2, 0.1, at=(x,-0.08,z-0.05)) for (x,z) in epos(gx)+upos(w,1+(1-fw)*(n-1))]
+    + [box(FW(0)+0.3, 0.2, 0.1, at=(x,-0.08-kr,z-0.05)) for (x,z) in upos(w,1+fw*(n-1))]
+    + [box(0.14, 0.16, wh, at=(x,0.15,z+wh/2)) for (x,z) in epos(gx)+upos(w,1+(1-fw)*(n-1))]
+    + [box(0.14, 0.16, wh, at=(x,0.15-kr,z+wh/2)) for (x,z) in upos(w,1+fw*(n-1))]
+    + [utsock(x) for x in ut]
+    + [utslab(x) for x in ut]
+    + [bsl(x) for x in bs]
+    + [gtuer(x,wd,z0,h) for (x,wd,z0,h) in tr])
+
+# Fensterglas (dunkel, in Blender ersetzen); Waldglas/Butzen nicht belegt [U]
+def glas(w, d, n, st, gx, tr, ut, bs) = union([move(otool(ww-0.1,wh-0.1,0.03,ar),x,y,z) for (x,y,z) in lite(w,n,gx)]
+    + [move(otool(1.2,2.2,0.03,0),x,-0.73,1.55) for x in ut]
+    + [move(sglas(1),x+0.968,-0.346,1.6) for x in ut]
+    + [move(sglas(-1),x-0.968,-0.346,1.6) for x in ut])
+
+# Holz: Tuerblaetter, Ladeluken, Fensterkreuze, Windenbalken, Utluchtsprossen
+def holz(w, d, n, st, gx, tr, ut, bs) = union([move(otool(wd-0.12,h-0.1,0.06,dar),x,0.36,z0) for (x,wd,z0,h) in tr]
+    + [box(0.2,1.3,0.22, at=(0,-0.55,Htr(n)+Rh(w)-0.45)) for i in range(wb*(1-fw))]
+    + [move(otool(0.95-0.1,1.4-0.1,0.06,ag),0,0.3,Htr(n)+0.5) for i in range(min(1,nl)*(1-fw))]
+    + [move(otool(0.8-0.1,1.1-0.1,0.06,ag),0,0.3,Htr(n)+2.2) for i in range(max(0,min(1,nl-1))*(1-fw))]
+    + [move(otool(0.65-0.1,0.8-0.1,0.06,ag),0,0.3,Htr(n)+3.9) for i in range(max(0,min(1,nl-2))*(1-fw))]
+    + [box(0.06,0.08,wh-0.1-rv(0), at=(x,y-0.05,z+(wh-0.1-rv(0))/2)) for (x,y,z) in lite(w,n,gx)]
+    + [box(ww-0.1,0.08,0.06, at=(x,y-0.05,z+0.62*(wh-0.1-rv(0)))) for (x,y,z) in lite(w,n,gx)]
+    + [box(0.06,0.1,2.2, at=(x,-0.78,1.6+1.1)) for x in ut]
+    + [box(1.2,0.1,0.06, at=(x,-0.78,1.6+1.6)) for x in ut])
+
+# Bleiruten-Raster (Option bv=1): sehr duenne Stege, nur Andeutung [U]
+def grid(q) = union([box(0.012,0.03,wh-0.12-rv(0), at=((j-2)*(ww-0.1)/6, -0.02, (wh-0.12-rv(0))/2+0.01)) for j in range(5)] + [box(ww-0.12,0.03,0.012, at=(0,-0.02,(j+1)*(wh-0.12-rv(0))/8+0.01)) for j in range(7)])
+def blei(w, d, n, st, gx, tr, ut, bs) = union([move(grid(0),x,y,z) for (x,y,z) in lite(w,n,gx)])
+
+# Terrakotta-Medaillons (Schuetting-Typ [B], Farbe/Zahl [U]) und Wappen an den Beischlagwangen [B]
+def terra(w, d, n, st, gx, tr, ut, bs) = union([cyl(0.26,0.08,segs=16,axis="y", at=(-w/2 + w*((j % nb)+0.5)/nb,-0.02,h0+(j // nb)*hs-0.5)) for j in range(nb*n*tm)]
+    + [cyl(0.24,0.07,segs=16,axis="x", at=(x+1.56,-0.45,1.0)) for x in bs]
+    + [cyl(0.24,0.07,segs=16,axis="x", at=(x-1.56,-0.45,1.0)) for x in bs])
+
+# ---------------------------------------------------------------------------
+# Fachwerk-Obergeschoss (VARIANTE, generisch [U]; echte Beispiele sind nach 1590)
+# ---------------------------------------------------------------------------
+def gfgable(w,n) = extrude2d([(-w/2+0.05,0),(w/2-0.05,0),(0,Rh(w)-0.05)], kr-0.25, kr) | rot(90,0,0) | move(0,0,Htr(n))
+def gefach(w, d, n, st, gx, tr, ut, bs) = union([box(w, d+kr, (n-1)*hs, at=(0,(d-kr)/2,h0+(n-1)*hs/2)), gfgable(w,n)])
+  | cut(move(otool(FW(0),wh,0.4,ar),0,0.3-kr,0), at=[(x,0,z) for (x,z) in upos(w,n)])
+  | cut(move(otool(0.95,1.4,0.4,ag),0,0.3-kr,0), at=[(0,0,Htr(n)+0.5)])
+  | cut(move(otool(0.7,1.0,0.4,ag),0,0.3-kr,0), at=[(0,0,Htr(n)+2.2)])
+
+def fach(w, d, n, st, gx, tr, ut, bs) = union([box(0.14,0.14,hs, at=(-w/2+w*(j % (nb+1))/nb, -kr-0.03, h0+(j // (nb+1))*hs+hs/2)) for j in range((nb+1)*(n-1))]
+    + [box(w+0.1,0.16,0.18, at=(0,-kr-0.03,h0+f*hs+0.09)) for f in range(n-1)]
+    + [box(w+0.1,0.16,0.18, at=(0,-kr-0.03,h0+f*hs+hs-0.09)) for f in range(n-1)]
+    + [box(w,0.12,0.12, at=(0,-kr-0.02,h0+f*hs+sl-0.1)) for f in range(n-1)]
+    + [box(w,0.12,0.12, at=(0,-kr-0.02,h0+f*hs+sl+wh+0.1)) for f in range(n-1)]
+    + [box(0.1,0.12,0.95, at=(-w/2+w*(j % nb)/nb+0.42,-kr-0.02,h0+(j // nb)*hs+0.55), rot=(0,45,0)) for j in range(nb*(n-1))]
+    + [box(0.14,kr+0.1,0.34, at=(-w/2+w*j/nb,-kr/2+0.03,h0-0.17)) for j in range(nb+1)]
+    + [box(0.14,0.14,Rh(w)*(1-2*abs(x)/w), at=(x,-kr-0.03,Htr(n)+Rh(w)*(1-2*abs(x)/w)/2)) for x in [-w/4,0,w/4]]
+    + [box(w+0.1,0.16,0.18, at=(0,-kr-0.03,Htr(n)+0.09))]
+    + [box(sqrt((w/2)*(w/2)+Rh(w)*Rh(w)),0.14,0.16, at=(s*w/4,-kr-0.03,Htr(n)+Rh(w)/2), rot=(0,-s*atan(pitch)*180/pi,0)) for s in [-1,1]])
+
+# ---------------------------------------------------------------------------
+# Materialien. Rot/Braun der Ziegel nur Annahme (Kolorit der Quellen unzuverlaessig [U])
+# ---------------------------------------------------------------------------
+def ziegel(m, tone) = m | mat("ziegel_"+tone, color=(0.50+0.05*tone, 0.20+0.015*tone, 0.14), roughness=0.92)
+def schwarz(m) = m | mat("ziegel_schwarz_glasiert", color=(0.035,0.035,0.04), roughness=0.22)
+def dachmat(m) = m | mat("dachziegel", color=(0.30,0.14,0.10), roughness=0.85)
+def stein(m) = m | mat("sandstein", color=(0.66,0.60,0.48), roughness=0.9)
+def putzmat(m) = m | mat("putz_hell", color=(0.80,0.76,0.66), roughness=0.95)
+def glasmat(m) = m | mat("fensterglas", color=(0.10,0.14,0.15), metallic=0.0, roughness=0.12)
+def holzmat(m) = m | mat("holz_dunkel", color=(0.20,0.12,0.07), roughness=0.75)
+def bleimat(m) = m | mat("blei_grau", color=(0.22,0.23,0.25), metallic=0.6, roughness=0.5)
+def terramat(m) = m | mat("terrakotta_glasiert", color=(0.55,0.36,0.14), roughness=0.3)
+def fachmat(m) = m | mat("fachwerk_holz", color=(0.16,0.10,0.07), roughness=0.8)
+def gefachmat(m) = m | mat("gefach_ziegel_hell", color=(0.62,0.34,0.24), roughness=0.92)
