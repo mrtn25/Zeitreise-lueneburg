@@ -44,7 +44,7 @@ Stand: 2026-12-13. Agent: musik-ton.
 | C2 | Geräusch | Bubbling Cauldron Boiling | https://freesound.org/people/Qvantor/sounds/882271/ | Creative Commons 0 | Qvantor | 0:04 | Siedendes Wasser (Saline als Klang). Sehr kurz, **loopbar** nur mit Überblendung. |
 | C2 | Geräusch | R23-49-Horse Breathing.wav | https://freesound.org/people/craigsmith/sounds/479792/ | Creative Commons 0 | craigsmith | 0:32 | Pferde schnauben am Lambertiplatz. |
 | C2 | Geräusch | 20110220_passing.cart.wav | https://freesound.org/people/dobroide/sounds/115412/ | Attribution 4.0 | dobroide | 0:34 | Karrenräder auf Pflaster. **Namensnennung nötig.** |
-| C2 | Musik | (Leierkasten-Walzer, 3 s) | - | - | - | - | **Lücke:** kein Walzer mit klarer Aufnahme-Lizenz (siehe Lücken). |
+| C2 | Musik | Leierkasten fern, 3 s | https://freesound.org/people/giddykipper/sounds/53485/ | CC0 1.0 | giddykipper | 2:03 | Handkurbel-Drehorgel, Brügge. Melodie vor Verwendung anhören: nur altes, gemeinfreies Stück verwenden. |
 
 ## Teil C3 (Am Sande, Blick auf St. Johannis)
 
@@ -84,7 +84,9 @@ Stand: 2026-12-13. Agent: musik-ton.
 | C6 | Geräusch | People Ambience In The Old Town | https://freesound.org/people/WhiteNoiseSleeper/sounds/725605/ | Creative Commons 0 | WhiteNoiseSleeper | 7:29 | Marktstimmen, Feilschen. Leise mischen. Ausschnitt loopbar. |
 | C6 | Geräusch | Church Bells (Street Perspective) | https://freesound.org/people/Skjor1/sounds/386475/ | Creative Commons 0 | Skjor1 | 1:33 | Glocken aus der Straße (Rathaus und Johannis). Rathausglocken 1890 sind belegt, aber schwach. |
 | C6 | Geräusch | Kinder (Children Playing) | https://freesound.org/people/AMTR/sounds/138031/ | Creative Commons 0 | AMTR | 1:39 | Kinderlachen im Markt. |
-| C6 | Musik | Leierkasten-Walzer | - | - | - | - | **Lücke** (siehe Lücken). |
+| C6 | Musik | Leierkasten am Markt | https://freesound.org/people/So0N/sounds/476915/ | CC0 1.0 | So0N | 3:48 | Drehorgel, Frankfurter Straße Offenbach. Melodie anhören (s. o.). Die zwei Sekunden "Muss i denn" werden aus den Noten erzeugt (Lücke 10). |
+| C6 | Atmo | Drehorgel neben Gemüsemarkt | https://freesound.org/people/klankbeeld/sounds/171406/ | CC0 1.0 | klankbeeld | 7:01 | 's-Hertogenbosch 2011, große holländische Orgel, Geschirr hörbar. Nur als Reserve. |
+| C6 | Musik | Straßenorgel, mehrere Lieder | https://freesound.org/people/Breviceps/sounds/644832/ | CC0 1.0 | Breviceps | 2:05 | Mit Publikum. Reserve, Melodien anhören. |
 | C6 | Musik | Dragoner-Marsch im Anklang | - | - | - | - | **Lücke** (siehe Lücken). Königgrätzer Marsch, nicht Preußens Gloria. |
 | C6 | Musik | Streicherfläche unter Schlussrede | - | - | - | - | **Lücke:** selbst einspielen. |
 
@@ -207,9 +209,9 @@ Stand: 2026-12-13. Agent: musik-ton.
 7. Lastenrad und Fahrradklingel in Lüneburg.
 
 **Selbst einspielen oder erzeugen (kein freier Treffer):**
-8. Dragoner-Militärmusik: Königgrätzer Marsch (Piefke, 1866). Die Komposition ist gemeinfrei, eine geprüfte Aufnahme fehlt. Noten laut Suche bei der Staatsbibliothek zu Berlin über die Deutsche Digitale Bibliothek, Lizenz Public Domain Mark 1.0 (Suchtreffer, Seite nicht selbst geöffnet): https://www.deutsche-digitale-bibliothek.de/item/XBSIOVECTLHEFZSNZXAOOAWQ6KVKLVT2 . Eine eigene Blasmusik-Einspielung wäre sauber.
-9. Leierkasten-Walzer (Kaiser-Walzer, Strauss 1889). Die Komposition ist gemeinfrei, die Archive-Aufnahmen haben keine Lizenz.
-10. Schulchor "Muss i denn": nur CC BY-NC-SA gefunden (nicht nutzbar).
+8. Dragoner-Militärmusik: Königgrätzer Marsch (Piefke, 1866). Die Komposition ist gemeinfrei, eine geprüfte Aufnahme fehlt. **Entscheidung (13.12.2026): digital aus den Noten erzeugen** (Scan → MuseScore-Notenimport → Bläser und Trommel als Spuren → Export, fern abmischen). Keine Live-Kapelle. Noten laut Suche bei der Staatsbibliothek zu Berlin über die Deutsche Digitale Bibliothek, Lizenz Public Domain Mark 1.0 (Suchtreffer, Seite nicht selbst geöffnet): https://www.deutsche-digitale-bibliothek.de/item/XBSIOVECTLHEFZSNZXAOOAWQ6KVKLVT2 . Eine eigene Blasmusik-Einspielung wäre sauber.
+9. ~~Leierkasten-Walzer (Kaiser-Walzer)~~ gestrichen. Leierkasten-Klang: CC0-Drehorgeln (C2, C6). **Achtung:** CC0 gilt für die Aufnahme, nicht für die Melodie. Vor Verwendung anhören, ob ein altes Stück gespielt wird.
+10. "Muss i denn": nur CC BY-NC-SA gefunden (nicht nutzbar). Zwei Sekunden für den Leierkasten digital aus den Noten erzeugen (Drehorgel- oder Orgelklang).
 11. Fiedelton, Mundharmonika, Glasharfe, Streicherfläche, Marimba: eigene Einspielung.
 12. Einzelner Ton (B, C7, E7, F, G): eigenen Ton erzeugen, damit der Rahmen gleich klingt.
 13. Trompetensignal der Dragoner: eigene Aufnahme.
