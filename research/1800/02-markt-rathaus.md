@@ -66,6 +66,14 @@ Stand: 13.12.2026. **[B]** belegt, **[U]** unsicher/Schluss, **[S]** Schätzung.
 4. Pflaster des Marktplatzes um 1800.
 5. Marienkirche: Abrissdatum 1818 (nur WP Lüneburg).
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+- **Marienkirche:** 1835 **nicht mehr vorhanden** (Abriss 1818, nur sekundär belegt) [B 30-8]. Die Tabellenzeile "steht" gilt nur für 1802. Der Platz westlich des Rathauses ist frei; Zustand (Zeughaus, Hospital) [U].
+- **St. Nicolai:** 1835 **ohne Turm** (1831 abgerissen) [B 30-9]; die Zeile "steht mit gedrungenem Turm" gilt nur für 1802.
+- **Am Markt 4:** klassizistische Fassade **1832** [B 2]; 1835 steht sie. **An den Brodbänken 1:** Neubau **1832** für Kaufmann Baumbach, **Nr. 11:** 1827 [B 30-11]. Am Markt 6 (1895) fehlt weiter.
+- Rathaus (Barockfassade 1720), Schloss, Lunabrunnen-Vorgänger: unverändert. Das Glockenspiel (modern) bleibt Anachronismus.
+- **Markttage:** Mittwoch/Samstag 1835 weiter nicht belegt [U].
+
 ## Quellen
 
 1. Wikipedia de, Rathaus Lüneburg: https://de.wikipedia.org/wiki/Rathaus_L%C3%BCneburg

@@ -54,6 +54,13 @@ Kennzeichnung: **[B]** belegt in genannter Quelle, **[U]** unsicher/Lücke/Analo
 - **Stimmen**: Plattdeutsch im Hintergrund (Marktfrauen, Schiffer), Hochdeutsch bei Honoratioren/Kutscher? [U – Entscheidung im Projekt].
 - **Musik**: Nichts Belegtes zu Straßenmusik um 1800 in Lüneburg [U]. Wenn Musik: ein zeitgenössisches Lied wie *Der Mond ist aufgegangen* (Text Claudius 1779, Melodie J.A.P. Schulz 1790; Schulz aus Lüneburg, gest. 1800) – nur als Anspielung, nicht als belegte Straßenmusik [B für Schulz][3]; Datierung Lied [U, Allgemeinwissen].
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+- **Lamberti-Glocken schweigen** (Läuten seit 1829 eingestellt, "soll") [B 30-10]. Der Klangpunkt "Lamberti-Glocke bei der Saline" aus Abschnitt 2 und 3 entfällt für 1835; Johannis, Michaelis und der Nicolai-Stumpf ohne Turm bleiben. Nicolai hat 1835 keinen Glockenturm mehr [B 30-9].
+- Die Marienkirche (Geläut) fehlt seit 1818 [B 30-8].
+- Gaslicht: nicht belegt [U]; Licht bleibt Tageslicht. Weiter kein Glockenspiel, keine Kanonen (die Alarmkanone auf dem Kalkberg, seit 1829, wird nur bei Flucht eines Gefangenen abgeschossen [B 30-14]).
+- Rufe und Waren: Suhr 1806–08 weiter als Analogie.
+
 ## Quellen
 1. *Morgenblatt für gebildete Stände* 1807 (Besprechung von Suhr, "Der Ausruf in Hamburg", S. 516). https://archive.org/details/bub_gb_nWpEAAAAcAAJ
 2. Patje 1796, *Kurzer Abriß des Fabriken-, Gewerbe- und Handlungszustandes ...* (Lüneburg, Bardowick, Schifffahrt). https://archive.org/details/10710573bsb

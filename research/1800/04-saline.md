@@ -55,6 +55,14 @@ Stand: 13.12.2026. **[B]** belegt, **[U]** unsicher, **[S]** Schätzung. **Haupt
 4. Konflikt mit Museum Lüneburg ("Bleipfannen bis 1792").
 5. Ob die Planke mit 7 Torwegen schon 1801/02 so war oder erst später (Manecke 1816).
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+- **Zustand 1835:** Eisenpfannen und Torf wie 1802; **22 Pfannen in 6 Siedehäusern**, zwei Soolbrunnen (45 Fuß, 28 %) [B 30-12, Koch-Sternfeld 1836, OCR]. Die **Baustelle ist 1835 vermutlich fertig** [U, Schluss]; Abschnitt "Bau noch im Gange" gilt nur für 1802.
+- **Absatz:** Ausfuhr 1822 2400 Last, 1835 "kaum 2000 Last"; Inland ca. 3000 Last; Einnahme 1826 368.884 Rthlr [B 30-12, OCR].
+- **Neu:** **Solebad um 1820** [B 30-13]. Kalkberg: Alarmkanone 1829; **Kettenstrafanstalt erst 1837** [B 30-14, 30-15]; 1835 noch Stockhaus mit Karrengefangenen.
+- **Lamberti:** steht, aber **Glockenläuten seit 1829 eingestellt (soll)**, letzter Gottesdienst 1858 [B 30-10]. Die Aussage "5 Glocken im Turm" gilt für 1802; 1835 schweigen sie [U-B].
+- **Franzosen:** Lamberti war 1803 ff. Magazin; 1835 wieder Kirche [B 30-10].
+
 ## Quellen
 
 1. Manecke, Beschreibung und Geschichte der Stadt Lüneburg, Hannover 1816, Kapitel Salzwerk (§ 20–24), Zeitzeuge, OCR: https://archive.org/stream/10020393bsb/10020393bsb_djvu.txt

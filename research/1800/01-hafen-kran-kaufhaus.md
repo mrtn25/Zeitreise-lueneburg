@@ -71,6 +71,13 @@ Stand: 13.12.2026. **[B]** belegt, **[U]** unsicher/Schluss, **[S]** Schätzung 
 3. Aussehen von Ilmenaubrücke und Kaianlage 1800 (Holz/Stein?).
 4. Welche Waren am Markttag am Stintmarkt/Hafen verkauft wurden (Fisch? Torf?).
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+- **Kran** ist 1835 **38 Jahre** alt und in Betrieb (bis 1860) [B 01]; die Kupferdeckung hat nach ca. 38 Jahren vermutlich schon Patina angesetzt [U, Schluss]; Hochwasser 1795/1799 liegen 36–40 Jahre zurück.
+- **Kaufhaus** (1741–45) unverändert. Die Bahn kommt erst 1847, der Bahnhof dann **nahe am Kaufhaus** [B 30-16]. Das ist ein Erzählhaken für 2035, nicht für 1835.
+- **Silhouette:** Am Wasserviertel fehlt 1835 der **Turm von St. Nicolai** (1831 abgerissen) [B 30-9].
+- **Schifffahrt:** Auf der Ilmenau werden Schiffe flussaufwärts weiter von Treggern gezogen; Ausfuhr Salz, Kalk, Eisenwaren [B 30-17]. Zahl der Fahrzeuge 1835: nicht gefunden [U].
+
 ## Quellen
 
 1. Wikipedia de, Alter Kran (Lüneburg) (nach Edgar Ring, lueneburger-geschichte.de): https://de.wikipedia.org/wiki/Alter_Kran_(L%C3%BCneburg)

@@ -130,3 +130,11 @@ Torbild für die Modellierung ist für die Route **nicht nötig** (kein Tor als 
 21. Thorsten Scherz, "Alte Musikschule" (zitiert Landeszeitung 04.02.2020 und die städtische Denkmalpflege): https://www.thorstenscherz.de/alte-musikschule/
 22. Meyer Steffens Architekten, "Alte Musikschule" (ehemalige Schule und Feuerwache, Mosaique in der Feuerwache): https://meyersteffens.de/projekte/denkmalschutz_sanierung/210/alte_musikschule/
 23. Blohm & Tillwick GbR (Restauratoren), "Restauratorischer Untersuchungsbericht. Anstrich- und Gestaltungsbefunde im Schulgebäude von 1877/78 und späterem Jugendzentrum, Katzenstraße 1, 21335 Lüneburg", 07.07.2022, S. 4–5 (PDF von der Auftraggeberin, nicht im Repo).
+
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+- **Erzähljahr ist jetzt 1835**, nicht 1801/02. Die Empfehlung "vor Juni 1803" in Abschnitt 1 und 7 entfällt. Politische Lage 1835: Königreich Hannover seit 1814, König Wilhelm IV., Staatsgrundgesetz 1833 [B 30-1].
+- **Tore (Abschnitt 2):** Sülztor weg seit 1800. Für die anderen fünf Tore gibt es 1835 keinen Abbruchbeleg; Manecke 1816 nennt sie noch [U für 1835].
+- **Katzenstraße 1a (Abschnitt 3):** 1835 steht dort ein alter Stall (siehe Nachtrag der Regie); die Aussage "Vorgängerbau unbekannt" ist damit teilweise geklärt.
+- **Straßen (Abschnitt 4):** An den Brodbänken 1 (1832), 11 (1827), Große Bäckerstraße 16/18 (um 1830/29) haben 1835 neue klassizistische Fassaden. Die Zeile "An den Brodbänken 1 heute 1832" in 02 meint damit ein 1835 **bestehendes** Haus.
+- **Zeitfenster (Abschnitt 7):** französische Besetzung 1803–1813 ist 1835 Erinnerung, keine Gegenwart. Eisenbahn erst 1847.

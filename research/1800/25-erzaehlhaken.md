@@ -68,6 +68,16 @@ Kennzeichnung: **[B]** belegt in genannter Quelle, **[U]** unsicher/Lücke/Allge
 - Tagesgeschehen eines konkreten Markttages (Polizeiprotokolle, Zeitungen): **nicht gefunden** [U] – dafür Stadtarchiv Lüneburg, Lüneburgische Anzeigen [U].
 - Verifikation OCR-Zahlen in Manecke (Preise, Pfannenmaße, Personalstärke) vor endgültiger Verwendung.
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+Diese Datei gilt für **1795–1813**. Die Haken für **1835** und die Brücke zu 2035 stehen in **30-abgleich-1835.md, Abschnitt 8**. Änderungen für 1835:
+
+- **Haken 11 (Johanna Stegen):** Der Satz "darf der Kutscher nicht kennen" gilt nur für 1802. 1835 kennt man die Geschichte (Lüneburger Schrift 1839: Dienstmädchen, "in Liedern und einem Schauspiele gefeiert"); sie selbst lebt in Berlin und stirbt 1842 [B 30-5, 30-6].
+- **Abschnitt C** ("noch nicht wissen"): Franzosenzeit, Napoleon, Gefecht 1813 sind 1835 **Wissen**. Noch nicht wissen: Eisenbahn 1847, Aufhebung der Verfassung 1837, Kettenstrafanstalt 1837, Abriss Lamberti 1860/61.
+- **Abschnitt B** (politische Linie): König ist **Wilhelm IV.**, nicht Georg III.; Königreich seit 1814 [B 30-1].
+- **Haken 1, 2, 5, 6** (Eisgang 1795, Kran 1797, Flut 1799, Sülztor 1800) sind 1835 **35–40 Jahre alt**: Erinnerung statt Neuigkeit.
+- Haken 10: Schulz (†1800) und Gebhardi (†1802) sind 1835 lange tot.
+
 ## Quellen
 1. Manecke 1816, *Beschreibung und Geschichte der Stadt Lüneburg*. https://archive.org/details/10020393bsb (OCR: https://archive.org/stream/10020393bsb/10020393bsb_djvu.txt)
 2. Patje 1796, *Kurzer Abriß des Fabriken-, Gewerbe- und Handlungszustandes ...*. https://archive.org/details/10710573bsb

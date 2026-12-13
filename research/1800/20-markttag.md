@@ -79,6 +79,13 @@ Manecke (1816): "Zum Ein- und Verkauf der Landes-Producte und Lebensmittel ... s
 - Keine Pflastersteine als "Marktplatz-Sand": Am Sande war 1229 unbefestigt [B][4]; ob um 1800 gepflastert, ist [U].
 - Der **Lunabrunnen** (Bronze 1532) steht [B, Faktencheck 1590]; das Glockenspiel aus Meißner Porzellan (modern) gehört NICHT zu 1800.
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+- **Markttage 1835** (Mi/Sa) weiter **nicht belegt** [U]; Jahrmärkte nach Manecke 1816 (ein Zeitzeuge, nur 19 Jahre vor 1835) bleiben als Arbeitsgrundlage.
+- **Hamburger Ausruf** (Suhr 1806–08) liegt 1835 nur 27 Jahre zurück und bleibt die beste Analogie für Rufe und Waren [U für Lüneburg].
+- Der Satz "Kein Marktschirm, keine Tüte" gilt weiter. Neu 1835 am Markt: klassizistische Fassaden (Am Markt 4, An den Brodbänken 1, 11) und **keine Marienkirche mehr** westlich des Rathauses [B 30-8, 30-11].
+- Preise und Löhne 1835: nicht gefunden [U].
+
 ## Quellen
 1. A. F. C. Manecke: *Beschreibung und Geschichte der Stadt Lüneburg*, Hannover 1816 (Manecke war Zöllner in Lüneburg; Kapitel "Gewerbe und Nahrung", "Speditionshandel, Schifffahrt", "Sülze"). OCR-Volltext: https://archive.org/details/10020393bsb (Textabruf: https://archive.org/stream/10020393bsb/10020393bsb_djvu.txt)
 2. C. L. A. Patje: *Kurzer Abriß des Fabriken-, Gewerbe- und Handlungszustandes in den Chur-Braunschweig-Lüneburgischen Landen*, Göttingen 1796 (Abschnitt Stadt Lüneburg, Daten ca. 1793). https://archive.org/details/10710573bsb

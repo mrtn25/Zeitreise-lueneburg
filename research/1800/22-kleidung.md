@@ -2,6 +2,38 @@
 
 Kennzeichnung: **[B]** belegt in genannter Quelle, **[U]** unsicher/Analogie/nicht für Lüneburg belegt. Quellen am Ende.
 
+## 00. Fassung für 1835 (Biedermeier statt Empire) – Quelle: 30-abgleich-1835.md
+
+**Die Abschnitte 1 und 2 unten beschreiben 1795–1805 (Empire). Für die Fahrt 1835 gilt dieser Abschnitt.** Alles Belegte unten bleibt als Archiv stehen. Quellen: Wikipedia Biedermeier, Kleidermode der Restauration und des Biedermeiers, Schute, Zylinder, Frack (siehe Quellen 13–17). Für Lüneburg selbst gibt es **weiter keine Beschreibung [U]**; alles ist allgemeine deutsche Mode, in der Provinz eher verspätet [U].
+
+**Frauen (Bürgertum, Oberschicht)**
+- Die **Taille sitzt wieder an der Taille** (seit ca. 1820), mit der Zeit enger ("Wespentaille"); der **Rock wird nach unten weit**, bis zum Knöchel, "fußfrei" [B 13, 14]. Ab 1835 betont die Mode die Taille noch stärker; Korsett und Unterröcke sind für die höheren Schichten üblich [B 13].
+- **Ärmel:** in den 1820ern von kleinen Puffärmeln bis zu **Keulenärmeln** (Gigot, Hammelkeulen, Schinkenärmel), mit Rosshaar und Fischbein geformt; **um 1835 noch voluminös** [B 13, 14]. Am Ende der Zeit werden sie wieder länger und schmaler.
+- **Stoffe:** gemustert (kariert, gestreift, geblümt), ab ca. 1830 beliebt; Abendkleider aus schillernder Seide [B 13, 14]. **Nicht mehr nur Weiß.**
+- **Kopf:** **Schute** (haubenartiger Hut mit gesteifter, vorn breiter Krempe, Bänder unter dem Kinn, aus Stroh oder Stoff, mit Blumen, Bändern oder Federn); **zuerst Dienstmädchen**, **in den 1830ern auch Damen** [B 14, 15]. **Frisur:** Mittelscheitel, Haar breit über die Ohren, Knoten oben; **ab 1835 schlichter** mit Nackenknoten und seitlichen Korkenzieherlocken [B 13, 14].
+- **Zubehör:** Kaschmirschal, Sonnenschirm, Fächer; flache Schuhe ohne Absatz [B 13, 14].
+- **Dienstmädchen und Marktfrauen:** Schute aus Stroh oder Stoff, Schürze, Tuch [U, allgemein]; **Hamburger Ausruf (Suhr 1806–08)** und Vierländer Tracht bleiben Analogie (nur 27 Jahre älter) [U für Lüneburg].
+
+**Männer**
+- **Frack** (Tagesfrack in gedeckten Farben: tabakbraun, flaschengrün, mausgrau; **Abendfrack schwarz**) und **Gehrock**; eng tailliert, manche Männer tragen einen Schnürgürtel [B 13, 16, 17].
+- **Lange Hosen (Pantalons)**, seit 1815; gestreift oder gemustert; die **Culotte** ist nur noch bei sehr alten Bürgern denkbar [B 13; Culotte [U]].
+- **Weste** gestreift oder geblümt; **Vatermörderkragen** (hoher steifer Kragen), kunstvoll geknotete **Halsbinde/Krawatte**; Taschenuhr, Spazierstock, Handschuhe; **Stiefelette** statt langer Stiefel [B 13, 14].
+- **Hut: Zylinder** (Seide oder Filz); nach 1830 kommt der Chapeau claque auf [B 16]. **Kein Dreispitz mehr** außer bei sehr alten Leuten [U].
+- **Bart:** Koteletten ("Favoris"), Backen-, Oberlippen- oder Kinnbart gelten nach 1820 nicht mehr als revolutionär; der **Vollbart** ist ein Zeichen des Liberalismus (eher später) [B 13, 14].
+
+**Arbeit, Hafen, Saline, Land:** Keine Lüneburger Quelle, Angaben wie in Abschnitt 3 und 4 (Kittel, Schürze, Holzschuhe, Filzhut) [U]. **Zylinder bleibt Standeszeichen**, nicht bei Arbeitern [U].
+
+**Soldaten 1835:** Die Kurhannoversche Armee gibt es nicht mehr (1803 aufgelöst); 1835 dient die **Königlich Hannoversche Armee** (Neuaufbau nach 1814) [U, nicht geprüft]. Uniform und Farben vor Verwendung prüfen. **Keine Pickelhaube** (1840er und später) [U].
+
+**Anachronismen für 1835:** Keine Krinoline mit Stahlreifen (1850er) [U, allgemein]; kein Kleid mit hoher Empire-Taille als Alltagskleid (nur noch bei Altmodischen) [B 13]; keine Knopfstiefel, keine modernen Hosenträger-Hosen; Regenschirm eher Luxus [U].
+
+Zusätzliche Quellen für diesen Abschnitt (Nummern 13–17 gelten in dieser Datei; dieselben Seiten sind in 30-abgleich-1835.md die Nr. 20–24):
+13. Wikipedia de, Biedermeier, Abschnitt Mode: https://de.wikipedia.org/wiki/Biedermeier
+14. Wikipedia de, Kleidermode der Restauration und des Biedermeiers: https://de.wikipedia.org/wiki/Kleidermode_der_Restauration_und_des_Biedermeiers
+15. Wikipedia de, Schute (Hut): https://de.wikipedia.org/wiki/Schute_(Hut)
+16. Wikipedia de, Zylinder (Hut): https://de.wikipedia.org/wiki/Zylinder_(Hut)
+17. Wikipedia de, Frack: https://de.wikipedia.org/wiki/Frack
+
 ## 0. Ehrlicher Stand
 - **Für Lüneburg selbst wurde keine Beschreibung der Kleidung um 1800 gefunden** (keine Reisebeschreibung, kein Kostümbuch zu Lüneburg) [U]. Der Kleidungsrahmen kommt aus der allgemeinen Mode 1795–1805 und aus der **nächsten gut belegten Nachbarstadt Hamburg** (Suhr 1806–08).
 - Das ist für ein Drehbuch brauchbar, weil Händler aus dem Umland (Bardowick, Heide) auch in Hamburg und Lüneburg verkauften [B][3]. Aber **jede Kleidungsangabe unten ist eine Analogie, solange kein Lüneburger Beleg dabeisteht.**
@@ -62,7 +94,7 @@ Kennzeichnung: **[B]** belegt in genannter Quelle, **[U]** unsicher/Analogie/nic
 | Johanna Stegen, Gemälde Herterich 1887 (nur als späte Darstellung) | https://commons.wikimedia.org/wiki/File:Ludwig_Herterich_Johanna_Stegen.jpg | **nicht als Kleidungsquelle für 1800 verwenden** |
 
 ## 8. Anachronismen vermeiden
-- Kein **Biedermeier** (ab ca. 1815–20: Korsett mit Körbchen ab 1807, dunkle Töne, weite Röcke) [B][2].
+- Kein **Biedermeier** (nur für 1802; **für 1835 gerade richtig**, siehe Abschnitt 00) (ab ca. 1815–20: Korsett mit Körbchen ab 1807, dunkle Töne, weite Röcke) [B][2].
 - Keine **Knopfstiefel**, **Hosenträger-Hosen im modernen Schnitt**, keine **Regenschirme als Massenartikel** [U, allgemein].
 - **Kein Zylinder bei armen Leuten**; **keine Krawatte** im modernen Sinn (Halstuch/Binde) [U].
 - Kein Kunststoff, keine Reißverschlüsse, keine Gummibänder (Hosenträger gab es, aber die elastische Tricot-Hose war Modeextrem [B][2]).
@@ -81,3 +113,8 @@ Kennzeichnung: **[B]** belegt in genannter Quelle, **[U]** unsicher/Analogie/nic
 10. Wikipedia: Kurhannoversche Armee. https://de.wikipedia.org/wiki/Kurhannoversche_Armee
 11. Deutsches Historisches Museum / DDB: "Grenadier des 5. Infanterie-Regiments, Kurfürstentum Hannover, 1802" (Websuche; Link nicht selbst abgerufen): https://www.deutsche-digitale-bibliothek.de/item/JNUFRXUF5GRQP3TIECE5FGFEUEXPB3WT
 12. Wikipedia: Kaufruf (Gattung; Suhr, Rosenberg, Heumann). https://de.wikipedia.org/wiki/Kaufruf
+13. Wikipedia de, Biedermeier (Mode): https://de.wikipedia.org/wiki/Biedermeier
+14. Wikipedia de, Kleidermode der Restauration und des Biedermeiers: https://de.wikipedia.org/wiki/Kleidermode_der_Restauration_und_des_Biedermeiers
+15. Wikipedia de, Schute (Hut): https://de.wikipedia.org/wiki/Schute_(Hut)
+16. Wikipedia de, Zylinder (Hut): https://de.wikipedia.org/wiki/Zylinder_(Hut)
+17. Wikipedia de, Frack: https://de.wikipedia.org/wiki/Frack

@@ -71,6 +71,14 @@ Kennzeichnung: **[B]** belegt in genannter Quelle, **[U]** unsicher/Lücke/Analo
 - **Magistrat** mit Bürgermeistern; daneben **acht Bürgerdeputierte** aus den Vierteln; einer davon "Weddeherr" mit Marktpolizei [B][1]. Der Rat muss Entscheidungen von Bedeutung der **Landesregierung** melden [B, OCR][1].
 - **Saline**: Seit 1799 führt "einzig und allein die Landesregierung" die Oberaufsicht; Ober-Salinedirektor wohnt im Haus an der "Neuen Sülze" [B][1].
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+- **Politik 1835:** Königreich Hannover (seit 1814), König **Wilhelm IV.** (bis 1837), Staatsgrundgesetz 1833, Landdrostei Lüneburg seit 1823 mit Sitz in der Stadt [B 30-1, 30-3]. Die Abschnitte "Politische Lage Jahr für Jahr" und "Arbeitsfolgerung" gelten für 1802; für 1835 ist die Franzosenzeit Erinnerung.
+- **Einwohner:** 1813 ca. 10.400, 1855 13.352; **1835 geschätzt ca. 12.000 [S]** [B 30-8].
+- **Währung:** 1 Rthlr = 24 ggr = 36 Mgr; 1 ggr = 12 Pf [B 30-18, 30-19]. Eigene Mariengroschen-Münzen zuletzt 1816–1820 [B 30-19].
+- **Stände:** Das Patriziat ist 1816 bis auf die von Dassel aus der Stadt weggezogen oder ausgestorben [B 7]; 1835 [U]. Juden: Zahlen für 1835 nicht geprüft [U]. Friedhof seit 1823 [B 21-13].
+- **Wirtschaft:** Speditionswesen ersetzt die Saline als wichtigster Erwerb [B 30-13].
+
 ## Quellen
 1. Manecke 1816, *Beschreibung und Geschichte der Stadt Lüneburg*. https://archive.org/details/10020393bsb (OCR: https://archive.org/stream/10020393bsb/10020393bsb_djvu.txt)
 2. Patje 1796, *Kurzer Abriß des Fabriken-, Gewerbe- und Handlungszustandes ...*, Abschnitt Stadt Lüneburg. https://archive.org/details/10710573bsb

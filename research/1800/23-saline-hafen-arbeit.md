@@ -78,6 +78,13 @@ Kennzeichnung: **[B]** belegt in genannter Quelle, **[U]** unsicher/Lücke/Analo
 - **Keine Dampfmaschine** auf der Saline um 1800 [U, Allgemeinwissen; Pumpe läuft über Rad der Ratsmühle][1].
 - **Kein Kranführer-Dampfwinde**: Tretrad mit Menschen [B][5].
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+- Abschnitt 0 ("mitten im Umbau") gilt für 1802. **1835** steht die neue Saline (22 Pfannen, 6 Siedehäuser, Eisen und Torf) fertig [B 30-12, U für "fertig"]; das Bild "Baustelle, Gerüste, Bohlendächer-Streit" entfällt.
+- Absatz 1835: Ausland kaum 2000 Last, Inland ca. 3000 Last; Einnahme 1826 368.884 Rthlr [B 30-12, OCR].
+- Neu: Solebad um 1820 [B 30-13]; Kettenstrafanstalt am Kalkberg erst 1837 [B 30-15].
+- Hafen: Kein Eisenbahnanschluss bis 1847 [B 30-16]; Treideln auf der Ilmenau [B 30-17]. Der Punkt "Keine Eisenbahn (erst 1847)" in Abschnitt 7 bleibt richtig.
+
 ## Quellen
 1. Manecke 1816, *Beschreibung und Geschichte der Stadt Lüneburg* (Kap. Sülze, Salzhandlung, Speditionshandel/Schifffahrt, Kalkberg, Wasserfluthen). https://archive.org/details/10020393bsb (OCR: https://archive.org/stream/10020393bsb/10020393bsb_djvu.txt)
 2. Patje 1796, *Kurzer Abriß des Fabriken-, Gewerbe- und Handlungszustandes ...* (Abschnitt Stadt Lüneburg; Schifffahrt auf der Ilmenau; Bardowick). https://archive.org/details/10710573bsb

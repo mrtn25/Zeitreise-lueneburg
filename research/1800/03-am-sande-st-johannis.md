@@ -78,6 +78,14 @@ Zuordnung: **A** = um 1800 schon (fast) so wie heute, Scanvorlage geeignet; **B*
 3. Wie war Am Sande 53 nach 1732 genutzt; Fassadenanstrich Schütting um 1800 (glasiert/gestrichen, Widerspruch in den Quellen, siehe Faktencheck 1590).
 4. Ob der Markt am Mi/Sa auch auf Am Sande stattfand.
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+- **Satz im Kopf** "Fassaden des 19. Jh. (nach ca. 1810) nicht" gilt **nur für 1802**. Für 1835 sind Fassaden bis ca. 1835 erlaubt.
+- **Neu oder neu gefasst bis 1835** (Denkmalatlas): **Nr. 24** erbaut im 1. Viertel 19. Jh. (Typ jetzt A/B, vorher "[U]"); **Nr. 26** im 1. Viertel 19. Jh. durchgebaut, neue Fassade mit Dreiecksgiebel; **Nr. 28** Fassade Anfang 19. Jh.; **Nr. 31** Fassade **um 1830** (Typ jetzt A) [B 30-11].
+- **Weiter nicht vorhanden 1835:** Nr. 9 (1859), 14/15 (1907), 19 (1894), 23 (1881), 25 (1878), 27 (Verputz 1874), 38/39 (1882), 49 (1901), 50 und 54 (um 1878), 52 (1870), Schornstein Nr. 22 (1865).
+- **St. Johannis:** Beide Kapellen am Kirchhof sind 1835 weg (Tetzel-Kapelle 1801, Witzendorfsche 1814) [B 30-7].
+- **Markt Am Sande 1835:** weiter nur Annahme [U].
+
 ## Quellen
 
 1. Wikipedia de, Am Sande (Denkmalatlas-Texte; Stand 24.10.2023): https://de.wikipedia.org/wiki/Am_Sande

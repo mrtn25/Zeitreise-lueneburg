@@ -29,6 +29,10 @@ Legende: [B] Metadaten belegt, [U] Datierung/Inhalt unsicher.
 ## Zu prüfen nach erfolgreichem Download
 - Rathausturm 1762 (Nr. 2) mit Beschreibung in 02 abgleichen; Plan 1793 (Nr. 1) für Straßenverlauf Markt→Hafen (00); Saline-/Kaufhaus-Stiche (Nr. 4, 5) für 01/04/10.
 
+## 1835: Notiz zum Abgleich (Quelle: 30-abgleich-1835.md; [B 30-n] = Quelle Nr. n dort, mit URL)
+
+Für die Zeit **1820–1840** (Lithografien, Stahlstiche, Pläne mit Marienplatz ohne Kirche, Nicolai ohne Turm) wurde noch **nichts** gesucht. Offene Aufgabe: Commons-Kategorie "Lüneburg in the 1830s" und Stadtarchiv. Die Ansicht Eckarth 1802 (Nr. 7) bleibt als Vergleichsbild brauchbar, zeigt vermutlich noch Marienkirche und Nicolai-Turm, die 1835 fehlen [U, Bild nicht angesehen].
+
 ## Quellen
 1. Wikimedia Commons, Dateiseiten der genannten Dateien (https://commons.wikimedia.org/wiki/File:<Dateiname>), Metadaten aus Suchauszügen.
 2. Wikimedia Commons Kategorien (siehe oben).
