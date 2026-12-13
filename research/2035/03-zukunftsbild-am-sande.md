@@ -38,6 +38,6 @@ Vorlage: `assets/referenz/zukunft/am-sande_2045_reinventing-society_render-visio
 
 ## Offen
 
-- Das Bild heißt **"Lüneburg 2045"**, die Fahrt ist bisher als 2035 geplant. Entscheidung offen.
+- Jahr entschieden: Die Fahrt spielt **2035**. Das Bild heißt "Lüneburg 2045" und wird im Film als Stand 2035 gezeigt.
 - Kommerzielle Nutzung nur mit Erlaubnis der Urheber (siehe Lizenz).
-- Die Route fährt bisher von St. Johannis aus nach Westen über Am Sande, also mit dem Rücken zu diesem Blick. Für die Szene müsste die Kutsche von Westen nach Osten über den Platz fahren.
+- Route: gelöst mit der Runde ab Utopia (karte/). Der Bus fährt von Westen nach Osten über Am Sande, mit Blick auf St. Johannis.
