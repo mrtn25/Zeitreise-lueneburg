@@ -3,7 +3,8 @@
 VR-Kutschfahrt durch Lüneburg – einmal **um 1800** (Markttag, Saline und Hafen in Betrieb) und einmal **2035** (Utopia Lüneburg).
 Gleiche Route, zwei Zeiten.
 
-- **Route (Entwurf):** Stadttor → Hafen mit Altem Kran und Kaufhaus → Markt/Rathaus → Am Sande mit St. Johannis → Saline (Ziel)
+- **Start:** beide Fahrten beginnen im Utopia, Katzenstraße 1a (alte Musikschule)
+- **Route (Entwurf):** Utopia → Markt/Rathaus → Hafen mit Altem Kran und Kaufhaus → Am Sande mit St. Johannis → Saline (Ziel), siehe [karte/](karte/)
 - **Version 1:** vorgerendertes 360°-Video (MP4, equirectangular, stereo), läuft auf jeder VR-Brille und auf dem Handy
 - **Später:** Echtzeit-Version (glTF/GLB + OpenXR/WebXR)
 

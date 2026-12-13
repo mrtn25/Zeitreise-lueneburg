@@ -4,7 +4,9 @@
 
 - **Zeit:** um 1800 (ca. 1798–1805). Gründe: Das Rathaus hat schon seine heutige Barockfassade (1720), Kaufhaus (1741–45) und der heutige Alte Kran (1797) stehen und sind in Betrieb, die Saline siedet (bis 1980). Viele Bauten stehen heute noch und können als Vorlage gescannt werden.
 - **Tag:** ein Markttag mit Markt Am Sande und auf dem Marktplatz vor dem Rathaus. Lebhafte Markt-Szene, ruhigere Abschnitte davor und danach.
-- **Route (Entwurf):** Stadttor → Hafen (Alter Kran, Kaufhaus, Stintmarkt) → Markt/Rathaus → Am Sande/St. Johannis → Saline. Wird von der Recherche 1800 geprüft.
+- **Start (verbindlich, beide Fahrten):** das Gebäude **Katzenstraße 1a** (alte Musikschule, heute Utopia Lüneburg). Man tritt aus diesem Gebäude und ist in der anderen Zeit, um 1800 oder 2035. Das gilt auch fürs Drehbuch.
+- **Route (Entwurf, karte/):** Utopia, Katzenstraße 1a → Große Bäckerstraße → Markt/Rathaus → An den Brodbänken → Hafen (Stintmarkt, Alter Kran, Kaufhaus) → Am Berge → St. Johannis/Am Sande → Grapengießerstraße → Salzstraße → Saline. Ca. 2,0 km. Wird von der Recherche 1800 geprüft.
+- **2035:** Ein Bild von Am Sande aus dem Utopia / Zentrum für Realutopien soll in der 2035-Fahrt lebendig werden (Bild steht noch aus).
 - **Frühere Stände:** 1891 (research/1891/) und 1590 (research/1590/, mit Faktencheck; drehbuch/ und figuren/ dort nur angefangen) bleiben als Archiv. Die Bauten-Recherche 1590 hilft weiter, weil die gotischen Giebelhäuser um 1800 noch stehen.
 
 ## Agent-Team und Modelle
