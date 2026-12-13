@@ -1,0 +1,21 @@
+# SIEDEHAUS DER SALINE LUENEBURG - PLATZHALTER / REKONSTRUKTION (keine Detailquelle, 05-saline.md)
+# Belegt [B]: 54 Siedehaeuser mit je 4 Bleipfannen, Holzfeuer, Dauerbetrieb, Rauch; lange Hallen mit
+#   steilem Satteldach und Rauchabzuegen am First laut Bildbefund (Plan 1598, Ansichten 1550/1572).
+# GESCHAETZT [S/U]: Backsteinhalle 9 x 16 m, Traufe 4,5 m, Holzgiebel mit Luken, zwei Rauchhauben am First.
+#   Krueger: Siedehaus Nr. 7 mit "gebogenem Dach" - hier NICHT uebernommen [U]. Das Siedehaus von 1923-25 ist es nicht.
+# Ursprung: Mitte, Giebelseite (Eingang) bei y=0 nach -y, Haus erstreckt sich nach +y.
+W = 9.0
+L = 16.0
+walls = box(W, L, 4.5, at=(0, L/2, 2.25)) | cut(box(3.0, 1.0, 3.4, at=(0,0,1.7)))
+walls = walls | mat("siedehaus_backstein", color=(0.45,0.19,0.13), roughness=0.95)
+dachk = extrude2d([(-W/2-0.3,0),(W/2+0.3,0),(0,6.4)], -(L+0.5), 0.5) | rot(90,0,0) | move(0,0,4.5)
+dachk = dachk | mat("dachziegel", color=(0.30,0.14,0.10), roughness=0.85)
+giebel = extrude2d([(-W/2,0),(W/2,0),(0,6.0)], -0.3, 0) | rot(90,0,0) | move(0,0.15,4.5)
+giebel = giebel | mat("holzgiebel_dunkel", color=(0.18,0.11,0.07), roughness=0.85)
+tor = box(2.8, 0.12, 3.2, at=(0,-0.02,1.6)) | mat("holz_dunkel", color=(0.20,0.12,0.07), roughness=0.75)
+haube1 = box(1.0, 2.6, 1.0, at=(0, 5.0, 4.5+6.4+0.3)) | mat("rauchhaube_holz", color=(0.12,0.09,0.07), roughness=0.9)
+haube2 = box(1.0, 2.6, 1.0, at=(0, 11.0, 4.5+6.4+0.3)) | mat("rauchhaube_holz", color=(0.12,0.09,0.07), roughness=0.9)
+haubendach1 = extrude2d([(-0.7,0),(0.7,0),(0,0.7)], -6.3, -3.7) | rot(90,0,0) | move(0,0,4.5+6.4+0.8)
+haubendach1 = haubendach1 | mat("dachziegel", color=(0.30,0.14,0.10), roughness=0.85)
+haubendach2 = extrude2d([(-0.7,0),(0.7,0),(0,0.7)], -12.3, -9.7) | rot(90,0,0) | move(0,0,4.5+6.4+0.8)
+haubendach2 = haubendach2 | mat("dachziegel", color=(0.30,0.14,0.10), roughness=0.85)

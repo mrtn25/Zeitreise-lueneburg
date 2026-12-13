@@ -34,7 +34,7 @@ TYPEN = {
  "G": dict(desc="Am Sande 2 (1548): schwarze Fassade, 4 Geschosse, 5 Staffeln, Spitzbogenluken; Masse geschaetzt",
            w=8.6, d=24, n=4, st=5, gx=[], tr=[(-2.0, 3.0, 0, 3.8), (2.6, 1.2, 0, 2.6)], ut=[], bs=[], mat=("schwarz",), g=dict(ar=1, nb=3, tm=1, ag=3, nl=3, h0=4.4, hs=2.7, pitch=1.3)),
  "H": dict(desc="Haus mit Zwillingsfenstern und Spitzbogen, 5 Staffeln (Typ Am Sande 53, ohne Glasur) [generisch]",
-           w=7.8, d=20, n=3, st=5, gx=[-2.4, 2.4], tr=[(0, 1.8, 0, 3.3)], ut=[], bs=[], mat=("ziegel", 1), g=dict(ar=3, nb=2, zw=1, dar=3, bv=1)),
+           w=7.8, d=20, n=3, st=5, gx=[-2.4, 2.4], tr=[(0, 1.8, 0, 3.3)], ut=[], bs=[], mat=("ziegel", 1), g=dict(ar=1, nb=2, zw=1, dar=2, bv=1)),
  "I": dict(desc="Dielenhaus 5 Staffeln, Utlucht links, Dielentor rechts [generisch]",
            w=8.0, d=22, n=3, st=5, gx=[], tr=[(1.9, 3.0, 0, 3.7)], ut=[-2.4], bs=[], mat=("ziegel", 3), g=dict(ar=1, nb=3, dar=2)),
  "J": dict(desc="Dielenhaus 7 Staffeln, Utlucht links, Haustuer mit Beischlag rechts [generisch]",
@@ -43,7 +43,9 @@ TYPEN = {
 
 
 def fmt(v):
-    return repr(v) if isinstance(v, float) else str(v)
+    if isinstance(v, float):
+        return repr(round(v, 4))
+    return str(v)
 
 
 def lst(items):
@@ -54,6 +56,66 @@ def lst(items):
     return "[" + ",".join(f(i) for i in items) + "]"
 
 
+def kopf(t, g):
+    """Haus-Kopf: Parameter, abgeleitete Werte und Werkzeuge (siehe Kommentar in lib_1590.sculta)."""
+    W, D, N, ST = float(t["w"]), float(t["d"]), t["n"], t["st"]
+    h0, hs, pitch, ww, wh, sl = g["h0"], g["hs"], g["pitch"], g["ww"], g["wh"], g["sl"]
+    nb, zw, fw, kr, ar = g["nb"], g["zw"], g["fw"], g["kr"], g["ar"]
+    GX, TR, UT, BS = t["gx"], t["tr"], t["ut"], t["bs"]
+    HT = h0 + (N - 1) * hs
+    HB = h0 + (1 - fw) * (N - 1) * hs
+    RHW = 0.5 * W * pitch
+    SHS = RHW / ST
+    NHH = min(1.3, 1.7 * SHS - 0.3)
+    LP = ww + 0.14
+    FWD = ww + zw * LP
+    rise = {0: 0.0, 1: 0.15, 2: 0.5, 3: 0.866}[ar]
+    RVV = (ww - 0.1) * rise
+    EP = [(x, 1.2) for x in GX]
+    UP = [(-W / 2 + W * ((j % nb) + 0.5) / nb, h0 + (j // nb) * hs + sl) for j in range(nb * (N - 1))]
+    UPB = [] if fw else UP
+    UPF = UP if fw else []
+    ZP = (EP + UPB) if zw else []
+    ZPF = UPF if zw else []
+    LI = [(x - zw * LP / 2, 0.25, 1.25) for x in GX] + ([(x + LP / 2, 0.25, 1.25) for x in GX] if zw else [])
+    nl_ = 1 + zw
+    LI += [(-W / 2 + W * (((j // nl_) % nb) + 0.5) / nb + ((j % nl_) - zw / 2) * LP, 0.25 - kr * fw, h0 + ((j // nl_) // nb) * hs + sl + 0.05)
+           for j in range(nl_ * nb * (N - 1))]
+    NP = [] if fw else [((1 - 2 * (j % 2)) * (W * (1 - (j // 2 + 1) / ST) / 2 - 0.5), HT + (j // 2) * SHS + 0.15) for j in range(2 * (ST - 2))]
+    o = []
+    o.append("# Kopf: Hausparameter")
+    o += [f"{k} = {fmt(v)}" for k, v in g.items()]
+    o.append(f"W = {fmt(W)}\nD = {fmt(D)}\nN = {N}\nST = {ST}")
+    o.append(f"GX = {lst(GX)}\nGX2 = {lst(GX) if zw else '[]'}\nTR = {lst(TR)}\nUT = {lst(UT)}\nBS = {lst(BS)}")
+    o.append("# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)")
+    o.append(f"HT = {fmt(HT)}\nHB = {fmt(HB)}\nRHW = {fmt(RHW)}\nSHS = {fmt(SHS)}\nNHH = {fmt(NHH)}\nFWD = {fmt(FWD)}\nLP = {fmt(LP)}\nRVV = {fmt(RVV)}")
+    o.append(f"EP = {lst(EP)}\nUPB = {lst(UPB)}\nUPF = {lst(UPF)}\nZP = {lst(ZP)}\nZPF = {lst(ZPF)}\nLI = {lst(LI)}\nNP = {lst(NP)}")
+    o.append("# Kopf: Werkzeuge")
+    o.append(f"_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)")
+    o.append(f"_pane = otool(ww-0.1,wh-0.1,0.03,ar)")
+    o.append(f"_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)")
+    o.append(f"_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)")
+    o.append(f"_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)\n_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)\n_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)")
+    o.append(f"_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)\n_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)\n_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)")
+    ztop = h0 - 0.45 + (g["uh"] - 1) * hs
+    o.append(f"_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, {fmt(ztop)})")
+    o.append("_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)")
+    o.append(f"_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], {fmt(ztop)}, {fmt(ztop + 0.12)})")
+    o.append(f"_utdach = loft([({fmt(ztop + 0.12)}, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), ({fmt(ztop + 1.02)}, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])")
+    o.append(f"_dsolid = extrude2d([({fmt(-W/2+0.25)},0),({fmt(W/2-0.25)},0),(0,{fmt(RHW-0.45)})], {fmt(-(D+0.4))}, -0.35) | rot(90,0,0) | move(0,0,{fmt(HT)})")
+    zl = 0.07
+    o.append(f"_dfw = extrude2d([({fmt(-W/2+0.05)},{zl+0.04}),(0,{fmt(RHW+0.04)}),({fmt(W/2-0.05)},{zl+0.04}),({fmt(W/2-0.05)},{zl+0.30}),(0,{fmt(RHW+0.30)}),({fmt(-W/2+0.05)},{zl+0.30})], {fmt(-(D+0.4))}, {fmt(kr+0.4)}) | rot(90,0,0) | move(0,0,{fmt(HT)})")
+    if g["bv"]:
+        o.append("_grid = union([box(0.012,0.03,wh-0.12-RVV, at=((j-2)*(ww-0.1)/6, -0.02, (wh-0.12-RVV)/2+0.01)) for j in range(5)] + [box(ww-0.12,0.03,0.012, at=(0,-0.02,(j+1)*(wh-0.12-RVV)/8+0.01)) for j in range(7)])")
+    if fw:
+        o.append("_wtf = otool(FWD,wh,0.4,ar) | move(0,0.3-kr,0)")
+        o.append("_gfa = box(W, D+kr, (N-1)*hs, at=(0,(D-kr)/2,h0+(N-1)*hs/2))")
+        o.append(f"_gfg = extrude2d([({fmt(-W/2+0.05)},0),({fmt(W/2-0.05)},0),(0,{fmt(RHW-0.05)})], {fmt(kr-0.25)}, kr) | rot(90,0,0) | move(0,0,{fmt(HT)})")
+        o.append("_lf1 = otool(0.95,1.4,0.4,ag) | move(0,0.3-kr,0.5)")
+        o.append("_lf2 = otool(0.7,1.0,0.4,ag) | move(0,0.3-kr,2.2)")
+    return "\n".join(o)
+
+
 def haus(hid, typ, x, y, south=False, ov=None, group=""):
     """Zeilen fuer ein Haus. x: Mitte in Strassenrichtung, y: Lage der Fassadenebene."""
     t = dict(TYPEN[typ])
@@ -62,33 +124,27 @@ def haus(hid, typ, x, y, south=False, ov=None, group=""):
     g.update(t.get("g", {}))
     if ov and "g" in ov:
         g.update(ov["g"])
-    out = [f"# --- Haus {hid} (Typ {typ}): {t['desc']} ---"]
-    out += [f"{k} = {fmt(v)}" for k, v in g.items()]
-    out.append("gx2 = " + (lst(t["gx"]) if g["zw"] else "[]"))
-    args = f"{fmt(float(t['w']))},{fmt(float(t['d']))},{t['n']},{t['st']},{lst(t['gx'])},{lst(t['tr'])},{lst(t['ut'])},{lst(t['bs'])}"
+    out = [f"# ===== Haus {hid} (Typ {typ}): {t['desc']} =====", kopf(t, g)]
     tf = f"rot(0,0,180) | move({x:.3f},{-y:.3f},0)" if south else f"move({x:.3f},{y:.3f},0)"
     grp = f'group("{group}{hid}")'
     fw = g["fw"]
-    if t["mat"][0] == "schwarz":
-        wmat = "schwarz(%s)"
-    else:
-        wmat = "ziegel(%s, " + str(t["mat"][1]) + ")"
+    wmat = "schwarz(%s)" if t["mat"][0] == "schwarz" else "ziegel(%s, " + str(t["mat"][1]) + ")"
     def line(name, expr):
         out.append(f"{hid}_{name} = {expr} | {tf} | {grp}")
-    line("wand", wmat % f"wand({args})")
-    line("dach", f"dachmat(dach({args}))")
-    line("gesims", f"stein(gesims({args}))")
+    line("wand", wmat % "wand(0)")
+    line("dach", "dachmat(dach(0))")
+    line("gesims", "stein(gesims(0))")
     if not fw:
-        line("putz", f"putzmat(putz({args}))")
-    line("glas", f"glasmat(glas({args}))")
-    line("holz", f"holzmat(holz({args}))")
+        line("putz", "putzmat(putz(0))")
+    line("glas", "glasmat(glas(0))")
+    line("holz", "holzmat(holz(0))")
     if g["bv"]:
-        line("blei", f"bleimat(blei({args}))")
+        line("blei", "bleimat(blei(0))")
     if g["tm"] or t["bs"]:
-        line("terra", f"terramat(terra({args}))")
+        line("terra", "terramat(terra(0))")
     if fw:
-        line("gefach", f"gefachmat(gefach({args}))")
-        line("fach", f"fachmat(fach({args}))")
+        line("gefach", "gefachmat(gefach(0))")
+        line("fach", "fachmat(fach(0))")
     return "\n".join(out) + "\n"
 
 
@@ -134,7 +190,7 @@ NORD = [("n01", "F", {}), ("n02", "I", dict(d=20)), ("n03", "E", {}), ("n04", "A
         ("n06", "C", {}), ("n07", "H", {}), ("n08", "J", dict(w=9.2)), ("n09", "B", dict(w=8.8, g=dict(ar=1, nb=3, dar=1))), ("n10", "D", dict(w=5.6, g=dict(ar=1, nb=2, h0=4.2, hs=2.8, nl=1)))]
 SUED = [("s01", "G", {}), ("s02", "B", {}), ("s03", "A", dict(w=9.4, st=6, d=24, mat=("ziegel", 2))), ("s04", "E", dict(w=7.6, tr=[(-1.7, 2.6, 0, 3.5), (2.2, 1.1, 0, 2.5)])),
         ("s05", "C", dict(w=9.8, mat=("ziegel", 0))), ("s06", "I", dict(w=8.4, mat=("ziegel", 1), st=6)), ("s07", "D", dict(w=5.0)),
-        ("s08", "J", dict(w=8.4, tr=[(1.8, 1.5, 0.85, 2.8)], bs=[1.8], mat=("ziegel", 3), st=6)), ("s09", "H", dict(w=7.4, mat=("ziegel", 2), g=dict(ar=3, nb=2, zw=1, dar=3, bv=0))),
+        ("s08", "J", dict(w=8.4, tr=[(1.8, 1.5, 0.85, 2.8)], bs=[1.8], mat=("ziegel", 3), st=6)), ("s09", "H", dict(w=7.4, mat=("ziegel", 2), g=dict(ar=1, nb=2, zw=1, dar=2, bv=0))),
         ("s10", "A", dict(w=8.6, st=5, mat=("ziegel", 1), g=dict(ar=1, nb=3, nl=1, h0=4.4)))]
 
 

@@ -1,0 +1,14 @@
+# MARKTREQUISITEN fuer den Markttag um 1800 - generische PLATZHALTER [U] (keine Lueneburger Quelle fuer die Formen).
+# Holzstand mit Plane (schraeges Tuchdach), Verkaufstisch, Koerbe, Fass, Kiste.
+# Ursprung am Boden (z=0), Kundenseite zeigt nach -y.
+def holz(m) = m | mat("stand_holz", color=(0.35,0.24,0.14), roughness=0.85)
+def plane(m) = m | mat("stand_plane_leinen", color=(0.78,0.72,0.58), roughness=0.95, double_sided=true)
+def korb(m) = m | mat("korb_weide", color=(0.55,0.40,0.20), roughness=0.9)
+def fass(m) = m | mat("fass_holz", color=(0.30,0.20,0.12), roughness=0.8)
+stand_pfosten = holz(union([box(0.08,0.08,2.3, at=(-1.2,-0.8,1.15)), box(0.08,0.08,2.3, at=(1.2,-0.8,1.15)), box(0.08,0.08,2.0, at=(-1.2,0.8,1.0)), box(0.08,0.08,2.0, at=(1.2,0.8,1.0))]))
+stand_tisch = holz(union([box(2.2,0.7,0.06, at=(0,-0.75,0.9)), box(0.06,0.6,0.88, at=(-1.0,-0.75,0.44)), box(0.06,0.6,0.88, at=(1.0,-0.75,0.44))]))
+stand_plane = plane(box(3.0,2.0,0.04, at=(0,0,2.25)) | rot(10,0,0))
+korb1 = korb(cyl(0.25,0.3,segs=16, at=(-0.5,-0.75,1.08)))
+korb2 = korb(cyl(0.22,0.28,segs=16, at=(0.4,-0.75,1.07)))
+fass1 = fass(cyl(0.35,0.9,segs=16, at=(2.4,0,0.45)))
+kiste1 = holz(box(0.8,0.5,0.4, at=(-2.2,0,0.2)))

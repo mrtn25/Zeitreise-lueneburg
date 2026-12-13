@@ -1,0 +1,886 @@
+# ===========================================================================
+# Lueneburger Bausteine um 1590 (Sculta-Pipe, Einheit Meter, Z-up)
+# Weiterentwicklung von stadtmodell/1891/test/lib_giebelhaus.sculta.
+#
+# Koordinaten: Fassade liegt in der Ebene y=0, das Haus erstreckt sich nach +y
+# (Tiefe D), die Strasse liegt bei y<0. x = Strassenrichtung, Hausmitte bei x=0.
+#
+# QUELLEN: research/1590/10-bauten-fuer-modellierer.md, 03-am-sande-st-johannis.md,
+#   faktencheck.md (hat Vorrang). Kennzeichnung: [B] belegt, [U] unsicher/Deutung,
+#   [S] Schaetzung. NICHT 1590, daher NICHT modelliert: Volutengiebel, Zargenfenster,
+#   Ladeneinbauten, Putzfassaden des 19. Jh., Barockportale.
+#
+# WICHTIG - SCULTA-GRENZEN, DIE DIESE BIBLIOTHEK PRAEGEN
+#   * Pro Datei max. 2048 Makroaufrufe und 8192 Komprehension-Schritte (fest im Sculta-
+#     Quelltext). Deshalb arbeiten die Teile-Makros NICHT mit Parametern, sondern mit
+#     globalen Werten, die ein "Haus-Kopf" einmal je Haus setzt (siehe unten), und
+#     innerhalb von Listen werden keine Makros aufgerufen.
+#   * Keine Listenindizes, keine verschachtelten Komprehensionen, keine Vergleiche.
+#   * Kein include: bauen.py schreibt die Bibliothek in jede Szenendatei.
+#
+# HAUS-KOPF (je Haus vor den Teilen ausfuehren; bauen.py erzeugt ihn):
+#   Hausparameter:   W D N ST GX GX2 TR UT BS     (siehe unten)
+#   Stilparameter:   h0 hs pitch ww wh sl ar nb zw bv fw kr ag nl uh tm wb dar
+#   abgeleitet:      HT HB RHW SHS NHH FWD LP RVV und die Listen EP UPB UPF ZP ZPF LI NP
+#   Werkzeuge:       _wt _wtf _pane _grid _nich _nichp _l1.._l3 _l1h.._l3h _lf1 _lf2
+#                    _utk _utsock _utslab _utdach _dsolid _dfw _gfa _gfg
+# Teile (je ein benanntes Objekt mit eigenem Material): wand, dach, gesims, putz, glas,
+#   holz, blei (optional), terra (optional), gefach+fach (nur Fachwerk-Variante).
+#
+# Hausparameter:
+#   W, D    Fassadenbreite, Haustiefe (m)                  [B: 8-10 m breit, 20-30 m tief; kleine Haeuser 4-6 m]
+#   N       Geschosse bis zur Traufe (EG + N-1 OG)
+#   ST      Stufen des Staffelgiebels 5..7                 [B: 5- bis 7-teilig]
+#   GX      x-Positionen der Dielenfenster im EG
+#   TR      Tueren: Liste (x, breite, z0, hoehe); breite >= 2.4 = Dielentor;
+#           z0 > 0 = Beischlagtuer oder Ladeluke im Lagergeschoss
+#   UT, BS  x-Mitten der Utluchten / Beischlaege           [B: Nr. 1, 16, 30, 46]
+# Stilparameter:
+#   h0 hs   Hoehe EG (Diele) / OG                          [S: Diele 4,5-5,5 m]
+#   pitch   Dachneigung Hoehe/halbe Breite                 [S: 1.35 = 54 Grad, Bild 50-60]
+#   ww wh sl  Fensterbreite/-hoehe/Bruestung               [U: Fensterformate nicht belegt]
+#   ar      Fensterform 0 Rechteck, 1 Segmentbogen, 2 Rund, 3 Spitzbogen
+#   nb      Fensterachsen je OG       zw  1 = Zwillingsfenster   [B: Nr. 53 (15. Jh.)]
+#   bv      1 = Bleiruten-Raster      [U: Verglasung 1590 nicht belegt, daher Option]
+#   fw, kr  1 = Fachwerk-Obergeschosse, Kragung            [U: generisch, Beispiele sind nach 1590]
+#   ag, nl  Bogenform und Anzahl der Giebelluken (0..3)
+#   tm      1 = Terrakotta-Medaillons [B: Nr. 1/2]  wb  1 = Windenbalken [B]
+#   dar     Bogenform der Tueren (2 = Rundbogen [B: Nr. 16])
+# ===========================================================================
+h0 = 4.6
+hs = 3.0
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 1
+nb = 3
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 2
+uh = 1
+tm = 0
+wb = 1
+dar = 2
+
+# Oeffnungswerkzeuge: Breite a, Hoehe b, Tiefe t (in -y), k = Bogenform 0..3
+def awin(a,b,t,rs) = extrude2d([(-a/2,0),(a/2,0)] + [((a/2)*cos(i*pi/8), b-rs+rs*sin(i*pi/8)) for i in range(0,9)], 0, t) | rot(90,0,0)
+def pwin(a, b, t) = extrude2d([(-a/2,0),(a/2,0)] + [(-a/2 + a*cos(i*10*pi/180), b-0.866*a + a*sin(i*10*pi/180)) for i in range(0,7)] + [(a/2 + a*cos((120+i*10)*pi/180), b-0.866*a + a*sin((120+i*10)*pi/180)) for i in range(1,7)], 0, t) | rot(90,0,0)
+def rwin(a, b, t) = box(a, t, b, at=(0,-t/2,b/2))
+def otool(a,b,t,k) = union([rwin(a,b,t) for i in range(floor(1.01-min(1,abs(k))))] + [awin(a,b,t,a*(0.15*floor(1.01-min(1,abs(k-1)))+0.5*floor(1.01-min(1,abs(k-2))))) for i in range(floor(1.01-min(1,abs(k-1)))+floor(1.01-min(1,abs(k-2))))] + [pwin(a,b,t) for i in range(floor(1.01-min(1,abs(k-3))))])
+
+# Statische Werkzeuge der Utlucht (Grundriss Trapez 2.6 m an der Wand, 1.7 m vorn, Vorsprung 0.9 m [S: 1.2-1.5 m]) und des Beischlags
+_uf = otool(1.3,2.3,0.4,0) | move(0,-0.6,0)
+_us1 = otool(0.55,2.3,0.4,0) | rot(0,0,63.4)
+_us2 = otool(0.55,2.3,0.4,0) | rot(0,0,-63.4)
+_ug = otool(1.2,2.2,0.03,0) | move(0,-0.73,1.55)
+_ugs1 = otool(0.5,2.2,0.03,0) | rot(0,0,63.4) | move(0.968,-0.346,1.6)
+_ugs2 = otool(0.5,2.2,0.03,0) | rot(0,0,-63.4) | move(-0.968,-0.346,1.6)
+# Beischlag: Plattform 0.85 m, Freitreppe, Wangen [B: mit Wappen und Rankenwerk]; Masse [S]
+_bsl = union([box(2.5,1.8,0.85, at=(0,-0.9,0.425)), box(2.1,0.35,0.57, at=(0,-1.975,0.285)), box(1.7,0.35,0.28, at=(0,-2.325,0.14))] + [box(0.3,0.9,1.5-0.4*(j//2), at=((1-2*(j % 2))*1.4,-0.45-0.9*(j//2),(1.5-0.4*(j//2))/2)) for j in range(6)])
+
+# Tuergewaende (Sandstein), unten offen
+def gtuer(x,wd,z0,h) = otool(wd+0.5,h+0.25,0.16,dar) | cut(move(otool(wd,h+0.05,0.4,dar),0,0.06,-0.01)) | move(x,0,z0)
+
+# ---------------------------------------------------------------------------
+# Teile
+# ---------------------------------------------------------------------------
+# wand: Backstein. Bei fw=1 nur Erdgeschoss, die Obergeschosse sind dann gefach.
+def wand(q) = union([box(W, D, HB, at=(0, D/2, HB/2))]
+    + [box(W*(1-k/ST), gt, SHS+0.05, at=(0, gt/2, HT+(k+0.5)*SHS-0.025)) for k in range(ST*(1-fw))]
+    + [cone(0.3, 0.05, 1.0, segs=8, at=(0, gt/2, HT+RHW+0.45)) for i in range(1-fw)]
+    + [box(0.28,0.07,HT-0.7, at=((1-2*(j % 2))*(W/2-0.14),-0.035,(HT-0.7)/2+0.5)) for j in range(2*(1-fw))]
+    + [move(_utk,x,0,0) for x in UT])
+  | cut(_wt, at=[(x,0,z) for (x,z) in EP+UPB])
+  | cut(_uf, at=[(x,0,1.5) for x in UT])
+  | cut(_us1, at=[(x+0.8515,-0.288,1.5) for x in UT])
+  | cut(_us2, at=[(x-0.8515,-0.288,1.5) for x in UT])
+  | cut(union([move(otool(wd,h+0.02,0.7,dar),x,0.35,z0-0.02) for (x,wd,z0,h) in TR]))
+  | cut(_l1, at=[(0,0,HT) for i in range(min(1,nl)*(1-fw))])
+  | cut(_l2, at=[(0,0,HT) for i in range(max(0,min(1,nl-1))*(1-fw))])
+  | cut(_l3, at=[(0,0,HT) for i in range(max(0,min(1,nl-2))*(1-fw))])
+  | cut(_nich, at=[(x,0,z) for (x,z) in NP])
+
+# putz: helle Putzfuellung der Giebelblenden und Friesbaender [B: Putzblenden, helle Friese]
+def putz(q) = union([move(_nichp,x,0,z+0.02) for (x,z) in NP]
+    + [box(W-0.7,0.05,0.4, at=(0,-0.02,h0+(f-1)*hs-0.45)) for f in range(1,N)])
+
+# dach: Ziegel [B], steil [S]. Massiv hinter dem Staffelgiebel, bei Fachwerk als Schale.
+def dach(q) = union([_dsolid for i in range(1-fw)] + [_dfw for i in range(fw)] + [move(_utdach,x,0,0) for x in UT])
+
+# gesims: Sandstein/Putz-Gliederung, Beischlag, Utluchtsockel, Tuergewaende
+def gesims(q) = union([box(W+0.1, 0.14, 0.5, at=(0,-0.07,0.25))]
+    + [box(W+0.1, 0.1, 0.18, at=(0,-0.05,h0+(f-1)*hs)) for f in range(1,1+(1-fw)*(N-1))]
+    + [cyl(0.05, W+0.1, segs=8, axis="x", at=(0,-0.03,h0+(f-1)*hs+0.16)) for f in range(1,1+(1-fw)*(N-1))]
+    + [box(W/(2*ST)+0.04, gt+0.1, 0.12, at=((1-2*(j % 2))*(W/2*(1-(j//2+1)/ST)+W/(4*ST)), gt/2, HT+(j//2+1)*SHS+0.02)) for j in range(2*(ST-1)*(1-fw))]
+    + [box(W/ST+0.1, gt+0.1, 0.12, at=(0,gt/2,HT+RHW+0.02)) for i in range(1-fw)]
+    + [box(FWD+0.3, 0.2, 0.1, at=(x,-0.08,z-0.05)) for (x,z) in EP+UPB]
+    + [box(FWD+0.3, 0.2, 0.1, at=(x,-0.08-kr,z-0.05)) for (x,z) in UPF]
+    + [box(0.14, 0.16, wh, at=(x,0.15,z+wh/2)) for (x,z) in ZP]
+    + [box(0.14, 0.16, wh, at=(x,0.15-kr,z+wh/2)) for (x,z) in ZPF]
+    + [move(_utsock,x,0,0) for x in UT]
+    + [move(_utslab,x,0,0) for x in UT]
+    + [move(_bsl,x,0,0) for x in BS]
+    + [gtuer(x,wd,z0,h) for (x,wd,z0,h) in TR])
+
+# glas: dunkel, in Blender ersetzen. Butzen/Waldglas nicht belegt [U]
+def glas(q) = union([move(_pane,x,y,z) for (x,y,z) in LI]
+    + [move(_ug,x,0,0) for x in UT] + [move(_ugs1,x,0,0) for x in UT] + [move(_ugs2,x,0,0) for x in UT])
+
+# holz: Tuerblaetter, Ladeluken, Fensterkreuze, Windenbalken, Utluchtsprossen
+def holz(q) = union([move(otool(wd-0.12,h-0.1,0.06,dar),x,0.36,z0) for (x,wd,z0,h) in TR]
+    + [box(0.2,1.3,0.22, at=(0,-0.55,HT+RHW-0.45)) for i in range(wb*(1-fw))]
+    + [move(_l1h,0,0,HT) for i in range(min(1,nl)*(1-fw))]
+    + [move(_l2h,0,0,HT) for i in range(max(0,min(1,nl-1))*(1-fw))]
+    + [move(_l3h,0,0,HT) for i in range(max(0,min(1,nl-2))*(1-fw))]
+    + [box(0.06,0.08,wh-0.1-RVV, at=(x,y-0.05,z+(wh-0.1-RVV)/2)) for (x,y,z) in LI]
+    + [box(ww-0.1,0.08,0.06, at=(x,y-0.05,z+0.62*(wh-0.1-RVV))) for (x,y,z) in LI]
+    + [box(0.06,0.1,2.2, at=(x,-0.78,2.7)) for x in UT]
+    + [box(1.2,0.1,0.06, at=(x,-0.78,3.2)) for x in UT])
+
+# blei: Bleiruten-Raster (Option bv=1), sehr duenne Stege, nur Andeutung [U]
+def blei(q) = union([move(_grid,x,y,z) for (x,y,z) in LI])
+
+# terra: Terrakotta-Medaillons (Schuetting-Typ [B], Farbe/Zahl [U]) und Wappen an den Beischlagwangen [B]
+def terra(q) = union([cyl(0.26,0.08,segs=16,axis="y", at=(-W/2 + W*((j % nb)+0.5)/nb,-0.02,h0+(j // nb)*hs-0.5)) for j in range(nb*N*tm)]
+    + [cyl(0.24,0.07,segs=16,axis="x", at=(x+1.56,-0.45,1.0)) for x in BS]
+    + [cyl(0.24,0.07,segs=16,axis="x", at=(x-1.56,-0.45,1.0)) for x in BS])
+
+# Fachwerk-Obergeschoss (VARIANTE, generisch [U]; datierte Beispiele Am Sande 30/52 sind nach 1590)
+def gefach(q) = union([_gfa, _gfg])
+  | cut(_wtf, at=[(x,0,z) for (x,z) in UPF])
+  | cut(_lf1, at=[(0,0,HT)])
+  | cut(_lf2, at=[(0,0,HT)])
+
+def fach(q) = union([box(0.14,0.14,hs, at=(-W/2+W*(j % (nb+1))/nb, -kr-0.03, h0+(j // (nb+1))*hs+hs/2)) for j in range((nb+1)*(N-1))]
+    + [box(W+0.1,0.16,0.18, at=(0,-kr-0.03,h0+f*hs+0.09)) for f in range(N-1)]
+    + [box(W+0.1,0.16,0.18, at=(0,-kr-0.03,h0+f*hs+hs-0.09)) for f in range(N-1)]
+    + [box(W,0.12,0.12, at=(0,-kr-0.02,h0+f*hs+sl-0.1)) for f in range(N-1)]
+    + [box(W,0.12,0.12, at=(0,-kr-0.02,h0+f*hs+sl+wh+0.1)) for f in range(N-1)]
+    + [box(0.1,0.12,0.95, at=(-W/2+W*(j % nb)/nb+0.42,-kr-0.02,h0+(j // nb)*hs+0.55), rot=(0,45,0)) for j in range(nb*(N-1))]
+    + [box(0.14,kr+0.1,0.34, at=(-W/2+W*j/nb,-kr/2+0.03,h0-0.17)) for j in range(nb+1)]
+    + [box(0.14,0.14,RHW*(1-2*abs(x)/W), at=(x,-kr-0.03,HT+RHW*(1-2*abs(x)/W)/2)) for x in [-W/4,0,W/4]]
+    + [box(W+0.1,0.16,0.18, at=(0,-kr-0.03,HT+0.09))]
+    + [box(sqrt((W/2)*(W/2)+RHW*RHW),0.14,0.16, at=(s*W/4,-kr-0.03,HT+RHW/2), rot=(0,s*atan(pitch)*180/pi,0)) for s in [-1,1]])
+
+# ---------------------------------------------------------------------------
+# Materialien. Rot/Braun der Ziegel nur Annahme (Kolorit der Quellen unzuverlaessig [U])
+# ---------------------------------------------------------------------------
+def ziegel(m, tone) = m | mat("ziegel_"+tone, color=(0.50+0.05*tone, 0.20+0.015*tone, 0.14), roughness=0.92)
+def schwarz(m) = m | mat("ziegel_schwarz_glasiert", color=(0.035,0.035,0.04), roughness=0.22)
+def dachmat(m) = m | mat("dachziegel", color=(0.30,0.14,0.10), roughness=0.85)
+def stein(m) = m | mat("sandstein", color=(0.66,0.60,0.48), roughness=0.9)
+def putzmat(m) = m | mat("putz_hell", color=(0.80,0.76,0.66), roughness=0.95)
+def glasmat(m) = m | mat("fensterglas", color=(0.10,0.14,0.15), metallic=0.0, roughness=0.12)
+def holzmat(m) = m | mat("holz_dunkel", color=(0.20,0.12,0.07), roughness=0.75)
+def bleimat(m) = m | mat("blei_grau", color=(0.22,0.23,0.25), metallic=0.6, roughness=0.5)
+def terramat(m) = m | mat("terrakotta_glasiert", color=(0.55,0.36,0.14), roughness=0.3)
+def fachmat(m) = m | mat("fachwerk_holz", color=(0.16,0.10,0.07), roughness=0.8)
+def gefachmat(m) = m | mat("gefach_ziegel_hell", color=(0.62,0.34,0.24), roughness=0.92)
+
+# Boden: festgetretener Sand/Erde (Am Sande unbefestigt [B]); Pflaster in Randstreifen nicht belegt [U]
+boden_sued = box(89.10, 47.00, 0.3, at=(42.55, -23.50, -0.15)) | mat("sand_festgetreten", color=(0.60,0.50,0.35), roughness=1.0) | group("sued/boden")
+# ===== Haus s01 (Typ G): Am Sande 2 (1548): schwarze Fassade, 4 Geschosse, 5 Staffeln, Spitzbogenluken; Masse geschaetzt =====
+# Kopf: Hausparameter
+h0 = 4.4
+hs = 2.7
+gt = 0.45
+pitch = 1.3
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 1
+nb = 3
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 3
+nl = 3
+uh = 1
+tm = 1
+wb = 1
+dar = 2
+W = 8.6
+D = 24.0
+N = 4
+ST = 5
+GX = []
+GX2 = []
+TR = [(-2.0,3.0,0,3.8),(2.6,1.2,0,2.6)]
+UT = []
+BS = []
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 12.5
+HB = 12.5
+RHW = 5.59
+SHS = 1.118
+NHH = 1.3
+FWD = 0.85
+LP = 0.99
+RVV = 0.1125
+EP = []
+UPB = [(-2.8667,5.25),(0.0,5.25),(2.8667,5.25),(-2.8667,7.95),(0.0,7.95),(2.8667,7.95),(-2.8667,10.65),(0.0,10.65),(2.8667,10.65)]
+UPF = []
+ZP = []
+ZPF = []
+LI = [(-2.8667,0.25,5.3),(0.0,0.25,5.3),(2.8667,0.25,5.3),(-2.8667,0.25,8.0),(0.0,0.25,8.0),(2.8667,0.25,8.0),(-2.8667,0.25,10.7),(0.0,0.25,10.7),(2.8667,0.25,10.7)]
+NP = [(2.94,12.65),(-2.94,12.65),(2.08,13.768),(-2.08,13.768),(1.22,14.886),(-1.22,14.886)]
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 3.95)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 3.95, 4.07)
+_utdach = loft([(4.07, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (4.97, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-4.05,0),(4.05,0),(0,5.14)], -24.4, -0.35) | rot(90,0,0) | move(0,0,12.5)
+_dfw = extrude2d([(-4.25,0.11000000000000001),(0,5.63),(4.25,0.11000000000000001),(4.25,0.37),(0,5.89),(-4.25,0.37)], -24.4, 0.85) | rot(90,0,0) | move(0,0,12.5)
+s01_wand = schwarz(wand(0)) | rot(0,0,180) | move(4.300,-17.000,0) | group("sued/s01")
+s01_dach = dachmat(dach(0)) | rot(0,0,180) | move(4.300,-17.000,0) | group("sued/s01")
+s01_gesims = stein(gesims(0)) | rot(0,0,180) | move(4.300,-17.000,0) | group("sued/s01")
+s01_putz = putzmat(putz(0)) | rot(0,0,180) | move(4.300,-17.000,0) | group("sued/s01")
+s01_glas = glasmat(glas(0)) | rot(0,0,180) | move(4.300,-17.000,0) | group("sued/s01")
+s01_holz = holzmat(holz(0)) | rot(0,0,180) | move(4.300,-17.000,0) | group("sued/s01")
+s01_terra = terramat(terra(0)) | rot(0,0,180) | move(4.300,-17.000,0) | group("sued/s01")
+# ===== Haus s02 (Typ B): Dielenhaus mit grossem Dielentor (Segmentbogen), Utlucht und Haustuer, 6 Staffeln [generisch] =====
+# Kopf: Hausparameter
+h0 = 4.6
+hs = 3.0
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 1
+nb = 3
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 2
+uh = 1
+tm = 0
+wb = 1
+dar = 1
+W = 9.2
+D = 24.0
+N = 3
+ST = 6
+GX = []
+GX2 = []
+TR = [(-2.9,3.0,0,3.7),(3.6,1.2,0,2.6)]
+UT = [0.9]
+BS = []
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 10.6
+HB = 10.6
+RHW = 6.21
+SHS = 1.035
+NHH = 1.3
+FWD = 0.85
+LP = 0.99
+RVV = 0.1125
+EP = []
+UPB = [(-3.0667,5.45),(0.0,5.45),(3.0667,5.45),(-3.0667,8.45),(0.0,8.45),(3.0667,8.45)]
+UPF = []
+ZP = []
+ZPF = []
+LI = [(-3.0667,0.25,5.5),(0.0,0.25,5.5),(3.0667,0.25,5.5),(-3.0667,0.25,8.5),(0.0,0.25,8.5),(3.0667,0.25,8.5)]
+NP = [(3.3333,10.75),(-3.3333,10.75),(2.5667,11.785),(-2.5667,11.785),(1.8,12.82),(-1.8,12.82),(1.0333,13.855),(-1.0333,13.855)]
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 4.15)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 4.15, 4.27)
+_utdach = loft([(4.27, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (5.17, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-4.35,0),(4.35,0),(0,5.76)], -24.4, -0.35) | rot(90,0,0) | move(0,0,10.6)
+_dfw = extrude2d([(-4.55,0.11000000000000001),(0,6.25),(4.55,0.11000000000000001),(4.55,0.37),(0,6.51),(-4.55,0.37)], -24.4, 0.85) | rot(90,0,0) | move(0,0,10.6)
+s02_wand = ziegel(wand(0), 2) | rot(0,0,180) | move(13.500,-17.000,0) | group("sued/s02")
+s02_dach = dachmat(dach(0)) | rot(0,0,180) | move(13.500,-17.000,0) | group("sued/s02")
+s02_gesims = stein(gesims(0)) | rot(0,0,180) | move(13.500,-17.000,0) | group("sued/s02")
+s02_putz = putzmat(putz(0)) | rot(0,0,180) | move(13.500,-17.000,0) | group("sued/s02")
+s02_glas = glasmat(glas(0)) | rot(0,0,180) | move(13.500,-17.000,0) | group("sued/s02")
+s02_holz = holzmat(holz(0)) | rot(0,0,180) | move(13.500,-17.000,0) | group("sued/s02")
+# ===== Haus s03 (Typ A): Dielenhaus, 7-teiliger Staffelgiebel, zwei Utluchten, Beischlag (Typ Am Sande 16/44/46) [generisch] =====
+# Kopf: Hausparameter
+h0 = 4.6
+hs = 3.0
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 1
+nb = 3
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 2
+uh = 1
+tm = 0
+wb = 1
+dar = 2
+W = 9.4
+D = 24.0
+N = 3
+ST = 6
+GX = []
+GX2 = []
+TR = [(0,1.6,0.85,2.9)]
+UT = [-3.2,3.2]
+BS = [0]
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 10.6
+HB = 10.6
+RHW = 6.345
+SHS = 1.0575
+NHH = 1.3
+FWD = 0.85
+LP = 0.99
+RVV = 0.1125
+EP = []
+UPB = [(-3.1333,5.45),(0.0,5.45),(3.1333,5.45),(-3.1333,8.45),(0.0,8.45),(3.1333,8.45)]
+UPF = []
+ZP = []
+ZPF = []
+LI = [(-3.1333,0.25,5.5),(0.0,0.25,5.5),(3.1333,0.25,5.5),(-3.1333,0.25,8.5),(0.0,0.25,8.5),(3.1333,0.25,8.5)]
+NP = [(3.4167,10.75),(-3.4167,10.75),(2.6333,11.8075),(-2.6333,11.8075),(1.85,12.865),(-1.85,12.865),(1.0667,13.9225),(-1.0667,13.9225)]
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 4.15)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 4.15, 4.27)
+_utdach = loft([(4.27, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (5.17, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-4.45,0),(4.45,0),(0,5.895)], -24.4, -0.35) | rot(90,0,0) | move(0,0,10.6)
+_dfw = extrude2d([(-4.65,0.11000000000000001),(0,6.385),(4.65,0.11000000000000001),(4.65,0.37),(0,6.645),(-4.65,0.37)], -24.4, 0.85) | rot(90,0,0) | move(0,0,10.6)
+s03_wand = ziegel(wand(0), 2) | rot(0,0,180) | move(23.100,-17.000,0) | group("sued/s03")
+s03_dach = dachmat(dach(0)) | rot(0,0,180) | move(23.100,-17.000,0) | group("sued/s03")
+s03_gesims = stein(gesims(0)) | rot(0,0,180) | move(23.100,-17.000,0) | group("sued/s03")
+s03_putz = putzmat(putz(0)) | rot(0,0,180) | move(23.100,-17.000,0) | group("sued/s03")
+s03_glas = glasmat(glas(0)) | rot(0,0,180) | move(23.100,-17.000,0) | group("sued/s03")
+s03_holz = holzmat(holz(0)) | rot(0,0,180) | move(23.100,-17.000,0) | group("sued/s03")
+s03_terra = terramat(terra(0)) | rot(0,0,180) | move(23.100,-17.000,0) | group("sued/s03")
+# ===== Haus s04 (Typ E): Dielenhaus mit Fachwerk-Obergeschossen auf Knaggen, GENERISCHE Variante [U] =====
+# Kopf: Hausparameter
+h0 = 4.6
+hs = 2.9
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 0
+nb = 2
+zw = 0
+bv = 0
+kr = 0.45
+fw = 1
+ag = 1
+nl = 2
+uh = 1
+tm = 0
+wb = 0
+dar = 2
+W = 7.6
+D = 18.0
+N = 3
+ST = 5
+GX = []
+GX2 = []
+TR = [(-1.7,2.6,0,3.5),(2.2,1.1,0,2.5)]
+UT = []
+BS = []
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 10.4
+HB = 4.6
+RHW = 5.13
+SHS = 1.026
+NHH = 1.3
+FWD = 0.85
+LP = 0.99
+RVV = 0.0
+EP = []
+UPB = []
+UPF = [(-1.9,5.45),(1.9,5.45),(-1.9,8.35),(1.9,8.35)]
+ZP = []
+ZPF = []
+LI = [(-1.9,-0.2,5.5),(1.9,-0.2,5.5),(-1.9,-0.2,8.4),(1.9,-0.2,8.4)]
+NP = []
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 4.15)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 4.15, 4.27)
+_utdach = loft([(4.27, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (5.17, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-3.55,0),(3.55,0),(0,4.68)], -18.4, -0.35) | rot(90,0,0) | move(0,0,10.4)
+_dfw = extrude2d([(-3.75,0.11000000000000001),(0,5.17),(3.75,0.11000000000000001),(3.75,0.37),(0,5.43),(-3.75,0.37)], -18.4, 0.85) | rot(90,0,0) | move(0,0,10.4)
+_wtf = otool(FWD,wh,0.4,ar) | move(0,0.3-kr,0)
+_gfa = box(W, D+kr, (N-1)*hs, at=(0,(D-kr)/2,h0+(N-1)*hs/2))
+_gfg = extrude2d([(-3.75,0),(3.75,0),(0,5.08)], 0.2, kr) | rot(90,0,0) | move(0,0,10.4)
+_lf1 = otool(0.95,1.4,0.4,ag) | move(0,0.3-kr,0.5)
+_lf2 = otool(0.7,1.0,0.4,ag) | move(0,0.3-kr,2.2)
+s04_wand = ziegel(wand(0), 3) | rot(0,0,180) | move(31.900,-17.000,0) | group("sued/s04")
+s04_dach = dachmat(dach(0)) | rot(0,0,180) | move(31.900,-17.000,0) | group("sued/s04")
+s04_gesims = stein(gesims(0)) | rot(0,0,180) | move(31.900,-17.000,0) | group("sued/s04")
+s04_glas = glasmat(glas(0)) | rot(0,0,180) | move(31.900,-17.000,0) | group("sued/s04")
+s04_holz = holzmat(holz(0)) | rot(0,0,180) | move(31.900,-17.000,0) | group("sued/s04")
+s04_gefach = gefachmat(gefach(0)) | rot(0,0,180) | move(31.900,-17.000,0) | group("sued/s04")
+s04_fach = fachmat(fach(0)) | rot(0,0,180) | move(31.900,-17.000,0) | group("sued/s04")
+# ===== Haus s05 (Typ C): Speicher-/Brauhaus mit Dielentor, Ladeluke im Lagergeschoss, Windenbalken (Typ Am Sande 22) [generisch] =====
+# Kopf: Hausparameter
+h0 = 4.9
+hs = 2.8
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 0
+nb = 4
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 2
+uh = 1
+tm = 0
+wb = 1
+dar = 2
+W = 9.8
+D = 26.0
+N = 3
+ST = 7
+GX = [-3.9,3.9]
+GX2 = []
+TR = [(0,3.4,0,3.9),(0,1.0,5.0,1.7)]
+UT = []
+BS = []
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 10.5
+HB = 10.5
+RHW = 6.615
+SHS = 0.945
+NHH = 1.3
+FWD = 0.85
+LP = 0.99
+RVV = 0.0
+EP = [(-3.9,1.2),(3.9,1.2)]
+UPB = [(-3.675,5.75),(-1.225,5.75),(1.225,5.75),(3.675,5.75),(-3.675,8.55),(-1.225,8.55),(1.225,8.55),(3.675,8.55)]
+UPF = []
+ZP = []
+ZPF = []
+LI = [(-3.9,0.25,1.25),(3.9,0.25,1.25),(-3.675,0.25,5.8),(-1.225,0.25,5.8),(1.225,0.25,5.8),(3.675,0.25,5.8),(-3.675,0.25,8.6),(-1.225,0.25,8.6),(1.225,0.25,8.6),(3.675,0.25,8.6)]
+NP = [(3.7,10.65),(-3.7,10.65),(3.0,11.595),(-3.0,11.595),(2.3,12.54),(-2.3,12.54),(1.6,13.485),(-1.6,13.485),(0.9,14.43),(-0.9,14.43)]
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 4.45)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 4.45, 4.57)
+_utdach = loft([(4.57, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (5.47, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-4.65,0),(4.65,0),(0,6.165)], -26.4, -0.35) | rot(90,0,0) | move(0,0,10.5)
+_dfw = extrude2d([(-4.85,0.11000000000000001),(0,6.655),(4.85,0.11000000000000001),(4.85,0.37),(0,6.915),(-4.85,0.37)], -26.4, 0.85) | rot(90,0,0) | move(0,0,10.5)
+s05_wand = ziegel(wand(0), 0) | rot(0,0,180) | move(40.900,-17.000,0) | group("sued/s05")
+s05_dach = dachmat(dach(0)) | rot(0,0,180) | move(40.900,-17.000,0) | group("sued/s05")
+s05_gesims = stein(gesims(0)) | rot(0,0,180) | move(40.900,-17.000,0) | group("sued/s05")
+s05_putz = putzmat(putz(0)) | rot(0,0,180) | move(40.900,-17.000,0) | group("sued/s05")
+s05_glas = glasmat(glas(0)) | rot(0,0,180) | move(40.900,-17.000,0) | group("sued/s05")
+s05_holz = holzmat(holz(0)) | rot(0,0,180) | move(40.900,-17.000,0) | group("sued/s05")
+# ===== Haus s06 (Typ I): Dielenhaus 5 Staffeln, Utlucht links, Dielentor rechts [generisch] =====
+# Kopf: Hausparameter
+h0 = 4.6
+hs = 3.0
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 1
+nb = 3
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 2
+uh = 1
+tm = 0
+wb = 1
+dar = 2
+W = 8.4
+D = 22.0
+N = 3
+ST = 6
+GX = []
+GX2 = []
+TR = [(1.9,3.0,0,3.7)]
+UT = [-2.4]
+BS = []
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 10.6
+HB = 10.6
+RHW = 5.67
+SHS = 0.945
+NHH = 1.3
+FWD = 0.85
+LP = 0.99
+RVV = 0.1125
+EP = []
+UPB = [(-2.8,5.45),(0.0,5.45),(2.8,5.45),(-2.8,8.45),(0.0,8.45),(2.8,8.45)]
+UPF = []
+ZP = []
+ZPF = []
+LI = [(-2.8,0.25,5.5),(0.0,0.25,5.5),(2.8,0.25,5.5),(-2.8,0.25,8.5),(0.0,0.25,8.5),(2.8,0.25,8.5)]
+NP = [(3.0,10.75),(-3.0,10.75),(2.3,11.695),(-2.3,11.695),(1.6,12.64),(-1.6,12.64),(0.9,13.585),(-0.9,13.585)]
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 4.15)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 4.15, 4.27)
+_utdach = loft([(4.27, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (5.17, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-3.95,0),(3.95,0),(0,5.22)], -22.4, -0.35) | rot(90,0,0) | move(0,0,10.6)
+_dfw = extrude2d([(-4.15,0.11000000000000001),(0,5.71),(4.15,0.11000000000000001),(4.15,0.37),(0,5.97),(-4.15,0.37)], -22.4, 0.85) | rot(90,0,0) | move(0,0,10.6)
+s06_wand = ziegel(wand(0), 1) | rot(0,0,180) | move(50.300,-17.000,0) | group("sued/s06")
+s06_dach = dachmat(dach(0)) | rot(0,0,180) | move(50.300,-17.000,0) | group("sued/s06")
+s06_gesims = stein(gesims(0)) | rot(0,0,180) | move(50.300,-17.000,0) | group("sued/s06")
+s06_putz = putzmat(putz(0)) | rot(0,0,180) | move(50.300,-17.000,0) | group("sued/s06")
+s06_glas = glasmat(glas(0)) | rot(0,0,180) | move(50.300,-17.000,0) | group("sued/s06")
+s06_holz = holzmat(holz(0)) | rot(0,0,180) | move(50.300,-17.000,0) | group("sued/s06")
+# ===== Haus s07 (Typ D): Kleines Handwerkerhaus, schmal, 2 Geschosse, 5 Staffeln [generisch] =====
+# Kopf: Hausparameter
+h0 = 4.0
+hs = 2.7
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 0
+nb = 2
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 1
+uh = 1
+tm = 0
+wb = 1
+dar = 2
+W = 5.0
+D = 16.0
+N = 2
+ST = 5
+GX = [-1.3]
+GX2 = []
+TR = [(1.3,1.1,0,2.5)]
+UT = []
+BS = []
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 6.7
+HB = 6.7
+RHW = 3.375
+SHS = 0.675
+NHH = 0.8475
+FWD = 0.85
+LP = 0.99
+RVV = 0.0
+EP = [(-1.3,1.2)]
+UPB = [(-1.25,4.85),(1.25,4.85)]
+UPF = []
+ZP = []
+ZPF = []
+LI = [(-1.3,0.25,1.25),(-1.25,0.25,4.9),(1.25,0.25,4.9)]
+NP = [(1.5,6.85),(-1.5,6.85),(1.0,7.525),(-1.0,7.525),(0.5,8.2),(-0.5,8.2)]
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 3.55)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 3.55, 3.67)
+_utdach = loft([(3.67, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (4.57, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-2.25,0),(2.25,0),(0,2.925)], -16.4, -0.35) | rot(90,0,0) | move(0,0,6.7)
+_dfw = extrude2d([(-2.45,0.11000000000000001),(0,3.415),(2.45,0.11000000000000001),(2.45,0.37),(0,3.675),(-2.45,0.37)], -16.4, 0.85) | rot(90,0,0) | move(0,0,6.7)
+s07_wand = ziegel(wand(0), 3) | rot(0,0,180) | move(57.300,-17.000,0) | group("sued/s07")
+s07_dach = dachmat(dach(0)) | rot(0,0,180) | move(57.300,-17.000,0) | group("sued/s07")
+s07_gesims = stein(gesims(0)) | rot(0,0,180) | move(57.300,-17.000,0) | group("sued/s07")
+s07_putz = putzmat(putz(0)) | rot(0,0,180) | move(57.300,-17.000,0) | group("sued/s07")
+s07_glas = glasmat(glas(0)) | rot(0,0,180) | move(57.300,-17.000,0) | group("sued/s07")
+s07_holz = holzmat(holz(0)) | rot(0,0,180) | move(57.300,-17.000,0) | group("sued/s07")
+# ===== Haus s08 (Typ J): Dielenhaus 7 Staffeln, Utlucht links, Haustuer mit Beischlag rechts [generisch] =====
+# Kopf: Hausparameter
+h0 = 4.6
+hs = 3.0
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 1
+nb = 3
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 2
+uh = 1
+tm = 0
+wb = 1
+dar = 2
+W = 8.4
+D = 22.0
+N = 3
+ST = 6
+GX = []
+GX2 = []
+TR = [(1.8,1.5,0.85,2.8)]
+UT = [-2.9]
+BS = [1.8]
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 10.6
+HB = 10.6
+RHW = 5.67
+SHS = 0.945
+NHH = 1.3
+FWD = 0.85
+LP = 0.99
+RVV = 0.1125
+EP = []
+UPB = [(-2.8,5.45),(0.0,5.45),(2.8,5.45),(-2.8,8.45),(0.0,8.45),(2.8,8.45)]
+UPF = []
+ZP = []
+ZPF = []
+LI = [(-2.8,0.25,5.5),(0.0,0.25,5.5),(2.8,0.25,5.5),(-2.8,0.25,8.5),(0.0,0.25,8.5),(2.8,0.25,8.5)]
+NP = [(3.0,10.75),(-3.0,10.75),(2.3,11.695),(-2.3,11.695),(1.6,12.64),(-1.6,12.64),(0.9,13.585),(-0.9,13.585)]
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 4.15)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 4.15, 4.27)
+_utdach = loft([(4.27, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (5.17, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-3.95,0),(3.95,0),(0,5.22)], -22.4, -0.35) | rot(90,0,0) | move(0,0,10.6)
+_dfw = extrude2d([(-4.15,0.11000000000000001),(0,5.71),(4.15,0.11000000000000001),(4.15,0.37),(0,5.97),(-4.15,0.37)], -22.4, 0.85) | rot(90,0,0) | move(0,0,10.6)
+s08_wand = ziegel(wand(0), 3) | rot(0,0,180) | move(64.300,-17.000,0) | group("sued/s08")
+s08_dach = dachmat(dach(0)) | rot(0,0,180) | move(64.300,-17.000,0) | group("sued/s08")
+s08_gesims = stein(gesims(0)) | rot(0,0,180) | move(64.300,-17.000,0) | group("sued/s08")
+s08_putz = putzmat(putz(0)) | rot(0,0,180) | move(64.300,-17.000,0) | group("sued/s08")
+s08_glas = glasmat(glas(0)) | rot(0,0,180) | move(64.300,-17.000,0) | group("sued/s08")
+s08_holz = holzmat(holz(0)) | rot(0,0,180) | move(64.300,-17.000,0) | group("sued/s08")
+s08_terra = terramat(terra(0)) | rot(0,0,180) | move(64.300,-17.000,0) | group("sued/s08")
+# ===== Haus s09 (Typ H): Haus mit Zwillingsfenstern und Spitzbogen, 5 Staffeln (Typ Am Sande 53, ohne Glasur) [generisch] =====
+# Kopf: Hausparameter
+h0 = 4.6
+hs = 3.0
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 1
+nb = 2
+zw = 1
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 2
+uh = 1
+tm = 0
+wb = 1
+dar = 2
+W = 7.4
+D = 20.0
+N = 3
+ST = 5
+GX = [-2.4,2.4]
+GX2 = [-2.4,2.4]
+TR = [(0,1.8,0,3.3)]
+UT = []
+BS = []
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 10.6
+HB = 10.6
+RHW = 4.995
+SHS = 0.999
+NHH = 1.3
+FWD = 1.84
+LP = 0.99
+RVV = 0.1125
+EP = [(-2.4,1.2),(2.4,1.2)]
+UPB = [(-1.85,5.45),(1.85,5.45),(-1.85,8.45),(1.85,8.45)]
+UPF = []
+ZP = [(-2.4,1.2),(2.4,1.2),(-1.85,5.45),(1.85,5.45),(-1.85,8.45),(1.85,8.45)]
+ZPF = []
+LI = [(-2.895,0.25,1.25),(1.905,0.25,1.25),(-1.905,0.25,1.25),(2.895,0.25,1.25),(-2.345,0.25,5.5),(-1.355,0.25,5.5),(1.355,0.25,5.5),(2.345,0.25,5.5),(-2.345,0.25,8.5),(-1.355,0.25,8.5),(1.355,0.25,8.5),(2.345,0.25,8.5)]
+NP = [(2.46,10.75),(-2.46,10.75),(1.72,11.749),(-1.72,11.749),(0.98,12.748),(-0.98,12.748)]
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 4.15)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 4.15, 4.27)
+_utdach = loft([(4.27, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (5.17, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-3.45,0),(3.45,0),(0,4.545)], -20.4, -0.35) | rot(90,0,0) | move(0,0,10.6)
+_dfw = extrude2d([(-3.65,0.11000000000000001),(0,5.035),(3.65,0.11000000000000001),(3.65,0.37),(0,5.295),(-3.65,0.37)], -20.4, 0.85) | rot(90,0,0) | move(0,0,10.6)
+s09_wand = ziegel(wand(0), 2) | rot(0,0,180) | move(72.500,-17.000,0) | group("sued/s09")
+s09_dach = dachmat(dach(0)) | rot(0,0,180) | move(72.500,-17.000,0) | group("sued/s09")
+s09_gesims = stein(gesims(0)) | rot(0,0,180) | move(72.500,-17.000,0) | group("sued/s09")
+s09_putz = putzmat(putz(0)) | rot(0,0,180) | move(72.500,-17.000,0) | group("sued/s09")
+s09_glas = glasmat(glas(0)) | rot(0,0,180) | move(72.500,-17.000,0) | group("sued/s09")
+s09_holz = holzmat(holz(0)) | rot(0,0,180) | move(72.500,-17.000,0) | group("sued/s09")
+# ===== Haus s10 (Typ A): Dielenhaus, 7-teiliger Staffelgiebel, zwei Utluchten, Beischlag (Typ Am Sande 16/44/46) [generisch] =====
+# Kopf: Hausparameter
+h0 = 4.4
+hs = 3.0
+gt = 0.45
+pitch = 1.35
+ww = 0.85
+wh = 1.35
+sl = 0.85
+ar = 1
+nb = 3
+zw = 0
+bv = 0
+kr = 0.45
+fw = 0
+ag = 1
+nl = 1
+uh = 1
+tm = 0
+wb = 1
+dar = 2
+W = 8.6
+D = 22.0
+N = 3
+ST = 5
+GX = []
+GX2 = []
+TR = [(0,1.6,0.85,2.9)]
+UT = [-3.2,3.2]
+BS = [0]
+# Kopf: abgeleitete Werte (in Python vorgerechnet, spart Sculta-Komprehensionsschritte)
+HT = 10.4
+HB = 10.4
+RHW = 5.805
+SHS = 1.161
+NHH = 1.3
+FWD = 0.85
+LP = 0.99
+RVV = 0.1125
+EP = []
+UPB = [(-2.8667,5.25),(0.0,5.25),(2.8667,5.25),(-2.8667,8.25),(0.0,8.25),(2.8667,8.25)]
+UPF = []
+ZP = []
+ZPF = []
+LI = [(-2.8667,0.25,5.3),(0.0,0.25,5.3),(2.8667,0.25,5.3),(-2.8667,0.25,8.3),(0.0,0.25,8.3),(2.8667,0.25,8.3)]
+NP = [(2.94,10.55),(-2.94,10.55),(2.08,11.711),(-2.08,11.711),(1.22,12.872),(-1.22,12.872)]
+# Kopf: Werkzeuge
+_wt = otool(FWD,wh,0.4,ar) | move(0,0.3,0)
+_pane = otool(ww-0.1,wh-0.1,0.03,ar)
+_nich = otool(0.5,NHH,0.3,2) | move(0,0.12,0)
+_nichp = otool(0.46,NHH-0.04,0.07,2) | move(0,0.13,0)
+_l1 = otool(0.95,1.4,0.4,ag) | move(0,0.3,0.45)
+_l2 = otool(0.8,1.1,0.4,ag) | move(0,0.3,2.15)
+_l3 = otool(0.65,0.8,0.4,ag) | move(0,0.3,3.85)
+_l1h = otool(0.85,1.3,0.06,ag) | move(0,0.3,0.5)
+_l2h = otool(0.7,1.0,0.06,ag) | move(0,0.3,2.2)
+_l3h = otool(0.55,0.7,0.06,ag) | move(0,0.3,3.9)
+_utk = extrude2d([(-1.3,0.05),(1.3,0.05),(0.85,-0.85),(-0.85,-0.85)], 0.9, 3.95)
+_utsock = extrude2d([(-1.34,0.05),(1.34,0.05),(0.89,-0.89),(-0.89,-0.89)], 0, 0.9)
+_utslab = extrude2d([(-1.38,0.08),(1.38,0.08),(0.92,-0.92),(-0.92,-0.92)], 3.95, 4.07)
+_utdach = loft([(4.07, [(-1.4,0.1),(1.4,0.1),(0.95,-0.95),(-0.95,-0.95)]), (4.97, [(-0.45,-0.28),(0.45,-0.28),(0.3,-0.55),(-0.3,-0.55)])])
+_dsolid = extrude2d([(-4.05,0),(4.05,0),(0,5.355)], -22.4, -0.35) | rot(90,0,0) | move(0,0,10.4)
+_dfw = extrude2d([(-4.25,0.11000000000000001),(0,5.845),(4.25,0.11000000000000001),(4.25,0.37),(0,6.105),(-4.25,0.37)], -22.4, 0.85) | rot(90,0,0) | move(0,0,10.4)
+s10_wand = ziegel(wand(0), 1) | rot(0,0,180) | move(80.800,-17.000,0) | group("sued/s10")
+s10_dach = dachmat(dach(0)) | rot(0,0,180) | move(80.800,-17.000,0) | group("sued/s10")
+s10_gesims = stein(gesims(0)) | rot(0,0,180) | move(80.800,-17.000,0) | group("sued/s10")
+s10_putz = putzmat(putz(0)) | rot(0,0,180) | move(80.800,-17.000,0) | group("sued/s10")
+s10_glas = glasmat(glas(0)) | rot(0,0,180) | move(80.800,-17.000,0) | group("sued/s10")
+s10_holz = holzmat(holz(0)) | rot(0,0,180) | move(80.800,-17.000,0) | group("sued/s10")
+s10_terra = terramat(terra(0)) | rot(0,0,180) | move(80.800,-17.000,0) | group("sued/s10")

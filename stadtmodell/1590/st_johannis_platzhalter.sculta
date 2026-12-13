@@ -1,0 +1,24 @@
+# St. Johannis, Lueneburg - PLATZHALTER (nur Volumen). Westturm zeigt zum Platz Am Sande.
+# Ursprung: Westfront des Turms bei x=0, Kirchenachse entlang +x (Osten), Mitte y=0, Boden z=0.
+# BELEGT [B]: fuenfschiffige gotische Hallenkirche, Backstein; Westturm 1406-08, heute 108,7 m hoch,
+#   hoher schlanker Spitzhelm mit Wetterfahne; polygonaler Chor; Strebepfeiler (03-am-sande, Wikipedia).
+# GESCHAETZT [S]: alle uebrigen Masse (Laenge ~70 m, Breite ~34 m, Traufe ~19 m, Firsthoehe ~31 m,
+#   Turmgrundriss 12 m, Schaft bis 52 m). Gesamthoehe 108,7 m ist [B] fuer heute, fuer 1590/1800 [U].
+#   Schiefstand (2,2 m Ueberhang) bewusst NICHT modelliert [U].
+tw = 12.0
+tower_shaft = loft([(0,[(-6,-6),(6,-6),(6,6),(-6,6)]),(52,[(-5.2,-5.2),(5.2,-5.2),(5.2,5.2),(-5.2,5.2)])]) | move(6,0,0)
+tower_helm = cone(5.4, 0.15, 54.5, segs=8) | rot(0,0,22.5) | move(6,0,52+54.5/2)
+tower_vane = cone(0.3, 0.05, 2.2, segs=6, at=(6,0,106.5+1.1))
+nave = box(58, 30, 19, at=(12+29, 0, 9.5))
+roof = extrude2d([(-15,0),(15,0),(0,12)], 12, 70) | rot(90,0,0) | rot(0,0,90) | move(0,0,19)
+chor = extrude2d([(70,-9),(76,-5),(78,0),(76,5),(70,9)], 0, 17)
+chorroof = cone(10.5, 0.5, 11, segs=7, at=(70,0,17+5.5))
+buttress = union([box(1.4,2.2,15, at=(16+i*8, 16.1, 7.5)) for i in range(7)] + [box(1.4,2.2,15, at=(16+i*8, -16.1, 7.5)) for i in range(7)])
+tower_shaft = tower_shaft | mat("johannis_backstein", color=(0.50,0.20,0.14), roughness=0.92)
+nave = nave | mat("johannis_backstein", color=(0.50,0.20,0.14), roughness=0.92)
+chor = chor | mat("johannis_backstein", color=(0.50,0.20,0.14), roughness=0.92)
+buttress = buttress | mat("johannis_backstein", color=(0.50,0.20,0.14), roughness=0.92)
+roof = roof | mat("dachziegel", color=(0.30,0.14,0.10), roughness=0.85)
+chorroof = chorroof | mat("dachziegel", color=(0.30,0.14,0.10), roughness=0.85)
+tower_helm = tower_helm | mat("helm_kupfer_platzhalter", color=(0.25,0.38,0.33), roughness=0.6)
+tower_vane = cone(0.3, 0.05, 2.2, segs=6, at=(6,0,106.5+1.1))
