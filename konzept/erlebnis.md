@@ -7,7 +7,7 @@ Stand 13.12.2026 (Regie, nach Vorgabe der Auftraggeberin). Ziel: keine einzelne 
 | Teil | Ort | Was passiert | Dauer [S] |
 |---|---|---|---|
 | A Ankommen | echter Raum im Utopia | Begrüßung, kurze Einführung zu Lüneburg, Salz und Utopia. Die **Erzählfigur aus 2035** meldet sich zuerst als Videobotschaft auf einem Bildschirm oder einer Wand ("Ich komme aus dem Jahr 2035 und arbeite hier, in diesem Haus"). | 5–8 min |
-| B Übergang | echter Raum → VR | Brille auf. Zuerst sieht man den **echten Raum** (Passthrough oder 3D-Scan desselben Raums), dann verwandelt er sich: Die Wände werden zum **Klassenzimmer von 1890** in genau diesem Haus (hellgraue Leimfarbe, braune Türen, belegt im Untersuchungsbericht 2022). | 1–2 min |
+| B Übergang | echter Raum → VR | Brille auf. Zuerst sieht man den **echten Raum** (Passthrough oder 3D-Scan desselben Raums), dann verwandelt er sich: Die Wände werden zum **Klassenzimmer von 1890** in genau diesem Haus (hellgraue Leimfarbe, braune Türen, belegt im Untersuchungsbericht 2022). Bewusst kurz, man geht gleich hinaus. Raum: das ehemalige Klassenzimmer, heute vermutlich der leise oder laute Coworking-Raum. | ca. 40 s |
 | C Fahrt 1890 | VR | Aus der Schultür in die Kutsche, Kutscher Hinnerk erzählt die Runde (Drehbuch 01). | ca. 9 min |
 | D Sprung nach 2035 | VR | Zurück am Haus. Die Tür öffnet sich ins **Utopia 2035**: Menschen gründen, brainstormen, bauen Prototypen, Startups an Tischen und Wänden voller Ideen. Hier trifft man die **Erzählfigur aus 2035 persönlich**. Sie nimmt einen mit in den autonomen Bus. | 2–3 min |
 | E Fahrt 2035 | VR | Dieselbe Runde im Bus, die Erzählfigur sitzt mit im Bus und erzählt (Drehbuch 02). Am Sande wird das Zukunftsbild lebendig. | ca. 9 min |
