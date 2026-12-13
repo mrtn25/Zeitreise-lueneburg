@@ -1,9 +1,9 @@
 # Zeitreise Lüneburg
 
-VR-Kutschfahrt durch Lüneburg – einmal **1891** (historisch) und einmal **2035** (Utopia Lüneburg).
-Gleiche Route, zwei Zeiten.
+VR-Kutschfahrt durch Lüneburg – einmal **um 1590** (Spätblüte der Salz- und Hansestadt) und einmal **2035** (Utopia Lüneburg).
+Gleiche Route, zwei Zeiten, beide Male **an einem normalen Sonntag**.
 
-- **Route (Entwurf):** Bahnhof → Am Sande → Rathaus/Markt → Saline → Wasserviertel/Stintmarkt → Alter Kran
+- **Route (Entwurf):** Stadttor (Altenbrücker oder Bardowicker Tor) → Hafen mit Kran und Kaufhaus → Am Sande mit St. Johannis → Markt/Rathaus → Saline (Ziel)
 - **Version 1:** vorgerendertes 360°-Video (MP4, equirectangular, stereo), läuft auf jeder VR-Brille und auf dem Handy
 - **Später:** Echtzeit-Version (glTF/GLB + OpenXR/WebXR)
 
