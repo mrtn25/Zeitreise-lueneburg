@@ -111,3 +111,18 @@ Torbild für die Modellierung ist für die Route **nicht nötig** (kein Tor als 
 17. Websuche-Auszug (Leuphana Startwoche-Blog, Katzenstraße "Twyte"; nicht geöffnet): https://www.leuphana.de/college/studienstart/startwoche/archiv/startwoche-2023/blog.html
 18. Wikipedia de, Salzstraße (Lüneburg): https://de.wikipedia.org/wiki/Salzstra%C3%9Fe_(L%C3%BCneburg)
 19. research/1590/faktencheck.md (Lagebeziehungen Kran/Kaufhaus/Stintmarkt, Koordinaten, Salzmuseum-Abstand).
+
+## Nachtrag 13.12.2026 (Regie): Baujahr Katzenstraße 1a
+
+- Das Utopia (Katzenstraße 1A, eröffnet 17.03.2023) liegt im **ehemaligen städtischen Jugendzentrum** ("Haus der Jugend"), direkt neben dem Kulturzentrum Mosaique [B 18]. Die Eigentümerin kaufte zuerst Teile des alten Musikschulkomplexes, später das Jugendzentrum dazu [B 18].
+- Das Jugendzentrum war ab 1975 im Keller des "Uhrentrakts" der Musikschule (Neue Sülze). **1981** wurden die Räume umgebaut und erweitert, das Jugendzentrum zog in den Teil an der Katzenstraße ("Katzen-Trakt") [B 19, nur Suchauszug]. Geschlossen 2014/15.
+- Der Komplex "Alte Musikschule" (An der Münze 7 / Katzenstraße): Kernbau ab etwa **1447** (dendro), zwei Flügel **ab 1594**, Ostflügel mit Bauinschrift **1597**, einer davon **entlang der Katzenstraße**; barocker Hofanbau "Renovatum **1754**"; ab **1856** städtische Bürgerschule, ab **1891** Volksschule, **1967–2012** Musikschule [B 20, 21].
+- Die **Feuerwache** Katzenstraße 1 (heute Mosaique) ist von **1888** [B 8, 22].
+- **Baujahr des Utopia-Gebäudes selbst: nicht gefunden.** 1887 ist nicht belegt; am nächsten liegt die Feuerwache von 1888. Ob das Utopia im Flügel von 1594–97 an der Katzenstraße liegt (dann stand es 1835 schon) oder in einem späteren Schul- oder Feuerwachenbau, ist offen [U]. Klären: Denkmalpflege der Hansestadt Lüneburg oder Utopia-Team fragen.
+- **Für 1835:** Der Kernbau und die Flügel von 1594–97 standen, die Schule noch nicht (erst 1856), die Feuerwache noch nicht (1888).
+
+18. Lüneburg Aktuell, "Ein konkretes Utopia" (März 2023): https://www.lueneburgaktuell.de/artikel/ein-konkretes-utopia/
+19. Ratsinfo Lüneburg, Vorlage VO/4510/12 "Konzept für ein Jugendzentrum in der Stadtmitte" (nur Suchauszug, Host gesperrt): https://ratsinfo.stadt.lueneburg.de/bi/vo020.asp?VOLFDNR=4447
+20. Deutsche Stiftung Denkmalschutz, "DSD fördert An der Münze in Lüneburg": https://www.denkmalschutz.de/presse/archiv/artikel/dsd-foerdert-an-der-muenze-in-lueneburg.html
+21. Thorsten Scherz, "Alte Musikschule" (zitiert Landeszeitung 04.02.2020 und die städtische Denkmalpflege): https://www.thorstenscherz.de/alte-musikschule/
+22. Meyer Steffens Architekten, "Alte Musikschule" (ehemalige Schule und Feuerwache, Mosaique in der Feuerwache): https://meyersteffens.de/projekte/denkmalschutz_sanierung/210/alte_musikschule/
