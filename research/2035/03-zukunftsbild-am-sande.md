@@ -13,6 +13,7 @@ Vorlage: `assets/referenz/zukunft/am-sande_2045_reinventing-society_render-visio
 | Café-Schirme links | mehr Außengastronomie auf beiden Seiten, Liegestühle |
 | kahle Backsteinfassaden | Blumen und Kletterpflanzen an den Fassaden, Gewächshaus auf einem Dach rechts |
 | — | offener Wasserlauf mit kleinen Brücken rechts, Kind springt darüber |
+| — | Lüneburger Flagge auf dem Dach links |
 | — | Solarziegel auf dem Dach links, Riesenrad mit Solarflächen hinter dem Platz |
 | — | Luftschiff ("Clipper") am Himmel |
 | — | Einhorn-Wandbild an der Giebelwand links, Skulptur in der Platzmitte |
@@ -20,6 +21,7 @@ Vorlage: `assets/referenz/zukunft/am-sande_2045_reinventing-society_render-visio
 
 ## Was sich in der 360°-Szene bewegt
 
+- **Flagge:** Die Lüneburger Flagge auf dem Dach links weht im Wind.
 - **Himmel:** Luftschiff zieht langsam von links nach rechts, Wolken treiben, Vogelschwarm.
 - **Riesenrad:** dreht sich langsam, Solarflächen glitzern.
 - **Wasserlauf:** Wasser fließt, Kind springt über die Rinne, Spritzer.
@@ -37,6 +39,5 @@ Vorlage: `assets/referenz/zukunft/am-sande_2045_reinventing-society_render-visio
 ## Offen
 
 - Das Bild heißt **"Lüneburg 2045"**, die Fahrt ist bisher als 2035 geplant. Entscheidung offen.
-- Auf dem Dach links weht eine **serbische Flagge**. Vermutlich ein Versehen im Bild; in der VR-Szene ersetzen (z. B. Lüneburger Stadtflagge) oder weglassen.
 - Kommerzielle Nutzung nur mit Erlaubnis der Urheber (siehe Lizenz).
 - Die Route fährt bisher von St. Johannis aus nach Westen über Am Sande, also mit dem Rücken zu diesem Blick. Für die Szene müsste die Kutsche von Westen nach Osten über den Platz fahren.
