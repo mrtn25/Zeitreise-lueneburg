@@ -34,13 +34,12 @@ Grundregel: **Opus** für Planung und Aufsicht, **Sonnet** für Schreiben, Reche
 
 ## Phasen
 
-1. **Grundlagen** (erledigt): Recherche 1891 (Archiv), Recherche 2035, Sculta-Test, Jahreswahl
-1b. **Recherche 1590** (erledigt, Faktencheck: bedingt freigegeben)
-1c. **Umstellung auf 1890, Markttag** (läuft): Recherche 1890, danach Faktencheck
-2. **Inhalt:** Drehbuch und Figuren 1890, Bausteine für den Prototyp Am Sande
-3. **Prototyp:** eine Minute Fahrt über den Markt Am Sande 1890 als 360°-Video
-4. **Ausbau:** restliche Stationen, dann die Fahrt 2035
-5. **Feinschliff:** Ton, Erzähler, Test auf der Brille
+1. **Grundlagen** (erledigt): Referenzen, Recherche 1890 (Stadt, Bauten, Menschen) mit Faktencheck (bedingt freigegeben), Recherche 2035 inkl. normativer Zukunft, Startgebäude geklärt (Schulbau 1877/78), Routenkarte, Sculta-Test, Bus 2035 als Rohmodell. Archiv: 1590, 1802, 1835.
+2. **Inhalt** (läuft): Drehbuch Version 2 (erledigt: Ablauf A bis G, Fahrt 1890, Fahrt 2035 mit Jule, Drehliste). Offen: Faktencheck über das Drehbuch, Besetzungs- und Kostümbögen, Musik und Ton 1890/2035, Faltblatt mit "real, geplant, erfunden", Drehbuch Version 3.
+3. **Machbarkeitsprobe** (als Nächstes): eine Minute Am Sande in beiden Zeiten als 360°-Video auf der Brille. Heutige 360°-Aufnahme Am Sande, Scan weniger Fassaden, Greenscreen-Test mit ein bis zwei Darstellern, Zusammenbau in Blender. Ziel: zeigen, dass der gefilmte Weg realistisch aussieht, und Aufwand schätzen.
+4. **Vorbereitung der Produktion:** Partner und Rechte (Utopia, Reinventing Society/Render Vision für das Zukunftsbild, Stadtarchiv und Museum für Fotos um 1890), Finanzierung und Förderung, Drehgenehmigungen, Besetzung, Kutsche und Pferde, Technikwahl (Brille, Player mit Passthrough).
+5. **Produktion:** Drehs nach drehbuch/05-drehliste.md, Scans der Route und des Raums, 3D-Rückbau 1890, VFX 2035, Ton.
+6. **Zusammenbau und Test vor Ort:** Schnitt, 360°-Stereo-Render, räumlicher Ton, Probeläufe im Utopia mit Testgruppen, Feinschliff.
 
 ## Regeln für alle Agents
 
