@@ -628,18 +628,26 @@ def style_volute(c, f, cl):
     w2 = max(1.7, 0.34 * W)                            # Breite der zweiten Stufe
     z2 = ge + 0.72 * H
     rc = w2 / 2
-    xa, xb = umax - i1, mu + w2 / 2
-    right = [(umax, ge)]
-    for k in range(1, 7):                              # Kehle am Fuß (sitzt hinter der Schnecke)
-        a_ = math.pi / 2 * k / 6
-        right.append((umax - i1 * math.sin(a_), ge + 1.0 * (1 - math.cos(a_))))
-    right.append((xa, z1))
-    for k in range(1, 9):                              # Schulter zur zweiten Stufe
-        a_ = math.pi / 2 * k / 8
-        right.append((xb + (xa - xb) * math.cos(a_), z1 + 0.25 + 1.1 * math.sin(a_)))
-    right.append((xb, z2))
-    crown = [(mu + rc * math.cos(math.pi * k / 12), z2 + rc * math.sin(math.pi * k / 12)) for k in range(1, 12)]
-    left = [(2 * mu - u, z) for u, z in right]
+    # obere Stufe und Bekrönung über dem echten First (LoD2-Dächer sind oft nicht mittig), sonst schaut
+    # neben der schmalen zweiten Stufe die Dachkante vorbei
+    mg = min(max(cl.get("apex_u", mu), umin + i1 + w2 / 2 + 0.6), umax - i1 - w2 / 2 - 0.6)
+    xa, xa_l = umax - i1, umin + i1
+
+    def side(edge, sgn, xb_):
+        pts = [(edge, ge)]
+        for k in range(1, 7):                          # Kehle am Fuß (sitzt hinter der Schnecke)
+            a_ = math.pi / 2 * k / 6
+            pts.append((edge + sgn * i1 * math.sin(a_), ge + 1.0 * (1 - math.cos(a_))))
+        xa_ = edge + sgn * i1
+        pts.append((xa_, z1))
+        for k in range(1, 9):                          # Schulter zur zweiten Stufe
+            a_ = math.pi / 2 * k / 8
+            pts.append((xb_ + (xa_ - xb_) * math.cos(a_), z1 + 0.25 + 1.1 * math.sin(a_)))
+        pts.append((xb_, z2))
+        return pts
+    right = side(umax, -1, mg + w2 / 2)
+    left = side(umin, 1, mg - w2 / 2)
+    crown = [(mg + rc * math.cos(math.pi * k / 12), z2 + rc * math.sin(math.pi * k / 12)) for k in range(1, 12)]
     outline = [(umin, zb), (umax, zb)] + right + crown + left[::-1]
     n_ax = c.n_ax or max(2, round(W / 1.8))
     axs = axes(umin, umax, n_ax)
@@ -660,12 +668,12 @@ def style_volute(c, f, cl):
         for k in range(n1):
             u = mu + (k - (n1 - 1) / 2) * sp
             holes.append(window(c, "rect", u - 0.42, ge + 0.5, 0.84, wh1, wall="plaster", fasche=0.11))
-    cornice(c, "trim", 2 * mu - xa, xa, z1 - 0.05, 0.45)
+    cornice(c, "trim", xa_l, xa, z1 - 0.05, 0.45)
     # zweite Stufe: ein Rundbogenfenster
     wh2 = min(1.5, z2 - z1 - 0.95)
     if wh2 > 0.8 and w2 > 1.3:
-        holes.append(window(c, "round", mu - 0.38, z1 + 0.55, 0.76, wh2, 0.38, wall="plaster", fasche=0.1))
-    cornice(c, "trim", mu - rc, mu + rc, z2 - 0.05, 0.35)
+        holes.append(window(c, "round", mg - 0.38, z1 + 0.55, 0.76, wh2, 0.38, wall="plaster", fasche=0.1))
+    cornice(c, "trim", mg - rc, mg + rc, z2 - 0.05, 0.35)
     c.poly_with_holes("plaster", outline, holes)
     c.outward_sides("plaster", outline, 0.0, -0.4, edges=lambda p, q: min(p[1], q[1]) > ge - 0.3)
     # Abdeckprofil entlang der Kontur
@@ -675,7 +683,7 @@ def style_volute(c, f, cl):
     # Ecklisenen am Haus und an der ersten Giebelstufe
     for u0, u1 in ((umin, umin + 0.32), (umax - 0.32, umax)):
         c.box("trim", u0, u1, zb + 0.5, ge - 0.12, -0.01, 0.06)
-    for u0, u1 in ((2 * mu - xa, 2 * mu - xa + 0.26), (xa - 0.26, xa)):
+    for u0, u1 in ((xa_l, xa_l + 0.26), (xa - 0.26, xa)):
         c.box("trim", u0, u1, ge + 0.9, z1 - 0.05, -0.01, 0.06)
     # Schnecken an den Fußecken: Scheibe, Ring, Auge
     for sgn in (1, -1):
@@ -685,14 +693,14 @@ def style_volute(c, f, cl):
             c.poly_with_holes("trim", ring, [], d=dd)
             c.outward_sides("trim", ring, dd - 0.06, dd)
         # kleine Schnecken an den Schultern
-        su, sz = mu + sgn * (xa - mu - 0.1), z1 + 0.3
+        su, sz = (xa - 0.1 if sgn > 0 else xa_l + 0.1), z1 + 0.3
         ring = [(su + 0.2 * math.cos(2 * math.pi * k / 14), sz + 0.2 * math.sin(2 * math.pi * k / 14)) for k in range(14)]
         c.poly_with_holes("trim", ring, [], d=0.12)
         c.outward_sides("trim", ring, 0.0, 0.12)
     # Bekrönung: kleine Deckplatte
     top = z2 + rc
-    c.box("trim", mu - 0.35, mu + 0.35, top, top + 0.18, -0.3, 0.12)
-    c.box("trim", mu - 0.2, mu + 0.2, top + 0.18, top + 0.32, -0.2, 0.08)
+    c.box("trim", mg - 0.35, mg + 0.35, top, top + 0.18, -0.3, 0.12)
+    c.box("trim", mg - 0.2, mg + 0.2, top + 0.18, top + 0.32, -0.2, 0.08)
     return outline
 
 def style_schweif(c, f, cl):
@@ -1243,7 +1251,7 @@ HAUS = {
     6: dict(stil="staffel", n=7), 7: dict(stil="staffel", n=7),
     8: dict(stil="staffel", n=5, sign="Gastwirthschaft"),
     9: dict(stil="staffel", n=5, rich=True, sign="Hotel Wellenkamp", gf="wohn", wallsign=True),
-    10: dict(stil="staffel", n=5, geschlaemmt=True),
+    10: dict(stil="staffel", n=5, geschlaemmt=True, niche="white"),
     11: dict(stil="volute"),
     12: dict(stil="volute"),
     13: dict(stil="putz", sign="Colonialwaaren"),
@@ -1378,6 +1386,21 @@ def build(data, coll, mats, path, skip_ids=(), seed=1890, max_dist=55.0):
             tint = lin(cfg["farbe"])
         if cfg.get("geschlaemmt"):
             tint = lin((0.86, 0.8, 0.7))
+        # Fassade auf die vorderste Flucht des Hauses setzen: LoD2 zerlegt Fronten in Streifen mit kleinen
+        # Versätzen; läge die neue Fassade in der hinteren Ebene, ragten Seitenwand und Dachkante davor heraus
+        ux_, uy_ = f["u"]
+        u_all = [q[0] * ux_ + q[1] * uy_ for p in f["polys"] for q in p]
+        front = f["off"]
+        for k, p in b["s"]:
+            if k != "wall" or len(p) < 3:
+                continue
+            offs = [q[0] * f["n"][0] + q[1] * f["n"][1] for q in p]
+            us = [q[0] * ux_ + q[1] * uy_ for q in p]
+            if (max(offs) - min(offs) < 0.15 and f["off"] < sum(offs) / len(offs) < f["off"] + 1.0
+                    and min(us) > min(u_all) - 0.3 and max(us) < max(u_all) + 0.3):
+                front = max(front, sum(offs) / len(offs))
+        if front > f["off"] + 0.05:
+            f = dict(f, off=front)
         c = Ctx(K, Fr(f), rng, tint, rng.random())
         c.frame_col = rng.choice(RAHMEN)
         c.door_col = rng.choice(TUEREN)
@@ -1434,6 +1457,36 @@ def build(data, coll, mats, path, skip_ids=(), seed=1890, max_dist=55.0):
                     p[i] = [q[0] - f["n"][0] * 0.08, q[1] - f["n"][1] * 0.08, q[2]]
                 continue
             replaced.add(id(p))
+        # Wandstreifen desselben Hauses in leicht versetzter Ebene (LoD2 zerlegt Fronten oft in Streifen):
+        # liegen sie parallel, höchstens 1.5 m vor oder hinter der Fassade und innerhalb ihrer Breite und
+        # Höhe, deckt die neue Fassade sie ab. Sonst stünde roher Backstein vor oder neben dem Giebel.
+        u_lo = min(q[0] * tx + q[1] * ty for p in f["polys"] for q in p)
+        u_hi = max(q[0] * tx + q[1] * ty for p in f["polys"] for q in p)
+        z_hi = max(q[2] for p in f["polys"] for q in p)
+        own = {id(p) for p in f["polys"]}
+        for k, p in b["s"]:
+            if k not in ("wall", "roof") or id(p) in own or len(p) < 3:
+                continue
+            offs = [q[0] * f["n"][0] + q[1] * f["n"][1] for q in p]
+            us = [q[0] * tx + q[1] * ty for q in p]
+            # vorspringende Bauteile (Erker, Zwerchhaus samt Dach) ganz vor der Fassadenebene: weg
+            if (min(offs) > f["off"] - 0.05 and max(offs) < f["off"] + 2.0 and max(offs) > f["off"] + 0.1
+                    and min(us) > u_lo - 0.3 and max(us) < u_hi + 0.3 and max(q[2] for q in p) < z_hi + 0.5):
+                replaced.add(id(p))
+                continue
+            if k != "wall":
+                continue
+            ex, ey = p[1][0] - p[0][0], p[1][1] - p[0][1]
+            if math.hypot(ex, ey) < 1e-3:
+                ex, ey = p[2][0] - p[1][0], p[2][1] - p[1][1]
+            L_ = math.hypot(ex, ey)
+            if L_ < 1e-3 or abs(ex / L_ * tx + ey / L_ * ty) < 0.95:
+                continue
+            off_p = sum(q[0] * f["n"][0] + q[1] * f["n"][1] for q in p) / len(p)
+            us = [q[0] * tx + q[1] * ty for q in p]
+            if (abs(off_p - f["off"]) < 1.5 and min(us) > u_lo - 0.3 and max(us) < u_hi + 0.3
+                    and max(q[2] for q in p) < z_hi + 0.5):
+                replaced.add(id(p))
         done += 1
     # Turm von St. Johannis: quadratischer Schaft aus den LoD2-Ecken, Traufe 51 m, Giebel 69,7 m (Ortshöhen relativ)
     for b in data["buildings"]:
