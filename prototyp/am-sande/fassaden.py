@@ -984,6 +984,97 @@ def style_tower(c, f, cl):
     return outline
 
 
+def style_kirche(c, f, cl):
+    """Backsteingotik der Hallenkirche: Strebepfeiler, hohe Spitzbogenfenster mit Maßwerk und Bleiverglasung,
+    Sockel, glasierter Fries unter der Traufe, weiße Blendnischen in den Giebeln."""
+    umin, umax, zb = f["umin"], f["umax"], f["zb"]
+    W = umax - umin
+    eave = cl["eave"]
+    outline = _dedupe([(umin, zb), (umax, zb)] + list(reversed(f["top"])))
+    holes = []
+    lead = lin((0.03, 0.03, 0.035))
+    nb = max(1, round(W / 7.2))
+    bw = W / nb
+    wins = []  # (u0, u1, Oberkante) der Fenster, damit die Giebelnischen darüber bleiben
+    # Fenster je Joch
+    for i in range(nb):
+        uc = umin + (i + 0.5) * bw
+        ww = min(2.9, bw - 2.0)
+        if ww < 1.2:
+            continue
+        ztop = min(FA.profile_at(f["top"], uc + t * ww * 0.7) for t in (-1, -0.5, 0, 0.5, 1)) - 1.6
+        z0 = zb + 3.0
+        h = min(ztop - z0, 15.0)
+        if h < 4.0:
+            continue
+        rise = ww * 0.75
+        P = shp("point", uc - ww / 2, z0, ww, h, rise)
+        # abgetrepptes Gewände: äußerer Rücksprung in Backstein, dann das Fenster
+        Q = shp("point", uc - ww / 2 - 0.25, z0 - 0.1, ww + 0.5, h + 0.35, rise + 0.3)
+        holes.append(Q)
+        wins.append((uc - ww / 2 - 0.3, uc + ww / 2 + 0.3, z0 + h + 0.25))
+        c.reveal("brick", Q, 0.0, -0.25)
+        c.poly_with_holes("brick", Q, [P], d=-0.25)
+        c.reveal("brick", P, -0.25, -0.65)
+        fd = -0.65
+        c.poly_with_holes("glass", P, [], d=fd, var=0.15 + 0.1 * c.rng.random())
+        c.face("interior", [(uc - ww, z0, fd - 2.0), (uc + ww, z0, fd - 2.0), (uc + ww, z0 + h, fd - 2.0),
+                            (uc - ww, z0 + h, fd - 2.0)], (0, 0, 1), var=0.05)
+        zs = z0 + h - rise
+        # Maßwerk aus Sandstein: zwei Pfosten, Kreis im Bogen, Bleiruten
+        for t in (-1 / 6, 1 / 6):
+            uu = uc + t * ww
+            c.box("stone", uu - 0.07, uu + 0.07, z0, zs + 0.15, fd - 0.02, fd + 0.12, tint=(0.62, 0.58, 0.52))
+        rr = ww * 0.22
+        ring_o = [(uc + rr * math.cos(2 * math.pi * k / 16), zs + rise * 0.45 + rr * math.sin(2 * math.pi * k / 16))
+                  for k in range(16)]
+        ring_i = [(uc + (rr - 0.1) * math.cos(2 * math.pi * k / 16), zs + rise * 0.45 + (rr - 0.1) * math.sin(2 * math.pi * k / 16))
+                  for k in range(16)]
+        c.poly_with_holes("stone", ring_o, [ring_i], d=fd + 0.1, tint=(0.62, 0.58, 0.52))
+        z = z0 + 0.45
+        while z < zs:
+            c.box("frame", uc - ww / 2, uc + ww / 2, z, z + 0.025, fd + 0.005, fd + 0.02, tint=lead)
+            z += 0.45
+        c.box("stone", uc - ww / 2 - 0.3, uc + ww / 2 + 0.3, z0 - 0.25, z0 - 0.05, -0.1, 0.18,
+              tint=(0.55, 0.52, 0.47))
+    # Blendnischen im Giebelfeld (wo das Profil deutlich über die Traufe steigt)
+    k = 0
+    u = umin + 0.9
+    while u < umax - 0.9:
+        zt = FA.profile_at(f["top"], u) - 1.0
+        zt = min(zt, FA.profile_at(f["top"], u - 0.4) - 1.0, FA.profile_at(f["top"], u + 0.4) - 1.0)
+        z0 = max([eave + 1.2] + [wt + 0.6 for a, b_, wt in wins if a - 0.45 < u < b_ + 0.45])
+        if zt - z0 > 1.8:
+            Pn = shp("point", u - 0.36, z0, 0.72, zt - z0, 0.5)
+            holes.append(Pn)
+            c.reveal("brick", Pn, 0.0, -0.16)
+            c.poly_with_holes(c.niche_mat, Pn, [], d=-0.16)
+        u += 1.25
+        k += 1
+    c.poly_with_holes("brick", outline, holes)
+    # Strebepfeiler an den Jochgrenzen
+    for i in range(nb + 1):
+        uu = umin + i * bw
+        uu = min(max(uu, umin + 0.6), umax - 0.6)
+        zt = min(FA.profile_at(f["top"], uu), eave) - 1.8
+        if zt - zb < 4:
+            continue
+        zm = zb + 0.55 * (zt - zb)
+        c.box("brick", uu - 0.55, uu + 0.55, zb, zm, 0.0, 1.35, var=c.var + 0.05)
+        c.box("brick", uu - 0.5, uu + 0.5, zm, zt, 0.0, 0.85, var=c.var + 0.05)
+        c.strip("stone", (uu - 0.6, zm), (uu + 0.6, zm), [(0.0, 1.4), (0.0, 0.0), (0.5, 0.0), (0.5, 0.85)],
+                tint=(0.55, 0.52, 0.47))
+        c.strip("stone", (uu - 0.55, zt), (uu + 0.55, zt), [(0.0, 0.9), (0.0, 0.0), (0.9, 0.0)],
+                tint=(0.55, 0.52, 0.47))
+        c.box("stone", uu - 0.6, uu + 0.6, zb - 0.3, zb + 0.9, 0.0, 1.45, tint=(0.45, 0.43, 0.4))
+    # Sockel und glasierter Fries unter der Traufe
+    c.box("stone", umin, umax, zb - 0.3, zb + 0.9, -0.01, 0.12, tint=(0.45, 0.43, 0.4))
+    for a, b in spans(f, eave):
+        band(c, "glazed", a, b, eave - 1.1, 0.3, 0.06)
+        band(c, "brick", a, b, eave - 0.35, 0.3, 0.14)
+    return outline
+
+
 def style_spitz(c, f, cl):
     """Schlichtes Putzhaus mit spitzem Giebel (Satteldach zur Straße), Faschen, Ortgangprofil."""
     umin, umax, zb = f["umin"], f["umax"], f["zb"]
@@ -1174,7 +1265,8 @@ HAUS = {
              farbe=(0.96, 0.91, 0.72)),
     28: dict(stil="spitz", achsen=2, gf="laden", farbe=(0.97, 0.97, 0.96)),
     29: dict(stil="putz", rich=True, achsen=3, gf="laden", eg=2.9, geschosse=3, sign="Tuchhandlung", farbe=(0.97, 0.96, 0.94)),
-    30: dict(stil="fachwerk", sign="Buchdruckerei"),
+    # heute Flachdachbau; für 1890 angenommen: Backstein-Treppengiebel mit Satteldach (ohne Fotobeleg)
+    30: dict(stil="staffel", n=5, satteldach=True, sign="Buchdruckerei"),
     31: dict(stil="putz"),
     32: dict(stil="staffel", n=5),                           # Vorgänger (Neubau erst 1909)
     33: dict(stil="putz", gf="wohn"),
@@ -1205,6 +1297,38 @@ TOWER_ID = "DENILD8700002yTP"
 TOWER_CORNERS = [(238.5, -13.0), (242.85, -27.75), (257.2, -23.6), (252.8, -8.6)]
 
 
+def add_gable_roof(b, f, cl, pitch=0.62, max_depth=13.0):
+    """Flachdach (Neubau) durch ein Satteldach mit Giebel zur Straße ersetzen: Dachflächen und Rückgiebel
+    kommen in die LoD2-Daten, das Höhenprofil der Fassade bekommt die Giebelspitze."""
+    fr = Fr(f)
+    umin, umax = f["umin"], f["umax"]
+    W = umax - umin
+    eave = cl["eave"]
+    H = pitch * W
+    mid = (umin + umax) / 2
+    # Tiefe: am weitesten hinten liegender Grundrisspunkt innerhalb der Fassadenbreite
+    D = 6.0
+    for k, p in b["s"]:
+        if k != "ground":
+            continue
+        for q in p:
+            u = q[0] * f["u"][0] + q[1] * f["u"][1]
+            if umin - 0.5 <= u <= umax + 0.5:
+                D = max(D, f["off"] - (q[0] * f["n"][0] + q[1] * f["n"][1]))
+    D = min(D, max_depth)
+
+    def P(u, z, d):
+        v = fr.P(u, z, d)
+        return [v.x, v.y, v.z]
+    A0, A1, R0 = P(umin, eave, 0.25), P(umax, eave, 0.25), P(mid, eave + H, 0.25)
+    B0, B1, R1 = P(umin, eave, -D), P(umax, eave, -D), P(mid, eave + H, -D)
+    b["s"].append(["roof", [A0, R0, R1, B0]])
+    b["s"].append(["roof", [A1, B1, R1, R0]])
+    b["s"].append(["wall", [B1, B0, R1]])
+    f["top"] = [(umin, eave), (mid, eave + H), (umax, eave)]
+    return FA.classify(f)
+
+
 def address_number(b):
     for a in b.get("addr", []):
         if a.startswith("Am Sande "):
@@ -1230,6 +1354,8 @@ def build(data, coll, mats, path, skip_ids=(), seed=1890, max_dist=55.0):
         num = address_number(b)
         rng = random.Random(zlib.crc32(("%s|%.1f" % (b["id"], f["off"])).encode()) ^ seed)
         cfg = dict(HAUS.get(num, {})) if num else {}
+        if cfg.get("satteldach") and not cl["gable"] and f["dist"] < 30:
+            cl = add_gable_roof(b, f, cl)
         if not cfg:
             r = rng.random()
             if cl["gable"]:
@@ -1338,6 +1464,56 @@ def build(data, coll, mats, path, skip_ids=(), seed=1890, max_dist=55.0):
             c.signs, c.awnings = [], []
             c.niche_mat = "niche"
             style_tower(c, f, cl)
+    # Kirchenschiff von St. Johannis: alle Wände außer dem Turm, die am Boden stehen und nicht ganz abgewandt sind
+    nk = 0
+    for b in data["buildings"]:
+        if b["id"] != TOWER_ID:
+            continue
+        zb = min(q[2] for k, p in b["s"] if k == "ground" for q in p)
+        bb = {"id": b["id"], "s": [(k, p) for k, p in b["s"] if not (k == "wall" and id(p) in replaced)]}
+        parts = []
+        for f in FA.facades_of(bb, 4.0):
+            # Lücken (z. B. wo der Turm steht) nicht überbauen: Fassade in zusammenhängende Stücke teilen
+            ux, uy = f["u"]
+            spans_ = sorted((min(q[0] * ux + q[1] * uy for q in p), max(q[0] * ux + q[1] * uy for q in p), p)
+                            for p in f["polys"])
+            groups, cur, end = [], [], -1e9
+            for a, b_, p in spans_:
+                if cur and a > end + 0.5:
+                    groups.append(cur)
+                    cur = []
+                cur.append(p)
+                end = max(end, b_) if len(cur) > 1 else b_
+            if cur:
+                groups.append(cur)
+            for g in groups:
+                uz = [[(q[0] * ux + q[1] * uy, q[2]) for q in p] for p in g]
+                u0 = min(u for P_ in uz for u, _ in P_)
+                u1 = max(u for P_ in uz for u, _ in P_)
+                if u1 - u0 < 4.0:
+                    continue
+                bot = FA.envelope(uz, "bottom")
+                parts.append(dict(f, umin=u0, umax=u1, top=FA.envelope(uz, "top"), bottom=bot,
+                                  zb=min(z for _, z in bot), polys=g))
+        for f in parts:
+            if f["zb"] - zb > 1.5:
+                continue
+            um = 0.5 * (f["umin"] + f["umax"])
+            cx = f["n"][0] * f["off"] + f["u"][0] * um
+            cy = f["n"][1] * f["off"] + f["u"][1] * um
+            dd, pp, _ = FA.nearest_on_path(cx, cy, path)
+            if dd > 110:
+                continue
+            cl = FA.classify(f)
+            c = Ctx(K, Fr(f), random.Random(zlib.crc32(("%.1f" % f["off"]).encode())), (1, 1, 1), 0.3)
+            c.frame_col, c.door_col, c.timber_col = RAHMEN[0], TUEREN[1], HOLZ[0]
+            c.signs, c.awnings = [], []
+            c.niche_mat = "niche"
+            style_kirche(c, f, cl)
+            for p in f["polys"]:
+                replaced.add(id(p))
+            nk += 1
+    print("Kirchenschiff: Wände gebaut", nk)
     objs = {k: K[k].to_object(mats[k], coll) for k in K}
     print("Baukasten: Fassaden gebaut", done, "| Flächen", sum(len(a.F) for a in K.values()),
           "| verworfene Öffnungen", Ctx.rejected)
