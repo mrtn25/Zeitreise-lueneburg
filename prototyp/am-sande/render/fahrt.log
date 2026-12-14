@@ -1,0 +1,95 @@
+00:00.305  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.305  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Render-Gerät: CPU
+/home/user/zeitreise-lueneburg/prototyp/am-sande/build_scene.py:206: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+Kirchenschiff: Wände gebaut 13
+Baukasten: Fassaden gebaut 142 | Flächen 223882 | verworfene Öffnungen 20
+Gebäude gebaut: 500
+Schilder: 22
+Gaslaternen: 25
+Brennerei-Schornstein bei 178 -66
+Anbinde-Insel: 30 Pfosten, 3 Tränken
+/home/user/zeitreise-lueneburg/prototyp/am-sande/build_scene.py:1218: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+HDRI-Sonne bei u = 0.595 Höhe 47.9 Grad
+Fahrt: 60 s, 132 m von 222 m Fahrlinie
+Kutscher-Video: 120 Bilder, Bildwinkel 52.0 Grad
+08:43:33 | INFO: Data are loaded, start creating Blender stuff
+08:43:33 | INFO: Blender create Mesh node Plane.001
+08:43:33 | INFO: Blender create Mesh node Plane.003
+08:43:33 | INFO: glTF import finished in 0.04s
+08:43:33 | INFO: Data are loaded, start creating Blender stuff
+08:43:33 | INFO: Blender create Mesh node Mesh
+08:43:33 | INFO: Blender create Mesh node Mesh.002
+08:43:33 | INFO: glTF import finished in 0.08s
+08:43:33 | INFO: Data are loaded, start creating Blender stuff
+08:43:33 | INFO: Blender create Mesh node bench.002
+08:43:33 | INFO: glTF import finished in 0.03s
+08:43:33 | INFO: Data are loaded, start creating Blender stuff
+08:43:33 | INFO: Blender create Mesh node Vert.001
+08:43:33 | INFO: glTF import finished in 0.07s
+08:43:33 | INFO: Data are loaded, start creating Blender stuff
+08:43:33 | INFO: Blender create Mesh node mesh
+08:43:33 | INFO: Blender create Mesh node mesh.001
+08:43:33 | INFO: glTF import finished in 0.06s
+08:43:33 | INFO: Data are loaded, start creating Blender stuff
+08:43:33 | INFO: Blender create Mesh node DiameterSmall.012
+08:43:33 | INFO: Blender create Mesh node Cylinder.014
+08:43:33 | INFO: Blender create Mesh node Plane.006
+08:43:33 | INFO: Blender create Mesh node DiameterSmall.004
+08:43:33 | INFO: glTF import finished in 0.06s
+08:43:33 | INFO: Data are loaded, start creating Blender stuff
+08:43:33 | INFO: Blender create Mesh node Plane.018
+08:43:33 | INFO: Blender create Mesh node Plane.025
+08:43:34 | INFO: Blender create Mesh node Plane.026
+08:43:34 | INFO: Blender create Mesh node Plane.020
+08:43:34 | INFO: Blender create Mesh node Plane.028
+08:43:34 | INFO: Blender create Mesh node Plane.024
+08:43:34 | INFO: Blender create Mesh node Plane.027
+08:43:34 | INFO: Blender create Mesh node Plane.029
+08:43:34 | INFO: Blender create Mesh node Plane.021
+08:43:34 | INFO: Blender create Mesh node DiameterSmall.012
+08:43:34 | INFO: Blender create Mesh node DiameterSmall.030
+08:43:34 | INFO: Blender create Mesh node DiameterSmall.035
+08:43:34 | INFO: Blender create Mesh node DiameterSmall.004
+08:43:34 | INFO: Blender create Mesh node DiameterSmall.032
+08:43:34 | INFO: Blender create Mesh node DiameterSmall.034
+08:43:34 | INFO: Blender create Mesh node DiameterSmall.033
+08:43:34 | INFO: Blender create Mesh node Ring.077
+08:43:34 | INFO: Blender create Mesh node Ring.080
+08:43:34 | INFO: Blender create Mesh node Ring.061
+08:43:34 | INFO: glTF import finished in 0.13s
+08:43:34 | INFO: Data are loaded, start creating Blender stuff
+08:43:34 | INFO: Blender create Mesh node Cylinder
+08:43:34 | INFO: Blender create Mesh node Plane
+08:43:34 | INFO: glTF import finished in 0.04s
+08:43:34 | INFO: Data are loaded, start creating Blender stuff
+08:43:34 | INFO: Blender create Mesh node Plane.002
+08:43:34 | INFO: Blender create Mesh node Plane.003
+08:43:34 | INFO: Blender create Mesh node Plane.004
+08:43:34 | INFO: glTF import finished in 0.04s
+08:43:34 | INFO: Data are loaded, start creating Blender stuff
+08:43:34 | INFO: Blender create Mesh node Cube.005
+08:43:34 | INFO: Blender create Mesh node Cube.020
+08:43:34 | INFO: Blender create Mesh node Cube.001
+08:43:34 | INFO: glTF import finished in 0.04s
+08:43:34 | INFO: Data are loaded, start creating Blender stuff
+08:43:34 | INFO: Blender create Mesh node Cube.006
+08:43:34 | INFO: Blender create Mesh node Cube.008
+08:43:34 | INFO: glTF import finished in 0.04s
+08:43:34 | INFO: Data are loaded, start creating Blender stuff
+08:43:34 | INFO: Blender create Mesh node wooden_step_ladder_02
+08:43:34 | INFO: Blender create Mesh node wooden_step_ladder_01
+08:43:34 | INFO: glTF import finished in 0.04s
+08:43:34 | INFO: Data are loaded, start creating Blender stuff
+08:43:34 | INFO: Blender create Mesh node Cube.001
+08:43:34 | INFO: Blender create Mesh node Cube.004
+08:43:34 | INFO: Blender create Mesh node Cylinder.031
+08:43:34 | INFO: glTF import finished in 0.05s
+08:43:34 | INFO: Data are loaded, start creating Blender stuff
+08:43:34 | INFO: Blender create Mesh node mesh
+08:43:34 | INFO: glTF import finished in 0.04s
+Requisiten gesetzt: 50
+/home/user/zeitreise-lueneburg/prototyp/am-sande/build_scene.py:1760: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  scene.compositing_node_group = ng

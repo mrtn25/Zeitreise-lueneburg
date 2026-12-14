@@ -55,6 +55,20 @@ scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 scene.cycles.samples = SAMPLES
 scene.cycles.use_denoising = True
+scene.cycles.caustics_reflective = False
+scene.cycles.caustics_refractive = False
+if "--schnell" in argv:
+    # für die Fahrt als Video auf der CPU: weniger Lichtwege, kaum sichtbarer Unterschied draußen bei Tag
+    scene.cycles.max_bounces = 4
+    scene.cycles.diffuse_bounces = 2
+    scene.cycles.glossy_bounces = 1
+    scene.cycles.transmission_bounces = 4
+    scene.cycles.volume_bounces = 0
+    scene.cycles.transparent_max_bounces = 8
+    scene.cycles.adaptive_threshold = 0.05
+    scene.cycles.blur_glossy = 1.0
+if "--video" in argv:
+    scene.render.use_persistent_data = True   # Szene nur einmal aufbereiten, nicht für jedes Bild
 scene.render.fps = FPS
 scene.frame_start = 1
 scene.frame_end = int(SECONDS * FPS)
@@ -290,7 +304,7 @@ def facade_material():
     is_plaster = mth(nt, "GREATER_THAN", rnd, 0.78)
     wall_col = mix_rgb(nt, is_plaster, b_col, p_tinted.outputs["Result"])
     hsv = N.new("ShaderNodeHueSaturation")
-    vr = N.new("ShaderNodeMapRange"); vr.inputs["To Min"].default_value = 0.5; vr.inputs["To Max"].default_value = 0.8
+    vr = N.new("ShaderNodeMapRange"); vr.inputs["To Min"].default_value = 0.72; vr.inputs["To Max"].default_value = 0.98
     L.new(rnd, vr.inputs["Value"]); L.new(vr.outputs["Result"], hsv.inputs["Value"])
     L.new(wall_col, hsv.inputs["Color"])
     wall_rgh = mix_rgb(nt, is_plaster, b_rgh, p_rgh)
@@ -1342,6 +1356,109 @@ prim("cylinder", "Messingstange", M_BRASS, radius=0.016, depth=1.5, location=(0,
 prim("cube", "Bock", M_WOOD, size=1, location=(0, 1.3, -1.0), scale=(1.4, 0.9, 0.5))
 prim("cube", "Spritzbrett", M_LEATHER, size=1, location=(0, 1.8, -0.95), scale=(1.3, 0.05, 0.45))
 
+# ---------------------------------------------------------------- Fahrgastkasten (offener Landauer), sichtbar beim Umschauen in der Brille
+# Rig-Ursprung = Auge des Fahrgasts, Boden bei GROUND. Sitz etwa 0.8 m unter dem Auge.
+M_LACK = plain_material("Lack_Kutsche", (0.012, 0.016, 0.013), 0.22)
+M_RAD = plain_material("Rad_rot", (0.16, 0.035, 0.022), 0.45)
+M_EISEN = plain_material("Eisen", (0.03, 0.03, 0.03), 0.5)
+M_EISEN.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.8
+
+
+def polster_material():
+    """Ochsenblutrotes Leder mit Knopfheftung (Voronoi-Mulden) und feiner Narbung."""
+    m = fur_material("Polster_Leder", (0.15, 0.040, 0.026), (0.07, 0.018, 0.012))
+    nt = m.node_tree; N, L = nt.nodes, nt.links
+    bsdf = N["Principled BSDF"]
+    bsdf.inputs["Roughness"].default_value = 0.38
+    tc = N.new("ShaderNodeTexCoord")
+    vor = N.new("ShaderNodeTexVoronoi"); vor.inputs["Scale"].default_value = 9.0
+    vor.feature = "SMOOTH_F1"
+    L.new(tc.outputs["Object"], vor.inputs["Vector"])
+    ramp = N.new("ShaderNodeMath"); ramp.operation = "POWER"; ramp.inputs[1].default_value = 0.5
+    L.new(vor.outputs["Distance"], ramp.inputs[0])
+    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.22
+    bump.inputs["Distance"].default_value = 0.01
+    L.new(ramp.outputs[0], bump.inputs["Height"])
+    old_n = [l_.from_socket for l_ in bsdf.inputs["Normal"].links]
+    if old_n:
+        L.new(old_n[0], bump.inputs["Normal"])
+    L.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
+M_POLSTER = polster_material()
+
+
+def kasten(name, mat, loc, scale, bevel=0.02):
+    o = prim("cube", name, mat, size=1, location=loc, scale=scale)
+    bv = o.modifiers.new("Fase", "BEVEL"); bv.width = bevel; bv.segments = 2
+    return o
+
+
+FLOOR = GROUND + 0.78
+kasten("Kasten_Boden", M_LACK, (0, -0.05, FLOOR), (1.42, 1.35, 0.06))
+for sx in (-1, 1):
+    kasten("Kasten_Seite", M_LACK, (sx * 0.72, -0.12, FLOOR + 0.33), (0.05, 1.45, 0.62), 0.025)
+    kasten("Armlehne", M_POLSTER, (sx * 0.70, -0.22, FLOOR + 0.66), (0.10, 0.85, 0.05), 0.02)
+    prim("cylinder", "Zierleiste", M_BRASS, radius=0.008, depth=1.45, location=(sx * 0.75, -0.12, FLOOR + 0.52),
+         rotation=(math.radians(90), 0, 0))
+    kasten("Trittbrett", M_EISEN, (sx * 0.86, 0.32, FLOOR - 0.25), (0.22, 0.20, 0.02), 0.005)
+# Spritzwand vorn: endet knapp unter der Unterkante der Video-Card, deren Bild das Geländer des Bocks zeigt
+kasten("Kasten_Front", M_LACK, (0, 0.62, FLOOR + 0.425), (1.42, 0.05, 0.85), 0.025)
+prim("cylinder", "Frontleiste", M_BRASS, radius=0.012, depth=1.40, location=(0, 0.60, FLOOR + 0.85),
+     rotation=(0, math.radians(90), 0))
+# Sitzbank mit Polster und Lehne, dahinter das gefaltete Verdeck
+kasten("Sitzpolster", M_POLSTER, (0, -0.30, FLOOR + 0.30), (1.36, 0.55, 0.16), 0.05)
+kasten("Sitzkasten", M_LACK, (0, -0.30, FLOOR + 0.12), (1.36, 0.55, 0.22), 0.02)
+kasten("Lehne", M_POLSTER, (0, -0.62, FLOOR + 0.62), (1.36, 0.14, 0.62), 0.06)
+kasten("Kasten_Rueck", M_LACK, (0, -0.78, FLOOR + 0.40), (1.42, 0.06, 0.82), 0.025)
+verdeck = prim("cylinder", "Verdeck", M_LEATHER, vertices=24, radius=0.32, depth=1.48,
+               location=(0, -0.95, FLOOR + 0.86), rotation=(0, math.radians(90), 0))
+verdeck.scale = (0.75, 1.0, 1.0)
+for sx in (-1, 1):
+    prim("torus", "Verdeckbuegel", M_EISEN, major_radius=0.30, minor_radius=0.012,
+         location=(sx * 0.70, -0.95, FLOOR + 0.86), rotation=(0, math.radians(90), 0))
+
+
+def rad(name, x, y, r):
+    """Speichenrad mit Eisenreifen; dreht sich passend zur Fahrgeschwindigkeit (Treiber über die Bildnummer)."""
+    hub = bpy.data.objects.new(name, None)
+    scene.collection.objects.link(hub)
+    hub.parent = rig
+    hub.location = (x, y, GROUND + r)
+    fc = hub.driver_add("rotation_euler", 0)
+    fc.driver.type = "SCRIPTED"
+    fc.driver.expression = "-frame / %g * %g / %g" % (FPS, SPEED, r)
+    prim("torus", name + "_Felge", M_RAD, parent=hub, major_radius=r - 0.035, minor_radius=0.03,
+         location=(0, 0, 0), rotation=(0, math.radians(90), 0))
+    prim("torus", name + "_Reifen", M_EISEN, parent=hub, major_radius=r - 0.008, minor_radius=0.014,
+         location=(0, 0, 0), rotation=(0, math.radians(90), 0))
+    prim("cylinder", name + "_Nabe", M_RAD, parent=hub, radius=0.07, depth=0.16, location=(0, 0, 0),
+         rotation=(0, math.radians(90), 0))
+    for k in range(12):
+        a = k / 12 * 2 * math.pi
+        prim("cylinder", name + "_Speiche", M_RAD, parent=hub, vertices=6, radius=0.016, depth=r - 0.08,
+             location=(0, math.cos(a) * (r / 2), math.sin(a) * (r / 2)),
+             rotation=(a - math.pi / 2, 0, 0))
+    # Kotflügel über dem Rad
+    kf = prim("cylinder", name + "_Kotfluegel", M_LACK, vertices=32, radius=r + 0.06, depth=0.16,
+              location=(x, y, GROUND + r), rotation=(0, math.radians(90), 0))
+    # nur der obere Bogen bleibt (lokal x < 0 zeigt nach der Drehung nach oben), ohne Deckel
+    import bmesh
+    b_ = bmesh.new(); b_.from_mesh(kf.data)
+    bmesh.ops.delete(b_, geom=[f_ for f_ in b_.faces if len(f_.verts) > 4], context="FACES_ONLY")
+    bmesh.ops.delete(b_, geom=[v for v in b_.verts if v.co.x > 0.05], context="VERTS")
+    b_.to_mesh(kf.data); b_.free()
+    sol = kf.modifiers.new("Dicke", "SOLIDIFY"); sol.thickness = 0.012
+
+
+for sx in (-1, 1):
+    rad("Rad_hinten", sx * 0.92, -0.35, 0.56)
+    rad("Rad_vorn", sx * 0.85, 1.55, 0.44)
+
+# Bock, Spritzbrett, Bocklehne: im Clip schon zu sehen, hier nur noch als Schattenwerfer
+SCHATTEN_NUR = ("Bocklehne", "Messingstange", "Bock", "Spritzbrett")
+
 if PLATZHALTER:  # Pferde und Kutscher kommen als KI-Video (konzept/pferde-kutscher-video-prompts.md)
     # Kutscher Hinnerk von hinten: Rock, Schultern, Arme zu den Zügeln, Kopf, Zylinder
     K = (-0.38, 1.25, -0.58)  # Kutscher links auf dem Bock, damit die Pferde sichtbar bleiben
@@ -1403,7 +1520,7 @@ def point_at(s):
     return PATH[-1]
 
 
-start = 40.0
+start = opt("--start", 40.0)
 for f in range(scene.frame_start, scene.frame_end + 1, max(1, FPS // 2)):
     s = start + (f - 1) / FPS * SPEED
     x, y = point_at(s)
@@ -1424,6 +1541,18 @@ VIDEO_FOV = opt("--video-fov", 52.0)    # geschätzter horizontaler Bildwinkel d
 VIDEO_TILT = opt("--video-tilt", 9.5)   # so weit blickt die Clip-Kamera nach unten (Grad)
 if KUTSCHER_VIDEO:
     frames = sorted(f for f in os.listdir(VIDEO_DIR) if f.endswith(".png"))
+    CLIP_FPS = 30
+    if FPS != CLIP_FPS:
+        # Clip hat 30 Bilder/s; bei anderer Bildrate jedes n-te Bild über Verknüpfungen neu nummerieren,
+        # damit Pferde und Kutscher in Echtzeit laufen
+        step_dir = os.path.join(HERE, "videos", "kutscher_alpha_%dfps" % FPS)
+        os.makedirs(step_dir, exist_ok=True)
+        for f_ in os.listdir(step_dir):
+            os.remove(os.path.join(step_dir, f_))
+        picks = [frames[int(k * CLIP_FPS / FPS)] for k in range(int(len(frames) * FPS / CLIP_FPS))]
+        for k, f_ in enumerate(picks):
+            os.symlink(os.path.join(VIDEO_DIR, f_), os.path.join(step_dir, "%04d.png" % (k + 1)))
+        VIDEO_DIR, frames = step_dir, ["%04d.png" % (k + 1) for k in range(len(picks))]
     vimg = bpy.data.images.load(os.path.join(VIDEO_DIR, frames[0]))
     vimg.source = "SEQUENCE"
     vimg.alpha_mode = "STRAIGHT"
@@ -1438,7 +1567,18 @@ if KUTSCHER_VIDEO:
     vtex.image_user.use_auto_refresh = True
     vtex.interpolation = "Cubic"
     vem = VN.new("ShaderNodeEmission"); vem.inputs["Strength"].default_value = opt("--video-hell", 1.15)
-    VL.new(vtex.outputs["Color"], vem.inputs["Color"])
+    # Farbabgleich an das Szenenlicht: etwas weniger Sättigung und Kontrast als das KI-Video, leicht warm
+    vhs = VN.new("ShaderNodeHueSaturation")
+    vhs.inputs["Saturation"].default_value = opt("--video-sat", 0.88)
+    vbc = VN.new("ShaderNodeBrightContrast")
+    vbc.inputs["Contrast"].default_value = opt("--video-kontrast", -0.06)
+    vwarm = VN.new("ShaderNodeMix"); vwarm.data_type = "RGBA"; vwarm.blend_type = "MULTIPLY"
+    vwarm.inputs["Factor"].default_value = 1.0
+    vwarm.inputs["B"].default_value = (1.03, 1.0, 0.95, 1.0)
+    VL.new(vtex.outputs["Color"], vhs.inputs["Color"])
+    VL.new(vhs.outputs["Color"], vbc.inputs["Color"])
+    VL.new(vbc.outputs["Color"], vwarm.inputs["A"])
+    VL.new(vwarm.outputs["Result"], vem.inputs["Color"])
     vtr = VN.new("ShaderNodeBsdfTransparent")
     vmix = VN.new("ShaderNodeMixShader")
     VL.new(vtex.outputs["Alpha"], vmix.inputs["Fac"])
@@ -1463,11 +1603,42 @@ if KUTSCHER_VIDEO:
     for attr_ in ("visible_shadow", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter"):
         if hasattr(vob, attr_):
             setattr(vob, attr_, False)
-    # Der Clip bringt seinen eigenen Bock samt Lehne mit: die Platzhalter ausblenden
-    for nm_ in ("Bocklehne", "Messingstange", "Bock", "Spritzbrett"):
+    # Der Clip bringt seinen eigenen Bock samt Lehne mit: die Platzhalter nur noch als Schattenwerfer
+    for nm_ in SCHATTEN_NUR:
         if nm_ in bpy.data.objects:
-            bpy.data.objects[nm_].hide_render = True
+            o_ = bpy.data.objects[nm_]
+            for attr_ in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission"):
+                setattr(o_, attr_, False)
     print("Kutscher-Video:", len(frames), "Bilder, Bildwinkel", VIDEO_FOV, "Grad")
+
+    # Schattenkörper: unsichtbare Rümpfe, Beine und Köpfe an der Stelle, wo Pferde und Kutscher im Clip stehen.
+    # Sie werfen nur Schatten auf den Sand (Kamera, Spiegelung und indirektes Licht sehen sie nicht).
+    def shadow_proxy(name, loc, scale, kind="sphere"):
+        if kind == "sphere":
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1.0)
+        else:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=1.0, depth=1.0)
+        o_ = bpy.context.active_object
+        o_.name = name
+        o_.scale = scale
+        o_.parent = rig
+        o_.location = loc
+        for attr_ in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission",
+                      "visible_volume_scatter"):
+            setattr(o_, attr_, False)
+        o_.visible_shadow = True
+        return o_
+    G = -EYE   # Boden im Rig-Koordinatensystem (Rig-Ursprung = Auge, +Y = Fahrtrichtung)
+    for side in (-0.72, 0.78):
+        shadow_proxy("Schatten_Pferd_Rumpf", (side, 4.6, G + 1.28), (0.34, 1.05, 0.36))
+        shadow_proxy("Schatten_Pferd_Hals", (side, 5.75, G + 1.62), (0.16, 0.42, 0.30))
+        shadow_proxy("Schatten_Pferd_Kopf", (side, 6.15, G + 1.75), (0.13, 0.30, 0.16))
+        for fy in (3.85, 5.3):
+            for dx in (-0.14, 0.14):
+                shadow_proxy("Schatten_Pferd_Bein", (side + dx, fy, G + 0.47), (0.06, 0.06, 0.94), "cyl")
+    shadow_proxy("Schatten_Kutscher", (-0.45, 1.35, G + 1.72), (0.30, 0.24, 0.48))
+    shadow_proxy("Schatten_Hut", (-0.45, 1.35, G + 2.38), (0.15, 0.15, 0.17), "cyl")
+    bpy.ops.object.select_all(action="DESELECT")
 
 # ---------------------------------------------------------------- Requisiten (Poly Haven, CC0) an den Hausfronten
 MODELS = os.path.join(HERE, "assets", "polyhaven", "modelle")
@@ -1624,6 +1795,10 @@ if "--video" in argv:
     scene.render.image_settings.file_format = "JPEG"
     scene.render.image_settings.quality = 92
     scene.render.filepath = os.path.join(HERE, "render", "frames", "f_")
+    # Teilstücke rendern (z. B. nach einer Unterbrechung weitermachen): --von 301 --bis 600
+    scene.frame_start = opt("--von", scene.frame_start)
+    scene.frame_end = opt("--bis", scene.frame_end)
+    scene.render.use_overwrite = "--neu" in argv   # schon fertige Bilder überspringen
     bpy.ops.render.render(animation=True)
     print("Bilder in render/frames/. MP4: ffmpeg -framerate", FPS,
           "-i render/frames/f_%04d.jpg -c:v libx264 -crf 18 -pix_fmt yuv420p render/am_sande_360.mp4")

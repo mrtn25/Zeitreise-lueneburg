@@ -6,3 +6,8 @@ __pycache__/
 render/test*.png
 render/*.png
 videos/*_alpha/
+videos/*_alpha_*fps/
+render/_ton/
+render/*.mp4
+render/*.m4a
+render/frames/

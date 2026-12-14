@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitreise Lüneburg 1890 – Am Sande (360°)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #eee; font: 15px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; touch-action: none; cursor: grab; }
+  #ui { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center;
+        background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: 10px; }
+  button { font: inherit; color: #111; background: #e8dcc0; border: 0; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  #zeit { min-width: 92px; text-align: center; font-variant-numeric: tabular-nums; }
+  #start { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(10,8,5,.82); text-align: center; }
+  #start h1 { font-weight: 600; margin: 0 0 6px; }
+  #start p { margin: 4px 0 18px; opacity: .8; }
+  #fehler { color: #f99; }
+</style>
+</head>
+<body>
+<div id="start">
+  <div>
+    <h1>Lüneburg 1890 · Am Sande</h1>
+    <p>Kutschfahrt mit Hinnerk, 360°. Ziehen oder Pfeiltasten zum Umschauen.</p>
+    <button id="los">Abspielen</button>
+    <p id="fehler"></p>
+  </div>
+</div>
+<div id="ui">
+  <button id="pause">Pause</button>
+  <span id="zeit">0:00 / 0:00</span>
+  <button id="vr" disabled>Brille (VR)</button>
+</div>
+<script type="module">
+import * as THREE from "./three.module.min.js";
+
+// Video-Datei: ?video=... in der Adresse, sonst die Fahrt aus dem render-Ordner
+const src = new URLSearchParams(location.search).get("video") || "../render/am_sande_360.mp4";
+
+const video = document.createElement("video");
+video.src = src; video.loop = true; video.playsInline = true; video.crossOrigin = "anonymous"; video.preload = "auto";
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.xr.enabled = true;
+renderer.xr.setReferenceSpaceType("local");
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 100);
+const tex = new THREE.VideoTexture(video);
+tex.colorSpace = THREE.SRGBColorSpace;
+const geo = new THREE.SphereGeometry(50, 96, 64);
+geo.scale(-1, 1, 1);                    // von innen sehen
+const sphere = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex }));
+sphere.rotation.y = -Math.PI / 2;       // Bildmitte des 360°-Videos = Fahrtrichtung vorn
+scene.add(sphere);
+
+// Umschauen mit Maus/Finger und Pfeiltasten
+let lon = 0, lat = 0, drag = null;
+const el = renderer.domElement;
+el.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, lon, lat }; el.setPointerCapture(e.pointerId); });
+el.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const k = camera.fov / innerHeight;
+  lon = drag.lon + (drag.x - e.clientX) * k;
+  lat = Math.max(-85, Math.min(85, drag.lat + (e.clientY - drag.y) * k));
+});
+el.addEventListener("pointerup", () => drag = null);
+el.addEventListener("wheel", e => { camera.fov = Math.max(35, Math.min(100, camera.fov + e.deltaY * 0.05)); camera.updateProjectionMatrix(); });
+addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") lon -= 5; if (e.key === "ArrowRight") lon += 5;
+  if (e.key === "ArrowUp") lat = Math.min(85, lat + 5); if (e.key === "ArrowDown") lat = Math.max(-85, lat - 5);
+  if (e.key === " ") togglePause();
+});
+addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+renderer.setAnimationLoop(() => {
+  if (!renderer.xr.isPresenting) {
+    const phi = THREE.MathUtils.degToRad(90 - lat), theta = THREE.MathUtils.degToRad(lon);
+    camera.lookAt(Math.sin(phi) * Math.sin(theta), Math.cos(phi), -Math.sin(phi) * Math.cos(theta));
+  }
+  renderer.render(scene, camera);
+  const f = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  document.getElementById("zeit").textContent = `${f(video.currentTime || 0)} / ${f(video.duration || 0)}`;
+});
+
+function togglePause() {
+  if (video.paused) { video.play(); document.getElementById("pause").textContent = "Pause"; }
+  else { video.pause(); document.getElementById("pause").textContent = "Weiter"; }
+}
+document.getElementById("pause").onclick = togglePause;
+document.getElementById("los").onclick = async () => {
+  try { await video.play(); document.getElementById("start").remove(); }
+  catch (err) { document.getElementById("fehler").textContent = "Video nicht gefunden oder blockiert: " + src; }
+};
+video.addEventListener("error", () => {
+  document.getElementById("fehler").textContent = "Video nicht gefunden: " + src + " (erst rendern, siehe README)";
+});
+
+// VR-Brille (WebXR, z. B. Meta Quest Browser)
+const vrBtn = document.getElementById("vr");
+if (navigator.xr) {
+  navigator.xr.isSessionSupported("immersive-vr").then(ok => {
+    vrBtn.disabled = !ok;
+    vrBtn.onclick = async () => {
+      const session = await navigator.xr.requestSession("immersive-vr", { optionalFeatures: ["local-floor"] });
+      await renderer.xr.setSession(session);
+      video.play();
+    };
+  });
+}
+</script>
+</body>
+</html>

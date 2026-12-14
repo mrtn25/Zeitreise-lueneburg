@@ -70,4 +70,14 @@ for rel in ("ofl/oldstandardtt/OldStandard-Bold.ttf", "ofl/oldstandardtt/OldStan
     if not os.path.exists(p):
         print("lade", os.path.basename(rel))
         urllib.request.urlretrieve("https://raw.githubusercontent.com/google/fonts/main/" + rel, p)
+
+# Geräusche für die Tonspur (Freesound, CC0), Vorschau-MP3 in hoher Qualität
+TON = os.path.join(HERE, "assets", "ton")
+os.makedirs(TON, exist_ok=True)
+for name, url in (("altstadt_725605.mp3", "https://cdn.freesound.org/previews/725/725605_15753134-hq.mp3"),
+                  ("moewen_450529.mp3", "https://cdn.freesound.org/previews/450/450529_997174-hq.mp3")):
+    p = os.path.join(TON, name)
+    if not os.path.exists(p):
+        print("lade", name)
+        urllib.request.urlretrieve(url, p)
 print("fertig")
