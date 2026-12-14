@@ -49,6 +49,16 @@ Varianten (an den Prompt oben anhängen, jeweils eigener Clip):
 - **Zeigen:** "He points with the whip to the left at something in the distance, then lowers the whip."
 - **Hut lüften:** "He briefly lifts his top hat to greet someone on the right side, then puts it back on."
 
+## 6. Angebundene Pferde an der Insel (Seitenansicht, Schleife)
+
+Für die Anbinde-Insel in der Platzmitte. Die Kutsche fährt rechts daran vorbei, die Pferde stehen also **links neben der Fahrgasse, seitlich gesehen**. Mehrere Varianten erzeugen (Farbe, Geschirr, mit/ohne Wagen), dann stelle ich sie verteilt an die Balken.
+
+```
+Side view of a single horse standing tied to a wooden hitching rail, 1890 northern Germany. Brown or bay workhorse with a simple black leather bridle and halter, lead rope tied to an iron ring on the rail, light work harness, no saddle. The horse stands calmly: ears turning, weight shift to one hind leg, tail swishing away flies, occasionally lowers its head. Static camera at about 2 meters height, 6 meters away, horse seen fully from the side, filling half the frame height. Plain uniform chroma key green background and green ground, the wooden rail may be visible but nothing else. Soft overcast daylight from above. Photorealistic, natural anatomy, 16:9, 4K, 25 fps, single continuous shot, no cuts, seamless loop, start and end in the same pose.
+```
+
+Varianten: „grey horse“, „black horse“, „two horses side by side, one eating hay from the ground“, „horse drinking from a wooden trough“.
+
 ## Was ich daraus mache
 
 1. Grün freistellen (freie Werkzeuge, z. B. DaVinci Resolve oder Blender-Compositor).

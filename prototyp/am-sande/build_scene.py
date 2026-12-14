@@ -39,8 +39,11 @@ SPEED = 2.2           # m/s, Kutsche im Schritt
 EYE = 1.9             # Augenhöhe auf der Kutschbank über dem Pflaster
 KEEP_RADIUS = 170.0   # Gebäude in diesem Abstand zur Fahrlinie werden gebaut
 
-# Fahrlinie Am Sande, lokale Meter (Ursprung 594000 / 5900780, EPSG:25832), West -> Ost
-PATH = [(5.0, -66.0), (60.0, -53.0), (120.0, -31.0), (165.0, -18.0), (215.0, -14.0)]
+# Achse von Am Sande, lokale Meter (Ursprung 594000 / 5900780, EPSG:25832), West -> Ost.
+# Die Kutsche fährt auf der Achse, weicht aber auf dem Platz nach rechts aus: In der Mitte liegt die
+# lange Anbinde-Insel (Postkarte um 1905: Fahrbahn Sand, Insel in der Platzmitte).
+AXIS = [(5.0, -66.0), (60.0, -53.0), (120.0, -31.0), (165.0, -18.0), (215.0, -14.0)]
+PATH = list(AXIS)
 BAUKASTEN = "--ohne-baukasten" not in argv   # Fassaden als echte Geometrie (fassaden.py)
 PLATZHALTER = "--platzhalter" in argv        # Pferde und Kutscher als Klötzchen (sonst kommen sie als KI-Video)
 
@@ -101,6 +104,59 @@ def dist_to_path(x, y):
         t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
         best = min(best, math.hypot(x - ax - t * dx, y - ay - t * dy))
     return best
+
+
+def path_sl(x, y):
+    """Lauflänge s entlang der Fahrlinie und seitlicher Abstand (links positiv)."""
+    best, s0 = (1e9, 0.0, 0.0), 0.0
+    for (ax, ay), (bx, by) in zip(AXIS, AXIS[1:]):
+        dx, dy = bx - ax, by - ay
+        L = math.hypot(dx, dy)
+        t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (L * L)))
+        px, py = ax + t * dx, ay + t * dy
+        d = math.hypot(x - px, y - py)
+        if d < abs(best[0]):
+            side = 1.0 if (dx * (y - ay) - dy * (x - ax)) >= 0 else -1.0
+            best = (d * side, s0 + t * L, 0.0)
+        s0 += L
+    return best[1], best[0]
+
+
+def path_pt(s, lat=0.0):
+    """Punkt bei Lauflänge s und seitlichem Abstand lat, dazu die Fahrtrichtung als Winkel."""
+    for (ax, ay), (bx, by) in zip(AXIS, AXIS[1:]):
+        dx, dy = bx - ax, by - ay
+        L = math.hypot(dx, dy)
+        if s <= L or (bx, by) == AXIS[-1]:
+            tx, ty = dx / L, dy / L
+            return ax + tx * s - ty * lat, ay + ty * s + tx * lat, math.atan2(ty, tx)
+        s -= L
+
+
+# Platz: Fahrbahn aus festgefahrenem Sand, in der Mitte die lange gepflasterte Anbinde-Insel mit Bordstein,
+# Anbindebalken und Tränken (nach der Postkarte „Lüneburg. Am Sande“ um 1905)
+SQUARE_S = (24.0, 172.0)    # Sandfläche entlang der Achse (Lauflänge)
+ISLAND_S = (64.0, 136.0)    # Insel entlang der Achse
+ISLAND_W = 4.0              # halbe Breite der Insel
+LANE = -9.0                 # Fahrspur der Kutsche: rechts an der Insel vorbei
+
+
+def _smooth(a, b, x):
+    t = max(0.0, min(1.0, (x - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def lane_offset(s):
+    return LANE * _smooth(ISLAND_S[0] - 26, ISLAND_S[0] - 4, s) * (1 - _smooth(ISLAND_S[1] + 4, ISLAND_S[1] + 26, s))
+
+
+_L_AXIS = sum(math.dist(a_, b_) for a_, b_ in zip(AXIS, AXIS[1:]))
+PATH = [path_pt(min(i * 3.0, _L_AXIS), lane_offset(i * 3.0))[:2] for i in range(int(_L_AXIS / 3.0) + 2)]
+
+
+def sand_mask(x, y):
+    s_, lat = path_sl(x, y)
+    return _smooth(SQUARE_S[0] - 6, SQUARE_S[0], s_) * (1 - _smooth(SQUARE_S[1], SQUARE_S[1] + 6, s_))
 
 
 # Gelände: Höhe aus den Bodenflächen der Gebäude (inverse Distanzgewichtung)
@@ -332,6 +388,64 @@ def pavement_material():
     L.new(tc, vo2.inputs["Vector"])
     straw = mth(nt, "LESS_THAN", vo2.outputs["Distance"], 0.03)
     col = mix_rgb(nt, mth(nt, "MULTIPLY", straw, 0.7), col, (0.55, 0.45, 0.2, 1))
+    # Sandfelder in der Platzmitte: festgetretener Sand mit Hufspuren, Mist und Stroh, ausgefranster Rand
+    sand = attr(nt, "sand").outputs["Fac"]
+    nzs = N.new("ShaderNodeTexNoise"); nzs.inputs["Scale"].default_value = 0.7; nzs.inputs["Detail"].default_value = 6
+    L.new(tc, nzs.inputs["Vector"])
+    sv = mth(nt, "ADD", sand, mth(nt, "MULTIPLY", mth(nt, "SUBTRACT", nzs.outputs["Fac"], 0.5), 0.8))
+    sm = N.new("ShaderNodeMapRange"); sm.inputs["From Min"].default_value = 0.35; sm.inputs["From Max"].default_value = 0.7
+    L.new(sv, sm.inputs["Value"])
+    sm = sm.outputs["Result"]
+    vs = scaled(nt, tc, 1.5)
+    c2, r2, n2 = pbr_set(nt, "stony_dirt_path", vs)
+    # Kiesstruktur nur als Helligkeit nehmen, Farbe warmer, heller Sand wie auf der Postkarte
+    bw = N.new("ShaderNodeRGBToBW"); L.new(c2, bw.inputs["Color"])
+    lv = N.new("ShaderNodeMapRange"); lv.inputs["From Min"].default_value = 0.08
+    lv.inputs["From Max"].default_value = 0.45; lv.inputs["To Min"].default_value = 0.55; lv.inputs["To Max"].default_value = 1.3
+    L.new(bw.outputs["Val"], lv.inputs["Value"])
+    scol = _scale_rgb(nt, mix_rgb(nt, 0.12, (0.5, 0.37, 0.21, 1), c2), lv.outputs["Result"])
+    # große Flecken: feuchter/dunkler und trocken/heller Sand
+    nb = N.new("ShaderNodeTexNoise"); nb.inputs["Scale"].default_value = 0.12; nb.inputs["Detail"].default_value = 4
+    L.new(tc, nb.inputs["Vector"])
+    blot = N.new("ShaderNodeMapRange"); blot.inputs["From Min"].default_value = 0.35
+    blot.inputs["From Max"].default_value = 0.65; blot.inputs["To Min"].default_value = 0.62
+    blot.inputs["To Max"].default_value = 1.18
+    L.new(nb.outputs["Fac"], blot.inputs["Value"])
+    scol = _scale_rgb(nt, scol, blot.outputs["Result"])
+    # Radspuren: zwei dunkle, festgefahrene Bahnen im Abstand der Spurweite um die Fahrlinie, dazu Mittelstreifen der Hufe
+    sp_ = attr(nt, "spur").outputs["Fac"]
+    rut = N.new("ShaderNodeMapRange"); rut.inputs["From Min"].default_value = 0.0
+    rut.inputs["From Max"].default_value = 0.3; rut.inputs["To Min"].default_value = 1.0; rut.inputs["To Max"].default_value = 0.0
+    L.new(mth(nt, "ABSOLUTE", mth(nt, "SUBTRACT", sp_, 0.78)), rut.inputs["Value"])
+    nr = N.new("ShaderNodeTexNoise"); nr.inputs["Scale"].default_value = 1.5
+    L.new(tc, nr.inputs["Vector"])
+    rutm = mth(nt, "MULTIPLY", rut.outputs["Result"], mth(nt, "ADD", mth(nt, "MULTIPLY", nr.outputs["Fac"], 0.6), 0.4))
+    scol = mix_rgb(nt, mth(nt, "MULTIPLY", rutm, 0.55), scol, (0.11, 0.09, 0.065, 1))
+    hoofm = N.new("ShaderNodeMapRange"); hoofm.inputs["From Min"].default_value = 0.0
+    hoofm.inputs["From Max"].default_value = 0.45; hoofm.inputs["To Min"].default_value = 0.35; hoofm.inputs["To Max"].default_value = 0.0
+    L.new(sp_, hoofm.inputs["Value"])
+    scol = mix_rgb(nt, hoofm.outputs["Result"], scol, (0.16, 0.12, 0.08, 1))
+    vh = N.new("ShaderNodeTexVoronoi"); vh.inputs["Scale"].default_value = 3.5
+    L.new(tc, vh.inputs["Vector"])
+    hoof = mth(nt, "LESS_THAN", vh.outputs["Distance"], 0.09)
+    scol = mix_rgb(nt, mth(nt, "MULTIPLY", hoof, 0.45), scol, (0.12, 0.1, 0.07, 1))
+    vd = N.new("ShaderNodeTexVoronoi"); vd.inputs["Scale"].default_value = 1.6
+    L.new(tc, vd.inputs["Vector"])
+    scol = mix_rgb(nt, mth(nt, "LESS_THAN", vd.outputs["Distance"], 0.06), scol, (0.05, 0.035, 0.015, 1))
+    vst = N.new("ShaderNodeTexVoronoi"); vst.inputs["Scale"].default_value = 5.0
+    L.new(tc, vst.inputs["Vector"])
+    scol = mix_rgb(nt, mth(nt, "MULTIPLY", mth(nt, "LESS_THAN", vst.outputs["Distance"], 0.06), 0.8), scol,
+                   (0.6, 0.5, 0.25, 1))
+    col = mix_rgb(nt, sm, col, scol)
+    r = mix_f(nt, sm, r, r2)
+    nmix = N.new("ShaderNodeMix"); nmix.data_type = "VECTOR"
+    L.new(sm, nmix.inputs["Factor"]); L.new(n, nmix.inputs[4]); L.new(n2, nmix.inputs[5])
+    n = nmix.outputs[1]
+    # Sandhöhe: leichte Wellen, Radspuren 2-3 cm eingefahren, Hufabdrücke als kleine Mulden
+    sh = mth(nt, "ADD", mth(nt, "MULTIPLY", nzs.outputs["Fac"], 0.3), 0.38)
+    sh = mth(nt, "SUBTRACT", sh, mth(nt, "MULTIPLY", rutm, 0.5))
+    sh = mth(nt, "SUBTRACT", sh, mth(nt, "MULTIPLY", hoof, 0.25))
+    h = mix_f(nt, sm, h, sh)
     spur = attr(nt, "spur").outputs["Fac"]
     tr = N.new("ShaderNodeMapRange"); tr.inputs["From Min"].default_value = 0.0; tr.inputs["From Max"].default_value = 6.0
     tr.inputs["To Min"].default_value = 0.78
@@ -657,7 +771,7 @@ if BAUKASTEN:
     kit_coll = bpy.data.collections.new("Fassaden_Baukasten")
     scene.collection.children.link(kit_coll)
     data["buildings"] = [b for b in data["buildings"] if b["id"] not in NOT_IN_1890]
-    replaced, SIGNS, _, LANTERNS = fassaden.build(data, kit_coll, KIT_MATS, PATH, skip_ids=NO_WINDOWS | NOT_IN_1890)
+    replaced, SIGNS, _, LANTERNS = fassaden.build(data, kit_coll, KIT_MATS, AXIS, skip_ids=NO_WINDOWS | NOT_IN_1890)
 built = 0
 for b in data["buildings"]:
     pts = [q for _, p in b["s"] for q in p]
@@ -760,7 +874,7 @@ xs = [p[0] for p in PATH]
 ys = [p[1] for p in PATH]
 x0, x1 = min(xs) - KEEP_RADIUS, max(xs) + KEEP_RADIUS
 y0, y1 = min(ys) - KEEP_RADIUS, max(ys) + KEEP_RADIUS
-step = 2.0
+step = 1.0 if "--grob" not in argv else 2.0   # 1 m, damit der Rand der Sandfelder sauber sitzt
 nx, ny = int((x1 - x0) / step) + 1, int((y1 - y0) / step) + 1
 bm = bmesh.new()
 grid = []
@@ -778,6 +892,8 @@ bm.to_mesh(me)
 bm.free()
 sp = me.attributes.new("spur", "FLOAT", "POINT")
 sp.data.foreach_set("value", [dist_to_path(v.co.x, v.co.y) for v in me.vertices])
+sa = me.attributes.new("sand", "FLOAT", "POINT")
+sa.data.foreach_set("value", [sand_mask(v.co.x, v.co.y) for v in me.vertices])
 me.materials.append(M_PAVE)
 for p in me.polygons:
     p.use_smooth = True
@@ -929,7 +1045,7 @@ for b in data["buildings"]:
         g = [q for k, p in b["s"] if k == "ground" for q in p]
         gx = sum(q[0] for q in g) / len(g); gy = sum(q[1] for q in g) / len(g); gz = min(q[2] for q in g)
         # vom Platz weg nach hinten in den Hof
-        d, pnear, _ = __import__("fassaden_analyse").nearest_on_path(gx, gy, PATH)
+        d, pnear, _ = __import__("fassaden_analyse").nearest_on_path(gx, gy, AXIS)
         vx, vy = (gx - pnear[0]) / d, (gy - pnear[1]) / d
         x, y = gx + vx * 14, gy + vy * 14
         seg = 16
@@ -945,6 +1061,140 @@ for b in data["buildings"]:
         print("Brennerei-Schornstein bei", round(x), round(y))
         break
 chim.to_object(KIT_MATS["brick"], scene.collection)
+
+# ---------------------------------------------------------------- Anbinde-Insel in der Platzmitte
+import fassaden as _fk0
+hitch = _fk0.Acc("Anbindebalken")
+iron = _fk0.Acc("Ringe")
+M_WATER = plain_material("Wasser_Traenke", (0.015, 0.02, 0.02), 0.03)
+M_HAY = plain_material("Heu", lin((0.55, 0.47, 0.3)), 0.95)
+_hn = M_HAY.node_tree.nodes
+_hz = _hn.new("ShaderNodeTexNoise"); _hz.inputs["Scale"].default_value = 60.0; _hz.inputs["Detail"].default_value = 8
+_hbump = _hn.new("ShaderNodeBump"); _hbump.inputs["Strength"].default_value = 0.8
+M_HAY.node_tree.links.new(_hz.outputs["Fac"], _hbump.inputs["Height"])
+M_HAY.node_tree.links.new(_hbump.outputs["Normal"], _hn["Principled BSDF"].inputs["Normal"])
+_hmix = _hn.new("ShaderNodeMix"); _hmix.data_type = "RGBA"
+_hmix.inputs["A"].default_value = (*lin((0.35, 0.28, 0.15)), 1); _hmix.inputs["B"].default_value = (*lin((0.66, 0.57, 0.36)), 1)
+M_HAY.node_tree.links.new(_hz.outputs["Fac"], _hmix.inputs["Factor"])
+M_HAY.node_tree.links.new(_hmix.outputs["Result"], _hn["Principled BSDF"].inputs["Base Color"])
+water = bmesh.new()
+WOOD = lin((0.30, 0.21, 0.13))
+WOOD_WET = lin((0.2, 0.14, 0.09))
+rng_h = random.Random(1890)
+
+
+def gz(x, y):
+    return terrain_z(x, y) - 0.03
+
+
+def bar(acc, s0, s1, lat, z0, z1, half_w, tint):
+    """Balken entlang der Fahrlinie von s0 bis s1 (folgt dem Knick der Linie über die Endpunkte)."""
+    xa, ya, _ = path_pt(s0, lat)
+    xb, yb, _ = path_pt(s1, lat)
+    cx, cy = (xa + xb) / 2, (ya + yb) / 2
+    L = math.hypot(xb - xa, yb - ya)
+    wbox(acc, cx, cy, gz(cx, cy) + z0, gz(cx, cy) + z1, L / 2, half_w, math.atan2(yb - ya, xb - xa), tint)
+
+
+n_posts = 0
+# Insel: gepflasterte Oberfläche 15 cm über der Sandfahrbahn
+S0, S1 = ISLAND_S
+ib = bmesh.new()
+rows = []
+ns_, nl_ = int(S1 - S0) + 1, int(2 * ISLAND_W / 0.8) + 1
+for i in range(ns_):
+    row = []
+    for j in range(nl_):
+        x, y, _ = path_pt(S0 + (S1 - S0) * i / (ns_ - 1), -ISLAND_W + 2 * ISLAND_W * j / (nl_ - 1))
+        row.append(ib.verts.new((x, y, terrain_z(x, y) - 0.05 + 0.15)))
+    rows.append(row)
+for i in range(ns_ - 1):
+    for j in range(nl_ - 1):
+        ib.faces.new((rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j]))
+ime = bpy.data.meshes.new("Insel")
+ib.to_mesh(ime); ib.free()
+for nm_, val in (("spur", 10.0), ("sand", 0.0)):
+    at_ = ime.attributes.new(nm_, "FLOAT", "POINT")
+    at_.data.foreach_set("value", [val] * len(ime.vertices))
+ime.materials.append(M_PAVE)
+for pl in ime.polygons:
+    pl.use_smooth = True
+iob = bpy.data.objects.new("Insel", ime)
+scene.collection.objects.link(iob)
+isub = iob.modifiers.new("Unterteilung", "SUBSURF"); isub.subdivision_type = "SIMPLE"; isub.levels = 0
+if hasattr(isub, "use_adaptive_subdivision"):
+    isub.use_adaptive_subdivision = True
+# Bordstein aus Granit rundum
+curb = _fk0.Acc("Bordstein")
+GRANIT = lin((0.62, 0.61, 0.58))
+for sg in (1, -1):
+    s = S0
+    while s < S1 - 0.01:
+        s2 = min(S1, s + 4.0)
+        bar(curb, s, s2, sg * (ISLAND_W + 0.06), -0.2, 0.17, 0.14, GRANIT)
+        s = s2
+for se in (S0 - 0.06, S1 + 0.06):
+    x, y, ang = path_pt(se, 0.0)
+    wbox(curb, x, y, gz(x, y) - 0.2, gz(x, y) + 0.17, 0.14, ISLAND_W + 0.2, ang, GRANIT)
+curb.to_object(KIT_MATS["stone"], scene.collection)
+# Anbindebalken an beiden Längsseiten, Pfosten alle 4,5 m, Lücken zum Durchgehen
+for sg in (1, -1):
+    lat_r = sg * (ISLAND_W - 0.45)
+    s = S0 + 2.5
+    while s + 9.0 < S1 - 2.0:
+        for k in range(3):
+            x, y, ang = path_pt(s + 4.5 * k, lat_r)
+            z = gz(x, y) + 0.15
+            wbox(hitch, x, y, z, z + 1.18, 0.08, 0.08, ang, WOOD)
+            wbox(hitch, x, y, z + 1.18, z + 1.22, 0.1, 0.1, ang, WOOD)
+            rx, ry, _ = path_pt(s + 4.5 * k, lat_r + sg * 0.1)
+            wbox(iron, rx, ry, z + 0.98, z + 1.08, 0.05, 0.015, ang, (1, 1, 1))
+            n_posts += 1
+        bar(hitch, s - 0.25, s + 9.25, lat_r, 0.15 + 0.96, 0.15 + 1.08, 0.06, WOOD)
+        s += 12.0
+# Tränken an beiden Enden der Insel, Heu daneben
+for st in (S0 + 3.2, S1 - 3.2, (S0 + S1) / 2):
+    x, y, ang = path_pt(st, 0.0)
+    z = gz(x, y) + 0.15
+    ca, sa_ = math.cos(ang), math.sin(ang)
+
+    def off(u, v):
+        return x + u * ca - v * sa_, y + u * sa_ + v * ca
+    for u in (-1.0, 1.0):
+        px_, py_ = off(u, 0.0)
+        wbox(hitch, px_, py_, z, z + 0.25, 0.08, 0.36, ang, WOOD_WET)
+    wbox(hitch, x, y, z + 0.25, z + 0.31, 1.3, 0.36, ang, WOOD_WET)
+    for v in (-0.33, 0.33):
+        px_, py_ = off(0.0, v)
+        wbox(hitch, px_, py_, z + 0.25, z + 0.82, 1.3, 0.04, ang, WOOD_WET)
+    for u in (-1.27, 1.27):
+        px_, py_ = off(u, 0.0)
+        wbox(hitch, px_, py_, z + 0.25, z + 0.82, 0.04, 0.33, ang, WOOD_WET)
+    vs_ = [water.verts.new((*off(uu, vv), z + 0.72)) for uu, vv in ((-1.23, -0.29), (1.23, -0.29), (1.23, 0.29), (-1.23, 0.29))]
+    water.faces.new(vs_)
+    for k in range(2):
+        hx, hy, _ = path_pt(st + rng_h.uniform(3.5, 6.5) * (1 if k else -1), rng_h.uniform(-1.6, 1.6))
+        hb = bmesh.new()
+        bmesh.ops.create_uvsphere(hb, u_segments=14, v_segments=8, radius=1.0)
+        for v in hb.verts:
+            n_ = 1.0 + 0.18 * math.sin(7 * v.co.x + 3 * v.co.y) * math.cos(5 * v.co.z)
+            v.co = Vector((v.co.x * 0.7 * n_, v.co.y * 0.55 * n_, max(v.co.z, -0.1) * 0.35 * n_))
+        hme = bpy.data.meshes.new("Heu")
+        hb.to_mesh(hme); hb.free()
+        hme.materials.append(M_HAY)
+        for pl in hme.polygons:
+            pl.use_smooth = True
+        ho = bpy.data.objects.new("Heu", hme)
+        ho.location = (hx, hy, gz(hx, hy) + 0.15)
+        ho.rotation_euler = (0, 0, rng_h.uniform(0, 6.28))
+        scene.collection.objects.link(ho)
+hitch.to_object(KIT_MATS["timber"], scene.collection)
+iron.to_object(KIT_MATS["metal"], scene.collection)
+wme = bpy.data.meshes.new("Traenkwasser")
+water.to_mesh(wme); water.free()
+wme.materials.append(M_WATER)
+scene.collection.objects.link(bpy.data.objects.new("Traenkwasser", wme))
+print("Anbinde-Insel:", n_posts, "Pfosten, 3 Tränken")
 
 # ---------------------------------------------------------------- Himmel (echtes HDRI, CC0) mit Sonne
 # 27.8.1890, 9 Uhr Ortszeit (Drehbuch: Glockenschlag neun Am Sande): Sonne etwa 31° hoch, Azimut etwa 108° (Ostsüdost)
