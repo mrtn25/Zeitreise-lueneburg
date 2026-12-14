@@ -1449,7 +1449,17 @@ if prop_colls:
                 continue
             d = Vector((-fwd.y, fwd.x, 0)) * side
             z = terrain_z(x, y)
-            hit, loc, nrm, *_ = scene.ray_cast(depsgraph, Vector((x, y, z + 1.0)), d, distance=45.0)
+            o_ = Vector((x, y, z + 1.0))
+            for _try in range(8):
+                hit, loc, nrm, _i, hob, _m = scene.ray_cast(depsgraph, o_, d, distance=45.0)
+                if not hit:
+                    break
+                s_h, lat_h = path_sl(loc.x, loc.y)
+                if ISLAND_S[0] - 2 < s_h < ISLAND_S[1] + 2 and abs(lat_h) < ISLAND_W + 1.5:
+                    o_ = loc + d * 0.3   # Insel in der Platzmitte überspringen, Requisiten nur an Hauswände
+                    hit = False
+                    continue
+                break
             if not hit:
                 continue
             base = loc + nrm * 0.7
