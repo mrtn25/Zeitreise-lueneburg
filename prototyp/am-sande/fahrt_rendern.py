@@ -39,7 +39,7 @@ def main():
     out = os.path.join(HERE, "render", "am_sande_360.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(frames, "f_%04d.jpg"),
                     "-i", ton, "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p",
-                    "-r", "30", "-movflags", "+faststart", "-c:a", "copy", "-shortest", out], check=True)
+                    "-r", "30", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
     print("Fertig:", out)
     print("Ansehen: python3 -m http.server 8000, dann http://localhost:8000/player/ im Browser öffnen.")
 
