@@ -13,6 +13,8 @@ Optionen:
   --seconds 40  Länge der Fahrt, Standard 40
   --fps 30      Bilder pro Sekunde, Standard 30
   --frame N     Bild N für --still (Standard: Mitte der Fahrt)
+  --saettigung 1.4   Farbsättigung in der Nachbearbeitung (1 = unverändert)
+  --belichtung 0.15  Belichtung in Blendenstufen
 """
 import json, math, os, random, sys
 
@@ -76,7 +78,7 @@ scene.render.resolution_x = RES
 scene.render.resolution_y = RES // 2
 scene.render.resolution_percentage = 100
 scene.view_settings.view_transform = "AgX"
-scene.view_settings.exposure = 0.0
+scene.view_settings.exposure = opt("--belichtung", 0.15)  # AgX dämpft die Farben, etwas heller
 try:
     scene.view_settings.look = "AgX - Medium High Contrast"
 except TypeError:
@@ -1725,6 +1727,14 @@ def compositor():
     L.new(f.outputs[0], haze.inputs["Factor"])
     L.new(rl.outputs["Image"], haze.inputs["A"])
     img = haze.outputs["Result"]
+    # Sättigung um die Helligkeit herum anheben: AgX und der Dunst machen die Farben sonst stumpf
+    luma = N.new("CompositorNodeRGBToBW")
+    L.new(img, luma.inputs["Image"])
+    sat = N.new("ShaderNodeMix"); sat.data_type = "RGBA"; sat.clamp_factor = False
+    sat.inputs["Factor"].default_value = opt("--saettigung", 1.4)
+    L.new(luma.outputs[0], sat.inputs["A"])
+    L.new(img, sat.inputs["B"])
+    img = sat.outputs["Result"]
     gl = N.new("CompositorNodeGlare")
     try:
         gl.inputs["Type"].default_value = "Bloom"
