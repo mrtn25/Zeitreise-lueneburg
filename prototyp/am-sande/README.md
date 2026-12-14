@@ -1,8 +1,8 @@
 # Prototyp: Am Sande 1890 als 360°-Fahrt
 
-Stand 14.12.2026. Ziel: zeigen, dass die ganze Kette ohne Drohne, ohne Dreh und ohne Budget läuft. Echte Hausformen aus freien Landesdaten, darauf Fassaden aus einem eigenen Baukasten (echte Geometrie), Fotomaterialien, echter Himmel, Kutschfahrt, 360°-Bild.
+Stand 14.12.2026, Prototyp steht. Ziel: zeigen, dass die ganze Kette ohne Drohne, ohne Dreh und ohne Budget läuft. Echte Hausformen aus freien Landesdaten, darauf Fassaden aus einem eigenen Baukasten (echte Geometrie), Fotomaterialien, echter Himmel, Kutschfahrt, 360°-Bild.
 
-**Ergebnis:** eine Minute Kutschfahrt über Am Sande als 360°-Video mit Ton (`render/am_sande_360.mp4`, wird mit `fahrt_rendern.py` erzeugt), dazu ein Player für Browser und VR-Brille (`player/`).
+**Ergebnis:** eine Minute Kutschfahrt über Am Sande als 360°-Video mit Ton: `render/am_sande_360.mp4` (2048 × 1024, 60 s, im Repo). Dazu ein Player für Browser und VR-Brille (`player/`). Gerechnet mit `fahrt_rendern.py` auf 4 CPU-Kernen in gut 9 Stunden (900 Bilder, 15 Bilder/s, auf 30 Bilder/s verdoppelt).
 
 Vorschau-Bilder: `render/flach.jpg` (16:9 aus dem Fahrgastplatz, Blick nach Osten auf St. Johannis) und `render/still.jpg` (360°).
 
