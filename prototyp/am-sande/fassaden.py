@@ -1417,7 +1417,22 @@ def build(data, coll, mats, path, skip_ids=(), seed=1890, max_dist=55.0):
         if f["dist"] < 32 and cl["W"] > 5 and done % 3 == 0:
             p = c.fr.P((f["umin"] + f["umax"]) / 2, f["zb"] + 0.1, 2.25)
             lanterns.append((p, math.atan2(f["n"][1], f["n"][0])))
+        # Schmale Wandteile, die weit über die Hauptwand der Gruppe ragen (z. B. hoher Hausteil hinter einem
+        # niedrigen Ladenanbau in fast gleicher Flucht), baut der Stil nicht mit: die LoD2-Wand bleibt stehen,
+        # 8 cm zurückgesetzt, sonst schaut man durch ein Loch ins dunkle Hausinnere.
+        tx, ty = -f["n"][1], f["n"][0]
+
+        def width_top(p):
+            us = [q[0] * tx + q[1] * ty for q in p]
+            return max(us) - min(us), max(q[2] for q in p)
+        ref_top = max(f["polys"], key=lambda p: width_top(p)[0])
+        ref_top = width_top(ref_top)[1]
         for p in f["polys"]:
+            w_, t_ = width_top(p)
+            if w_ < 3.5 and t_ > ref_top + 3.0:
+                for i, q in enumerate(p):
+                    p[i] = [q[0] - f["n"][0] * 0.08, q[1] - f["n"][1] * 0.08, q[2]]
+                continue
             replaced.add(id(p))
         done += 1
     # Turm von St. Johannis: quadratischer Schaft aus den LoD2-Ecken, Traufe 51 m, Giebel 69,7 m (Ortshöhen relativ)

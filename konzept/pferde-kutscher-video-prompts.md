@@ -59,6 +59,23 @@ Side view of a single horse standing tied to a wooden hitching rail, 1890 northe
 
 Varianten: „grey horse“, „black horse“, „two horses side by side, one eating hay from the ground“, „horse drinking from a wooden trough“.
 
+## 7. Kutscher und Pferde, zweite Fassung (nach dem Prototyp)
+
+Der erste Clip (`prototyp/am-sande/videos/kutscher_lueneburg.mp4`) funktioniert. Im Prototyp sind dabei vier Dinge aufgefallen, die diese Fassung behebt:
+
+- **Länger:** 20 bis 30 s statt 10 s, damit die Schleife sich nicht alle 8 s wiederholt.
+- **Licht wie die Szene:** Sonne von links vorn, später Vormittag, statt flachem Licht.
+- **Kamera waagerecht:** Der erste Clip blickt etwa 10° nach unten, dadurch ist oben die Stadt abgeschnitten.
+- **Weiterer Bildwinkel:** Die Pferde sollen ganz im Bild sein, mit Rand rundherum. Im Clip fehlen sonst Ohren oder Hufe, wenn man in der Brille den Kopf bewegt.
+
+```
+Rear view from the passenger seat of an open 1890 landau carriage, looking straight ahead, camera perfectly level, eye height 2 meters, wide 70 degree lens. In the lower frame the coachman sits on the raised driver's box on the left, seen from behind: black top hat, dark wool coat, holding the reins. Two bay carriage horses walk side by side at a calm walk in black leather collar harness with brass fittings and blinkers, a wooden pole between them, fully visible from ears to hooves with margin around them. Camera locked to the carriage, no camera movement relative to horses and driver. Plain uniform chroma key green background and green ground. Warm late-morning sunlight from the front left at 30 degrees elevation, soft natural shadows on the horses. Photorealistic, natural gait, 16:9, 4K, 30 fps, single continuous shot of 25 seconds, no cuts, start and end in the same stride position.
+```
+
+Beim Einbau dann `build_scene.py -- --video-fov 70 --video-tilt 0` setzen (Bildwinkel und Neigung der neuen Clip-Kamera).
+
+Wenn die Video-KI nur kurze Clips kann: drei Clips à 10 s mit genau diesem Prompt erzeugen, ich verbinde sie über die Schleifensuche in `video_freistellen.py`.
+
 ## Was ich daraus mache
 
 1. Grün freistellen (freie Werkzeuge, z. B. DaVinci Resolve oder Blender-Compositor).
