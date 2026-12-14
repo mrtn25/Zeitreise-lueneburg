@@ -163,7 +163,7 @@ def nearest_on_path(x, y, path=PATH):
     return best
 
 
-def street_facades(buildings, max_dist=55.0, min_facing=0.55, path=PATH):
+def street_facades(buildings, max_dist=55.0, min_facing=0.45, path=PATH):
     """Fassaden, die zur Fahrlinie zeigen und am Boden stehen: (Gebäude, Fassade, Info)."""
     out = []
     for b in buildings:

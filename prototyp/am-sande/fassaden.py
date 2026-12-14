@@ -115,6 +115,9 @@ class Ctx:
 
     def __init__(self, K, fr, rng, tint, var):
         self.K, self.fr, self.rng, self.tint, self.var = K, fr, rng, tint, var
+        self.n_ax = None
+        self.eg = None          # Erdgeschosshöhe (Foto)
+        self.geschosse = None   # Zahl der Obergeschosse unter der Traufe (Foto)
 
     def face(self, mat, pts, want, tint=None, var=None, flag=0.0):
         """pts: (u, z, d) lokal; want: gewünschte Normalrichtung lokal (u, z, d)."""
@@ -229,6 +232,8 @@ def shp(kind, x0, z0, w, h, rise=0.0, seg=10):
         return [(cx + r * math.cos(2 * math.pi * k / 20), cz + r * math.sin(2 * math.pi * k / 20)) for k in range(20)]
     if kind == "rect" or rise <= 0.01:
         return [(x0, z0), (x0 + w, z0), (x0 + w, z0 + h), (x0, z0 + h)]
+    if kind in ("seg", "round"):
+        rise = min(rise, w / 2)  # mehr als ein Halbkreis würde über die Seiten hinausragen
     zs = z0 + h - rise
     pts = [(x0, z0), (x0 + w, z0), (x0 + w, zs)]
     if kind in ("seg", "round"):
@@ -269,7 +274,7 @@ def window(c, kind, x0, z0, w, h, rise=0.0, reveal=0.2, d0=0.0, wall="brick", fc
     if fasche > 0:
         fb = 0.05 if sill else fasche  # unten etwas überstehen lassen, sonst berührt das Loch den Rand
         Q = shp(kind, x0 - fasche, z0 - fb, w + 2 * fasche, h + fasche + fb,
-                rise + (fasche * 0.6 if rise > 0 else 0))
+                rise + ((fasche if kind == "round" else fasche * 0.6) if rise > 0 else 0))
         hole = Q
         c.poly_with_holes("trim", Q, [P], d=d0 + 0.03)
         c.outward_sides("trim", Q, d0, d0 + 0.03)
@@ -446,6 +451,17 @@ def axes(u0, u1, n):
     return [u0 + W * (k + 0.5) / n for k in range(n)]
 
 
+def floors_fit(c, zb, eave, ground_h, floor_h, top_margin=0.6):
+    """Wie floors(), aber mit Foto-Vorgaben (Erdgeschosshöhe, Zahl der Geschosse) und ohne Lücke unter der Traufe."""
+    gh = c.eg or ground_h
+    avail = eave - zb - gh - top_margin
+    if avail < 2.2:  # Traufe kaum über dem Erdgeschoss: kein Obergeschoss
+        return gh, [(zb, zb + gh)]
+    n = c.geschosse or max(1, round(avail / floor_h))
+    fh = avail / n
+    return gh, [(zb, zb + gh)] + [(zb + gh + i * fh, zb + gh + (i + 1) * fh) for i in range(n)]
+
+
 def floors(zb, eave, ground_h, floor_h, top_margin=0.6):
     out = [(zb, zb + ground_h)]
     z = zb + ground_h
@@ -596,77 +612,88 @@ def style_staffel(c, f, cl, n=5, rich=False):
 
 
 def style_volute(c, f, cl):
-    """Verputzter Volutengiebel (Barock), Fenster mit Faschen, Ochsenauge oben."""
-    rng = c.rng
+    """Verputzter Volutengiebel nach dem Sandkrug: breite erste Giebelstufe mit Schnecken an den Fußecken,
+    schmale zweite Stufe mit Rundbogenfenster, halbrunde Bekrönung. Ecklisenen, Faschen, Gesimse."""
     umin, umax, zb = f["umin"], f["umax"], f["zb"]
     W = umax - umin
     eave = cl["eave"]
-    G = max(cl["apex"] - eave, 0.5 * W)
     mu = umin + W / 2
-    pts_l = []
-    # Viertelkreis-Voluten in zwei Stufen, dann Dreieck
-    t1u, t1z = umin + 0.22 * W, eave + 0.5 * G
-    for k in range(0, 9):
-        a = math.pi / 2 * k / 8
-        pts_l.append((t1u - (t1u - umin) * math.cos(a), eave + (t1z - eave) * math.sin(a)))
-    t2u, t2z = umin + 0.36 * W, eave + 0.85 * G
-    pts_l.append((t1u + 0.0, t1z + 0.25))
-    for k in range(0, 9):
-        a = math.pi / 2 * k / 8
-        pts_l.append((t2u - (t2u - t1u) * math.cos(a), t1z + 0.25 + (t2z - t1z - 0.25) * math.sin(a)))
-    pts_l.append((t2u, t2z + 0.15))
-    apex = (mu, eave + G + 0.4)
-    # Reihenfolge: rechts unten -> rechts oben -> Spitze -> links oben -> links unten
-    right_up = [(2 * mu - u, z) for u, z in pts_l]
-    outline = [(umin, zb), (umax, zb)] + right_up + [apex] + pts_l[::-1]
     holes = []
-    gh = 3.9
-    fl = floors(zb, eave, gh, 3.1)
-    n_ax = max(2, round(W / 1.7))
+    gh, fl = floors_fit(c, zb, eave, 4.2, 3.3, top_margin=0.3)
+    ge = fl[-1][1] + 0.3
+    H = max(cl["apex"] + 0.5 - ge, 0.8 * W)            # Giebelhöhe über dem Hauptgesims
+    i1 = 0.09 * W                                      # Einzug der ersten Stufe
+    h1 = 0.42 * H
+    z1 = ge + h1
+    w2 = max(1.7, 0.34 * W)                            # Breite der zweiten Stufe
+    z2 = ge + 0.72 * H
+    rc = w2 / 2
+    xa, xb = umax - i1, mu + w2 / 2
+    right = [(umax, ge)]
+    for k in range(1, 7):                              # Kehle am Fuß (sitzt hinter der Schnecke)
+        a_ = math.pi / 2 * k / 6
+        right.append((umax - i1 * math.sin(a_), ge + 1.0 * (1 - math.cos(a_))))
+    right.append((xa, z1))
+    for k in range(1, 9):                              # Schulter zur zweiten Stufe
+        a_ = math.pi / 2 * k / 8
+        right.append((xb + (xa - xb) * math.cos(a_), z1 + 0.25 + 1.1 * math.sin(a_)))
+    right.append((xb, z2))
+    crown = [(mu + rc * math.cos(math.pi * k / 12), z2 + rc * math.sin(math.pi * k / 12)) for k in range(1, 12)]
+    left = [(2 * mu - u, z) for u, z in right]
+    outline = [(umin, zb), (umax, zb)] + right + crown + left[::-1]
+    n_ax = c.n_ax or max(2, round(W / 1.8))
     axs = axes(umin, umax, n_ax)
     ground_floor(c, f, umin, umax, zb, gh, "plaster", holes, n_ax, axs, "plaster")
-    for (z0, z1) in fl[1:]:
-        for u in axs:
-            holes.append(window(c, "rect", u - 0.52, z0 + 0.85, 1.04, min(1.9, z1 - z0 - 1.05), wall="plaster",
-                                fasche=0.13))
+    for (z0, z1_) in fl[1:]:
+        fh = z1_ - z0
+        wh = min(2.0, fh - 1.1)
+        for u in (axs if wh > 0.7 else []):
+            holes.append(window(c, "rect", u - 0.52, z0 + 0.85, 1.04, wh, wall="plaster", fasche=0.13))
         cornice(c, "trim", umin, umax, z0 - 0.05, 0.45)
-    ge = max(fl[-1][1], eave)
-    cornice(c, "trim", umin, umax, ge - 0.1, 0.9)
-    # Giebelfenster
-    gz = ge + 0.6
-    gaxs = [u for u in axs if abs(u - mu) < (0.36 * W)]
-    while gz + 1.6 < eave + 0.85 * G - 0.4:
-        width_here = (t1u if gz < t1z else t2u) - umin
-        for u in gaxs:
-            if abs(u - mu) + 0.6 < W / 2 - width_here:
-                holes.append(window(c, "rect", u - 0.45, gz, 0.9, 1.45, wall="plaster", fasche=0.12, sill=True))
-        cornice(c, "trim", t1u if gz < t1z else t2u, 2 * mu - (t1u if gz < t1z else t2u), gz + 2.0, 0.4)
-        gz += 2.4
-    oz = eave + 0.85 * G - 0.3
-    if oz - 0.9 > ge:
-        holes.append(window(c, "circle", mu - 0.35, oz - 0.7, 0.7, 0.7, wall="plaster", fasche=0.1, sill=False,
-                            curtain=False))
+    cornice(c, "trim", umin, umax, ge - 0.12, 0.9)
+    # erste Giebelstufe: bis zu so viele Fenster wie Achsen, enger gestellt
+    avail = W / 2 - i1 - 0.3
+    n1 = max(1, min(len(axs), int(2 * avail / 1.5)))
+    sp = min(2.0, (2 * avail - 0.85) / max(n1 - 1, 1))
+    wh1 = min(1.45, h1 - 0.95)
+    if wh1 > 0.7:
+        for k in range(n1):
+            u = mu + (k - (n1 - 1) / 2) * sp
+            holes.append(window(c, "rect", u - 0.42, ge + 0.5, 0.84, wh1, wall="plaster", fasche=0.11))
+    cornice(c, "trim", 2 * mu - xa, xa, z1 - 0.05, 0.45)
+    # zweite Stufe: ein Rundbogenfenster
+    wh2 = min(1.5, z2 - z1 - 0.95)
+    if wh2 > 0.8 and w2 > 1.3:
+        holes.append(window(c, "round", mu - 0.38, z1 + 0.55, 0.76, wh2, 0.38, wall="plaster", fasche=0.1))
+    cornice(c, "trim", mu - rc, mu + rc, z2 - 0.05, 0.35)
     c.poly_with_holes("plaster", outline, holes)
-    c.outward_sides("plaster", outline, 0.0, -0.4, edges=lambda p, q: min(p[1], q[1]) > eave - 0.3)
-    # Abdeckgesims entlang der Giebelkontur
-    contour = right_up + [apex] + pts_l[::-1]
+    c.outward_sides("plaster", outline, 0.0, -0.4, edges=lambda p, q: min(p[1], q[1]) > ge - 0.3)
+    # Abdeckprofil entlang der Kontur
+    contour = right + crown + left[::-1]
     for p, q in zip(contour, contour[1:]):
         c.strip("trim", p, q, [(-0.02, -0.4), (-0.02, 0.06), (0.06, 0.09), (0.1, 0.0), (0.1, -0.4)], caps=False)
-    # Schnecken
-    for u, z, s in ((t1u, t1z + 0.12, 1), (2 * mu - t1u, t1z + 0.12, -1), (umin + 0.12, eave + 0.3, 1),
-                    (umax - 0.12, eave + 0.3, -1)):
-        r = 0.28
-        ring = [(u + r * math.cos(2 * math.pi * k / 14), z + r * math.sin(2 * math.pi * k / 14)) for k in range(14)]
+    # Ecklisenen am Haus und an der ersten Giebelstufe
+    for u0, u1 in ((umin, umin + 0.32), (umax - 0.32, umax)):
+        c.box("trim", u0, u1, zb + 0.5, ge - 0.12, -0.01, 0.06)
+    for u0, u1 in ((2 * mu - xa, 2 * mu - xa + 0.26), (xa - 0.26, xa)):
+        c.box("trim", u0, u1, ge + 0.9, z1 - 0.05, -0.01, 0.06)
+    # Schnecken an den Fußecken: Scheibe, Ring, Auge
+    for sgn in (1, -1):
+        cu, cz = mu + sgn * (W / 2 - 0.42), ge + 0.5
+        for r, dd in ((0.46, 0.1), (0.3, 0.16), (0.13, 0.22)):
+            ring = [(cu + r * math.cos(2 * math.pi * k / 18), cz + r * math.sin(2 * math.pi * k / 18)) for k in range(18)]
+            c.poly_with_holes("trim", ring, [], d=dd)
+            c.outward_sides("trim", ring, dd - 0.06, dd)
+        # kleine Schnecken an den Schultern
+        su, sz = mu + sgn * (xa - mu - 0.1), z1 + 0.3
+        ring = [(su + 0.2 * math.cos(2 * math.pi * k / 14), sz + 0.2 * math.sin(2 * math.pi * k / 14)) for k in range(14)]
         c.poly_with_holes("trim", ring, [], d=0.12)
         c.outward_sides("trim", ring, 0.0, 0.12)
-    # Bekrönung
-    c.box("trim", mu - 0.2, mu + 0.2, apex[1], apex[1] + 0.3, -0.2, 0.15)
-    ball = [(mu + 0.17 * math.cos(2 * math.pi * k / 12), apex[1] + 0.5 + 0.17 * math.sin(2 * math.pi * k / 12))
-            for k in range(12)]
-    c.poly_with_holes("trim", ball, [], d=0.1)
-    c.outward_sides("trim", ball, -0.1, 0.1)
+    # Bekrönung: kleine Deckplatte
+    top = z2 + rc
+    c.box("trim", mu - 0.35, mu + 0.35, top, top + 0.18, -0.3, 0.12)
+    c.box("trim", mu - 0.2, mu + 0.2, top + 0.18, top + 0.32, -0.2, 0.08)
     return outline
-
 
 def style_schweif(c, f, cl):
     """Backstein-Schweifgiebel (16. Jh., wie Am Sande 20–22 heute): geschwungene Kontur, halbrunder Aufsatz,
@@ -694,7 +721,7 @@ def style_schweif(c, f, cl):
     holes = []
     gh = 4.0
     fl = floors(zb, eave, gh, 3.1)
-    n_ax = max(2, round(W / 1.6))
+    n_ax = c.n_ax or max(2, round(W / 1.6))
     axs = axes(umin, umax, n_ax)
     ground_floor(c, f, umin, umax, zb, gh, "brick", holes, n_ax, axs, "brick")
     for (z0, z1) in fl[1:]:
@@ -756,22 +783,27 @@ def style_putz_traufe(c, f, cl, rich=False, pediment=False):
     outline = [(umin, zb), (umax, zb)] + [(u, min(z, eave + 0.02)) for u, z in reversed(f["top"])]
     outline = _dedupe(outline)
     holes = []
-    gh = 4.0
-    fl = floors(zb, eave, gh, 3.35 if rich else 3.1, top_margin=0.9)
-    n_ax = max(2, round(W / 1.75))
+    if c.eg or c.geschosse:
+        gh, fl = floors_fit(c, zb, eave, 4.0, 3.35 if rich else 3.1, top_margin=0.6)
+    else:
+        gh = 4.0
+        fl = floors(zb, eave, gh, 3.35 if rich else 3.1, top_margin=0.9)
+    n_ax = c.n_ax or max(2, round(W / 1.75))
     axs = axes(umin, umax, n_ax)
     ground_floor(c, f, umin, umax, zb, gh, "plaster", holes, n_ax, axs, "plaster")
     for j, (z0, z1) in enumerate(fl[1:], start=1):
         last = j == len(fl) - 1
-        wh = min(2.1 if j == 1 else 1.85, z1 - z0 - 1.05)
-        if last and len(fl) > 3:
+        fh = z1 - z0
+        so = 0.85 if fh >= 2.6 else 0.22 * fh          # Brüstung
+        wh = min(2.1 if j == 1 else 1.85, fh - 1.05) if fh >= 2.6 else 0.66 * fh
+        if last and len(fl) > 3 and fh >= 2.6:
             wh = min(1.5, wh)
         for k, u in enumerate(axs):
-            if not fits(f, u - 0.9, u + 0.9, z0 + 0.85 + wh + 0.8):
+            if not fits(f, u - 0.9, u + 0.9, z0 + so + wh + 0.8):
                 continue
-            holes.append(window(c, "rect", u - 0.55, z0 + 0.85, 1.1, wh, wall="plaster", fasche=0.15))
-            if j == 1 and (rich or rng.random() < 0.5):
-                top = z0 + 0.85 + wh + 0.15
+            holes.append(window(c, "rect", u - 0.55, z0 + so, 1.1, wh, wall="plaster", fasche=0.15))
+            if j == 1 and fh >= 2.6 and (rich or rng.random() < 0.5):
+                top = z0 + so + wh + 0.15
                 if rich and k % 2 == 0:
                     # Dreiecksverdachung
                     for A, B in (((u - 0.82, top + 0.1), (u, top + 0.55)), ((u, top + 0.55), (u + 0.82, top + 0.1))):
@@ -836,7 +868,7 @@ def style_brick_traufe(c, f, cl):
     holes = []
     gh = 3.9
     fl = floors(zb, eave, gh, 3.1, top_margin=0.8)
-    n_ax = max(2, round(W / 1.7))
+    n_ax = c.n_ax or max(2, round(W / 1.7))
     axs = axes(umin, umax, n_ax)
     ground_floor(c, f, umin, umax, zb, gh, "brick", holes, n_ax, axs, "brick")
     for (z0, z1) in fl[1:]:
@@ -952,6 +984,48 @@ def style_tower(c, f, cl):
     return outline
 
 
+def style_spitz(c, f, cl):
+    """Schlichtes Putzhaus mit spitzem Giebel (Satteldach zur Straße), Faschen, Ortgangprofil."""
+    umin, umax, zb = f["umin"], f["umax"], f["zb"]
+    W = umax - umin
+    eave = cl["eave"]
+    mu = umin + W / 2
+    apex = max(cl["apex"], eave + 0.5 * W)
+    outline = [(umin, zb), (umax, zb), (umax, eave), (mu, apex), (umin, eave)]
+    holes = []
+    gh = 3.8
+    fl = floors(zb, eave, gh, 3.0, top_margin=0.4)
+    n_ax = c.n_ax or max(2, round(W / 1.8))
+    axs = axes(umin, umax, n_ax)
+    ground_floor(c, f, umin, umax, zb, gh, "plaster", holes, n_ax, axs, "plaster")
+    for (z0, z1) in fl[1:]:
+        for u in axs:
+            holes.append(window(c, "rect", u - 0.5, z0 + 0.8, 1.0, min(1.75, z1 - z0 - 1.0), wall="plaster",
+                                fasche=0.12))
+        band(c, "trim", umin, umax, z0 - 0.06, 0.12, 0.05)
+    ge = max(fl[-1][1], eave)
+    cornice(c, "trim", umin, umax, ge - 0.12, 0.6)
+    # Giebel: Fensterreihen, solange sie unter die Dachschrägen passen
+    gz = ge + 0.6
+    while True:
+        half = (apex - (gz + 1.75)) / (apex - eave) * W / 2  # halbe Breite des Giebels oberhalb des Fensters
+        row = [u for u in axs if abs(u - mu) + 0.75 < half]
+        if not row:
+            if half > 0.6 and gz + 1.2 < apex - 0.6:
+                holes.append(window(c, "rect", mu - 0.35, gz, 0.7, 1.0, wall="plaster", fasche=0.1))
+            break
+        for u in row:
+            holes.append(window(c, "rect", u - 0.45, gz, 0.9, 1.4, wall="plaster", fasche=0.12))
+        gz += 2.4
+    c.poly_with_holes("plaster", outline, holes, flag=1.0)
+    # Ortgang: weißes Profil entlang der Dachschrägen, Dach ragt leicht vor
+    for A, B in (((umin - 0.15, eave - 0.1), (mu, apex + 0.12)), ((mu, apex + 0.12), (umax + 0.15, eave - 0.1))):
+        c.strip("trim", A, B, [(-0.05, -0.3), (-0.05, 0.12), (0.12, 0.16), (0.16, -0.3)])
+    c.box("stone", umin, umax, zb - 0.3, zb + 0.45, -0.01, 0.05, tint=(0.4, 0.39, 0.36))
+    downpipe(c, umin + 0.15, zb, eave)
+    return outline
+
+
 def style_fachwerk(c, f, cl):
     """Fachwerk: Putzgefache hell, Hölzer dunkel, Geschosse vorkragend."""
     rng = c.rng
@@ -964,7 +1038,7 @@ def style_fachwerk(c, f, cl):
     holes = []
     gh = 3.6
     fl = floors(zb, eave, gh, 2.8, top_margin=0.3)
-    n_ax = max(2, round(W / 1.55))
+    n_ax = c.n_ax or max(2, round(W / 1.55))
     axs = axes(umin, umax, n_ax)
     # Erdgeschoss massiv verputzt
     gf_outline = [(umin, zb), (umax, zb), (umax, zb + gh), (umin, zb + gh)]
@@ -1093,9 +1167,13 @@ HAUS = {
     24: dict(stil="putz", sign="Eisenwaaren", farbe=(0.95, 0.94, 0.9)),
     25: dict(stil="putz", rich=True, gf="wohn", sign="Hotel", wallsign=True),
     26: dict(stil="putz"),
-    27: dict(stil="volute", sign="Zum Sandkrug", farbe=(0.95, 0.9, 0.72)),
-    28: dict(stil="putz", gf="wohn", farbe=(0.95, 0.94, 0.91)),
-    29: dict(stil="putz", rich=True, sign="Tuchhandlung"),
+    # 27-29 nach Foto (Blick nach Osten auf St. Johannis): Sandkrug cremefarbener Volutengiebel mit 3 Achsen und
+    # Schriftzug über dem Erdgeschoss, schmales weißes Spitzgiebelhaus, breites weißes Traufhaus mit Kranzgesims
+    27: dict(stil="volute", gf="wohn", achsen=3, eg=4.4, geschosse=1, sign="Zum Sandkrug", wallsign=True,
+             schild_z=3.75,
+             farbe=(0.96, 0.91, 0.72)),
+    28: dict(stil="spitz", achsen=2, gf="laden", farbe=(0.97, 0.97, 0.96)),
+    29: dict(stil="putz", rich=True, achsen=3, gf="laden", eg=2.9, geschosse=3, sign="Tuchhandlung", farbe=(0.97, 0.96, 0.94)),
     30: dict(stil="fachwerk", sign="Buchdruckerei"),
     31: dict(stil="putz"),
     32: dict(stil="staffel", n=5),                           # Vorgänger (Neubau erst 1909)
@@ -1161,6 +1239,8 @@ def build(data, coll, mats, path, skip_ids=(), seed=1890, max_dist=55.0):
         # Hauptfassade am Platz hat das Schild, Nebenfassaden nicht
         main = f["dist"] < 30
         stil = cfg["stil"]
+        if stil == "spitz" and not cl["gable"]:
+            stil = "putz"
         if stil == "staffel" and not cl["gable"]:
             stil = "backstein"
         if stil in ("volute", "schweif") and not cl["gable"]:
@@ -1179,6 +1259,9 @@ def build(data, coll, mats, path, skip_ids=(), seed=1890, max_dist=55.0):
         c.niche_mat = "niche" if cfg.get("niche", "white" if rng.random() < 0.55 else "brick") == "white" else "brick"
         c.sign = cfg.get("sign") if main else None
         c.gf = cfg.get("gf")
+        c.n_ax = cfg.get("achsen")
+        c.eg = cfg.get("eg")
+        c.geschosse = cfg.get("geschosse")
         c.awning = main and f["n"][1] < -0.3 and rng.random() < 0.6  # Südseite des Platzes? Markise nur bei Sonne
         c.signs, c.awnings = [], []
         if stil == "staffel":
@@ -1191,10 +1274,12 @@ def build(data, coll, mats, path, skip_ids=(), seed=1890, max_dist=55.0):
             style_brick_traufe(c, f, cl)
         elif stil == "schweif":
             style_schweif(c, f, cl)
+        elif stil == "spitz":
+            style_spitz(c, f, cl)
         else:
             style_putz_traufe(c, f, cl, cfg.get("rich", False), cfg.get("pediment", False))
         if cfg.get("wallsign") and main and c.sign:
-            zz = f["zb"] + 4.0 + 3.1 + 0.25
+            zz = f["zb"] + cfg.get("schild_z", 4.0 + 3.1 + 0.25)
             c.signs.append((c.sign.upper(), (f["umin"] + f["umax"]) / 2, zz, 0.0, 0.42))
         for s in c.signs:
             if s[0]:
