@@ -1415,6 +1415,60 @@ for f in range(scene.frame_start, scene.frame_end + 1, max(1, FPS // 2)):
     rig.keyframe_insert("rotation_euler", frame=f)
 print(f"Fahrt: {SECONDS} s, {SPEED * SECONDS:.0f} m von {total:.0f} m Fahrlinie")
 
+# ---------------------------------------------------------------- Kutscher und Pferde als Video-Card (KI-Video, freigestellt)
+# Greenscreen-Clip (videos/kutscher_lueneburg.mp4) mit video_freistellen.py als PNG-Folge mit Alpha freigestellt.
+# Die Card hängt fest an der Kutsche, in Blickrichtung etwas nach unten geneigt wie die Kamera im Clip.
+VIDEO_DIR = os.path.join(HERE, "videos", "kutscher_alpha")
+KUTSCHER_VIDEO = os.path.isdir(VIDEO_DIR) and "--ohne-video" not in argv
+VIDEO_FOV = opt("--video-fov", 52.0)    # geschätzter horizontaler Bildwinkel des Clips
+VIDEO_TILT = opt("--video-tilt", 9.5)   # so weit blickt die Clip-Kamera nach unten (Grad)
+if KUTSCHER_VIDEO:
+    frames = sorted(f for f in os.listdir(VIDEO_DIR) if f.endswith(".png"))
+    vimg = bpy.data.images.load(os.path.join(VIDEO_DIR, frames[0]))
+    vimg.source = "SEQUENCE"
+    vimg.alpha_mode = "STRAIGHT"
+    vm, vnt, vb = node_mat("Kutscher_Video")
+    VN, VL = vnt.nodes, vnt.links
+    for n_ in [n_ for n_ in VN if n_.type == "BSDF_PRINCIPLED"]:
+        VN.remove(n_)
+    vtex = VN.new("ShaderNodeTexImage"); vtex.image = vimg
+    vtex.image_user.frame_duration = len(frames)
+    vtex.image_user.frame_start = 1
+    vtex.image_user.use_cyclic = True
+    vtex.image_user.use_auto_refresh = True
+    vtex.interpolation = "Cubic"
+    vem = VN.new("ShaderNodeEmission"); vem.inputs["Strength"].default_value = opt("--video-hell", 1.15)
+    VL.new(vtex.outputs["Color"], vem.inputs["Color"])
+    vtr = VN.new("ShaderNodeBsdfTransparent")
+    vmix = VN.new("ShaderNodeMixShader")
+    VL.new(vtex.outputs["Alpha"], vmix.inputs["Fac"])
+    VL.new(vtr.outputs["BSDF"], vmix.inputs[1]); VL.new(vem.outputs["Emission"], vmix.inputs[2])
+    vout = [n_ for n_ in VN if n_.type == "OUTPUT_MATERIAL"][0]
+    VL.new(vmix.outputs["Shader"], vout.inputs["Surface"])
+    D = 4.0
+    Wc = 2 * D * math.tan(math.radians(VIDEO_FOV) / 2)
+    Hc = Wc * 9 / 16
+    vme = bpy.data.meshes.new("Kutscher_Video")
+    vme.from_pydata([(-Wc / 2, 0, -Hc / 2), (Wc / 2, 0, -Hc / 2), (Wc / 2, 0, Hc / 2), (-Wc / 2, 0, Hc / 2)], [], [(0, 1, 2, 3)])
+    uvl = vme.uv_layers.new(name="UVMap")
+    for li, uv in zip(range(4), ((0, 0), (1, 0), (1, 1), (0, 1))):
+        uvl.data[li].uv = uv
+    vme.materials.append(vm)
+    vob = bpy.data.objects.new("Kutscher_Video", vme)
+    scene.collection.objects.link(vob)
+    vob.parent = rig
+    t_ = math.radians(VIDEO_TILT)
+    vob.location = (0, D * math.cos(t_), -D * math.sin(t_))
+    vob.rotation_euler = (-t_, 0, 0)
+    for attr_ in ("visible_shadow", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter"):
+        if hasattr(vob, attr_):
+            setattr(vob, attr_, False)
+    # Der Clip bringt seinen eigenen Bock samt Lehne mit: die Platzhalter ausblenden
+    for nm_ in ("Bocklehne", "Messingstange", "Bock", "Spritzbrett"):
+        if nm_ in bpy.data.objects:
+            bpy.data.objects[nm_].hide_render = True
+    print("Kutscher-Video:", len(frames), "Bilder, Bildwinkel", VIDEO_FOV, "Grad")
+
 # ---------------------------------------------------------------- Requisiten (Poly Haven, CC0) an den Hausfronten
 MODELS = os.path.join(HERE, "assets", "polyhaven", "modelle")
 prop_colls = {}
@@ -1549,8 +1603,10 @@ if "--flat" in argv:
     # Normale 16:9-Ansicht aus dem Fahrgastplatz, zum Vergleich mit dem Referenzbild
     cam_data.type = "PERSP"
     cam_data.sensor_fit = "HORIZONTAL"
-    cam_data.angle = math.radians(opt("--fov", 75.0))
-    cam.rotation_euler = (math.radians(opt("--tilt", 88.0)), 0, math.radians(opt("--pan", 0.0)))
+    # mit Kutscher-Video: Bildwinkel und Neigung wie die Clip-Kamera, dann deckt die Card genau das Bild
+    cam_data.angle = math.radians(opt("--fov", VIDEO_FOV if KUTSCHER_VIDEO else 75.0))
+    cam.rotation_euler = (math.radians(opt("--tilt", 90.0 - VIDEO_TILT if KUTSCHER_VIDEO else 88.0)), 0,
+                          math.radians(opt("--pan", 0.0)))
     scene.render.resolution_x = opt("--res", 1920)
     scene.render.resolution_y = int(scene.render.resolution_x * 9 / 16)
     scene.frame_set(opt("--frame", 1))

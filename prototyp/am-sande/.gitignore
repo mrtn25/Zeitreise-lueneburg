@@ -5,3 +5,4 @@ render/frames/
 __pycache__/
 render/test*.png
 render/*.png
+videos/*_alpha/
