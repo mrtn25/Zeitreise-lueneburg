@@ -63,6 +63,15 @@ Vorschau-Bilder: `render/flach.jpg` (16:9 aus dem Fahrgastplatz, Blick nach Oste
    - Mac: im Ordner `prototyp/am-sande` `python3 -m http.server 8000` starten, dann im Browser `http://localhost:8000/player/` öffnen. Mit der Maus ziehen oder Pfeiltasten zum Umschauen, Mausrad zoomt.
    - VR-Brille (z. B. Meta Quest): Mac und Brille im selben WLAN, im Quest-Browser `http://<IP des Macs>:8000/player/` öffnen und „Brille (VR)“ drücken. Oder die MP4 auf die Brille kopieren und in einem 360°-Player (z. B. Skybox, Meta Quest TV) als „360° mono“ abspielen; das `_360` im Dateinamen erkennen viele Player.
 
+## Variante 2035
+
+`zukunft_2035.py` setzt das Zukunftsbild über dieselben Häuser, mit derselben Fahrlinie und Kamera wie 1890. Ohne Schalter entsteht weiter 1890.
+
+- Standbild vom Westende des Platzes: `... -b -P build_scene.py -- --jahr 2035 --flat --platzblick --sun-az 205 --dunst 0.15`. Ohne `--jahr 2035` entsteht derselbe Blick für 1890.
+- 360°-Bild oder Fahrt: `--jahr 2035 --still` oder `--jahr 2035 --video`. `--bus-start` legt fest, wo der entgegenkommende Bus startet. `--video` schreibt nach `render/frames/` und überspringt vorhandene Bilder, deshalb die Bilder von 1890 vorher wegräumen.
+- Vorlage ist "Lüneburg 2045" (Reinventing Society & Render Vision, CC BY-NC-SA 4.0). Die Szene ist eine Ableitung davon, siehe `assets/referenz/zukunft/LIZENZ.md`.
+- Es fehlen noch: heutige Fassaden für die nach 1890 gebauten Häuser, Menschen (als Video), der Bus von innen, Wandbild und Dachgewächshaus.
+
 ## Was noch fehlt (ehrlich)
 
 - Die Fassaden sind **nach Hausart** gebaut, nicht nach Foto jedes Hauses. Fensterzahl, Giebelstufen und Farben sind plausibel, aber nicht Haus für Haus geprüft. Nächster Schritt: Commons-Fotos (sobald der Download wieder geht) oder ein iPhone-Rundgang, dann je Haus nachjustieren.

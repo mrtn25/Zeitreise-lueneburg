@@ -15,6 +15,8 @@ Optionen:
   --frame N     Bild N für --still (Standard: Mitte der Fahrt)
   --saettigung 1.4   Farbsättigung in der Nachbearbeitung (1 = unverändert)
   --belichtung 0.15  Belichtung in Blendenstufen
+  --jahr 2035   Zukunftsbild über denselben Gebäuden (zukunft_2035.py), Standard 1890
+  --platzblick  mit --flat: fester Blick vom Westende über den Platz auf St. Johannis
 """
 import json, math, os, random, sys
 
@@ -37,6 +39,7 @@ RES = opt("--res", 4096)
 SAMPLES = opt("--samples", 64)
 SECONDS = opt("--seconds", 40)
 FPS = opt("--fps", 30)
+JAHR = opt("--jahr", 1890)
 SPEED = 2.2           # m/s, Kutsche im Schritt
 EYE = 1.9             # Augenhöhe auf der Kutschbank über dem Pflaster
 KEEP_RADIUS = 170.0   # Gebäude in diesem Abstand zur Fahrlinie werden gebaut
@@ -171,6 +174,8 @@ PATH = [path_pt(min(i * 3.0, _L_AXIS), lane_offset(i * 3.0))[:2] for i in range(
 
 
 def sand_mask(x, y):
+    if JAHR != 1890:
+        return 0.0   # 2035: Pflaster über die ganze Breite
     s_, lat = path_sl(x, y)
     return _smooth(SQUARE_S[0] - 6, SQUARE_S[0], s_) * (1 - _smooth(SQUARE_S[1], SQUARE_S[1] + 6, s_))
 
@@ -760,7 +765,8 @@ def copper_material():
     N, L = nt.nodes, nt.links
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.6; nz.inputs["Detail"].default_value = 8
     L.new(N.new("ShaderNodeNewGeometry").outputs["Position"], nz.inputs["Vector"])
-    col = mix_rgb(nt, nz.outputs["Fac"], (*lin((0.08, 0.085, 0.08)), 1), (*lin((0.17, 0.2, 0.18)), 1))
+    dunkel, hell = ((0.08, 0.085, 0.08), (0.17, 0.2, 0.18)) if JAHR == 1890 else ((0.24, 0.42, 0.36), (0.45, 0.63, 0.54))
+    col = mix_rgb(nt, nz.outputs["Fac"], (*lin(dunkel), 1), (*lin(hell), 1))
     L.new(col, bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = 0.55
     bsdf.inputs["Metallic"].default_value = 0.3
@@ -778,12 +784,16 @@ M_COPPER = copper_material()
 # ---------------------------------------------------------------- Gebäude
 # Kirchen ohne Fensterraster; was es 1890 noch nicht gab, wird nicht gebaut (research/1890/faktencheck.md)
 NO_WINDOWS = {"DENILD8700002yTP", "DENILD8700002A7h"}   # St. Johannis, St. Nicolai
-NOT_IN_1890 = {"DENILD8700002wzU"}                       # Wasserturm (1907)
+NOT_IN_1890 = {"DENILD8700002wzU"} if JAHR == 1890 else set()   # Wasserturm (1907)
 coll = bpy.data.collections.new("Gebaeude_LoD2")
 scene.collection.children.link(coll)
 replaced, SIGNS, LANTERNS = set(), [], []
 if BAUKASTEN:
     import fassaden
+    if JAHR == 2035:
+        import zukunft_2035
+        zukunft_2035.fenster_merken()
+        fassaden.GIEBEL_ZU = True
     kit_coll = bpy.data.collections.new("Fassaden_Baukasten")
     scene.collection.children.link(kit_coll)
     data["buildings"] = [b for b in data["buildings"] if b["id"] not in NOT_IN_1890]
@@ -831,6 +841,8 @@ for b in data["buildings"]:
                 v = loop.vert.co
                 loop[uv_layer].uv = ((Vector((v.x, v.y)) - a).dot(d), v.z - zmin)
         else:
+            if JAHR != 1890:
+                f.normal_update()   # sonst ist die Normale (0, 0, 0) und die Ziegelreihen laufen schräg
             n = f.normal
             # entlang der Falllinie messen, damit die Ziegelreihen parallel zur Traufe laufen
             down = Vector((n.x, n.y)).normalized() if Vector((n.x, n.y)).length > 1e-6 else Vector((0, 1))
@@ -1057,7 +1069,7 @@ for b in data["buildings"]:
         wbox(chim, x, y, zt - 1.5, zt + rng_c.uniform(0.8, 1.6), 0.3, 0.4, ang)
 # Brennerei Wiegels, Am Sande 22: 30 m Schornstein um 1865 im Hof
 for b in data["buildings"]:
-    if "Am Sande 22" in b.get("addr", []):
+    if JAHR == 1890 and "Am Sande 22" in b.get("addr", []):
         g = [q for k, p in b["s"] if k == "ground" for q in p]
         gx = sum(q[0] for q in g) / len(g); gy = sum(q[1] for q in g) / len(g); gz = min(q[2] for q in g)
         # vom Platz weg nach hinten in den Hof
@@ -1538,7 +1550,7 @@ print(f"Fahrt: {SECONDS} s, {SPEED * SECONDS:.0f} m von {total:.0f} m Fahrlinie"
 # Greenscreen-Clip (videos/kutscher_lueneburg.mp4) mit video_freistellen.py als PNG-Folge mit Alpha freigestellt.
 # Die Card hängt fest an der Kutsche, in Blickrichtung etwas nach unten geneigt wie die Kamera im Clip.
 VIDEO_DIR = os.path.join(HERE, "videos", "kutscher_alpha")
-KUTSCHER_VIDEO = os.path.isdir(VIDEO_DIR) and "--ohne-video" not in argv
+KUTSCHER_VIDEO = JAHR == 1890 and os.path.isdir(VIDEO_DIR) and "--ohne-video" not in argv
 VIDEO_FOV = opt("--video-fov", 52.0)    # geschätzter horizontaler Bildwinkel des Clips
 VIDEO_TILT = opt("--video-tilt", 9.5)   # so weit blickt die Clip-Kamera nach unten (Grad)
 if KUTSCHER_VIDEO:
@@ -1645,7 +1657,7 @@ if KUTSCHER_VIDEO:
 # ---------------------------------------------------------------- Requisiten (Poly Haven, CC0) an den Hausfronten
 MODELS = os.path.join(HERE, "assets", "polyhaven", "modelle")
 prop_colls = {}
-if os.path.isdir(MODELS):
+if JAHR == 1890 and os.path.isdir(MODELS):
     for name in sorted(os.listdir(MODELS)):
         g = os.path.join(MODELS, name, name + ".gltf")
         if not os.path.exists(g):
@@ -1706,6 +1718,10 @@ if prop_colls:
                 placed += 1
         s += random.uniform(6.0, 11.0)
 print("Requisiten gesetzt:", placed)
+
+# ---------------------------------------------------------------- 2035: Zukunftsbild über denselben Gebäuden
+if JAHR == 2035:
+    zukunft_2035.Umbau(globals()).bauen()
 
 # ---------------------------------------------------------------- Nachbearbeitung: Morgendunst, Glanz, Objektiv
 def compositor():
@@ -1791,6 +1807,15 @@ if "--flat" in argv:
     scene.render.resolution_x = opt("--res", 1920)
     scene.render.resolution_y = int(scene.render.resolution_x * 9 / 16)
     scene.frame_set(opt("--frame", 1))
+    if "--platzblick" in argv:   # gleicher Standpunkt für 1890 und 2035, wie auf dem Foto von heute
+        cam.parent = None
+        for o_ in rig.children_recursive:
+            o_.hide_render = True
+        x, y, _ = path_pt(opt("--blick-s", 36.0), opt("--blick-lat", -4.0))
+        cam.location = (x, y, terrain_z(x, y) + opt("--blick-h", 3.0))
+        cam.rotation_euler = (math.radians(opt("--tilt", 95.0)), 0,
+                              math.atan2(-18.0 - y, 247.0 - x) - math.pi / 2 + math.radians(opt("--pan", 8.0)))
+        cam_data.angle = math.radians(opt("--fov", 72.0))
     scene.render.image_settings.file_format = "PNG"
     scene.render.filepath = os.path.join(HERE, "render", opt("--out", "flach") + ".png")
     bpy.ops.render.render(write_still=True)

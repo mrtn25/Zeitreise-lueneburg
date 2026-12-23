@@ -67,6 +67,9 @@ class Acc:
         return ob
 
 
+GIEBEL_ZU = False   # True: Giebeldreieck auch bei Traufstil mitbauen, sonst schaut man in den Dachraum (z. B. Nr. 50-52)
+
+
 # ---------------------------------------------------------------- Fassadenebene
 class Fr:
     """Lokale Fassadenkoordinaten: u entlang (nach rechts von der Straße gesehen), z absolut, d nach außen."""
@@ -788,7 +791,7 @@ def style_putz_traufe(c, f, cl, rich=False, pediment=False):
     umin, umax, zb = f["umin"], f["umax"], f["zb"]
     W = umax - umin
     eave = cl["eave"]
-    outline = [(umin, zb), (umax, zb)] + [(u, min(z, eave + 0.02)) for u, z in reversed(f["top"])]
+    outline = [(umin, zb), (umax, zb)] + [(u, z if GIEBEL_ZU and cl["gable"] else min(z, eave + 0.02)) for u, z in reversed(f["top"])]
     outline = _dedupe(outline)
     holes = []
     if c.eg or c.geschosse:
@@ -872,7 +875,7 @@ def style_brick_traufe(c, f, cl):
     umin, umax, zb = f["umin"], f["umax"], f["zb"]
     W = umax - umin
     eave = cl["eave"]
-    outline = _dedupe([(umin, zb), (umax, zb)] + [(u, min(z, eave + 0.02)) for u, z in reversed(f["top"])])
+    outline = _dedupe([(umin, zb), (umax, zb)] + [(u, z if GIEBEL_ZU and cl["gable"] else min(z, eave + 0.02)) for u, z in reversed(f["top"])])
     holes = []
     gh = 3.9
     fl = floors(zb, eave, gh, 3.1, top_margin=0.8)
