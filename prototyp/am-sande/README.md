@@ -68,9 +68,11 @@ Vorschau-Bilder: `render/flach.jpg` (16:9 aus dem Fahrgastplatz, Blick nach Oste
 `zukunft_2035.py` setzt das Zukunftsbild über dieselben Häuser, mit derselben Fahrlinie und Kamera wie 1890. Ohne Schalter entsteht weiter 1890.
 
 - Standbild vom Westende des Platzes: `... -b -P build_scene.py -- --jahr 2035 --flat --platzblick --sun-az 205 --dunst 0.15`. Ohne `--jahr 2035` entsteht derselbe Blick für 1890.
-- 360°-Bild oder Fahrt: `--jahr 2035 --still` oder `--jahr 2035 --video`. `--bus-start` legt fest, wo der entgegenkommende Bus startet. `--video` schreibt nach `render/frames/` und überspringt vorhandene Bilder, deshalb die Bilder von 1890 vorher wegräumen.
+- 360°-Bild oder Fahrt: `--jahr 2035 --still` oder `--jahr 2035 --video`. `--bus-start` legt fest, wo der entgegenkommende Bus startet. Die Menschen verteilen sich zur Mitte der Fahrt am besten, das Vorschaubild ist deshalb mit `--frame 600 --bus-start 126` gerendert. `--video` schreibt nach `render/frames/` und überspringt vorhandene Bilder, deshalb die Bilder von 1890 vorher wegräumen.
 - Vorlage ist "Lüneburg 2045" (Reinventing Society & Render Vision, CC BY-NC-SA 4.0). Die Szene ist eine Ableitung davon, siehe `assets/referenz/zukunft/LIZENZ.md`.
-- Es fehlen noch: heutige Fassaden für die nach 1890 gebauten Häuser, Menschen (als Video), der Bus von innen, Wandbild und Dachgewächshaus.
+- Fassadengrün: `wandgruen()` lässt Laub, Blauregen oder weiße Kletterrosen an den Häusern hochwachsen. Fenster und Türen bleiben frei, die Dichte ist je Haus verschieden (`dichte`).
+- Menschen: rund 180 Personen aus 19 Figuren gehen, stehen, sitzen im Café, liegen im Liegestuhl oder fahren Rad. Wer wo ist, steht am Ende von `zukunft_2035.py`. Figuren und Herkunft: `stadtmodell/2035/menschen/README.md`. Sie sind für mittlere Entfernung gedacht, die Sprechrollen aus dem Drehbuch kommen weiter als Film dazu.
+- Es fehlen noch: heutige Fassaden für die nach 1890 gebauten Häuser, die gefilmten Sprechrollen, der Bus von innen, Wandbild und Dachgewächshaus.
 
 ## Was noch fehlt (ehrlich)
 

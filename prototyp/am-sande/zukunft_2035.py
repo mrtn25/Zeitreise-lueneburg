@@ -84,7 +84,7 @@ class Umbau:
     def materialien(self):
         M = self.M = {}
         M["laub"] = self.blatt("Z_Laub", (0.20, 0.34, 0.12), (0.42, 0.55, 0.20))
-        M["ranke"] = self.blatt("Z_Ranke", (0.16, 0.30, 0.12), (0.36, 0.48, 0.18))
+        M["ranke"] = self.blatt("Z_Ranke", (0.22, 0.38, 0.15), (0.45, 0.58, 0.24))
         M["lila"] = self.blatt("Z_Bluete_lila", (0.50, 0.34, 0.68), (0.74, 0.60, 0.84))
         M["rot"] = self.blatt("Z_Bluete_rot", (0.76, 0.14, 0.16), (0.92, 0.36, 0.30))
         M["weiss"] = self.blatt("Z_Bluete_weiss", (0.90, 0.88, 0.80), (0.96, 0.93, 0.88))
@@ -312,6 +312,16 @@ class Umbau:
             G = ([], [])
             self.blaetter(G, (0, 0.08, 0), 0.55, 230, 0.07, (1.0, 0.16, 1.0), 0.0)
             self.efeu.append(self.vorlage("Efeu%d" % len(self.efeu), [(G, self.M["ranke"], False)]))
+        self.wand = {}                       # flache Polster für begrünte Wände: Laub, Blauregen, Kletterrose
+        for art, bl, n in (("laub", None, 0), ("blauregen", "lila", 46), ("rose", "weiss", 34)):
+            for k in range(3):
+                G, B = ([], []), ([], [])
+                self.blaetter(G, (0, 0.10, 0), 0.42, 210, 0.062, (1.0, 0.22, 1.0), 0.0)
+                self.blaetter(G, (0, 0.05, 0), 0.40, 70, 0.075, (1.0, 0.08, 1.0), 0.0)      # dichte hintere Lage
+                if bl:
+                    self.blaetter(B, (0, 0.17, -0.05), 0.34, n, 0.036, (1.0, 0.25, 1.1), 0.2)
+                self.wand.setdefault(art, []).append(self.vorlage("Wand_%s_%d" % (art, k),
+                                                     [(G, self.M["ranke"], False)] + ([(B, self.M[bl], False)] if bl else [])))
 
     def beet(self, T, E, s, lat, la, lb, h=0.42, baum=False):
         """Trog mit Erde, Stauden und auf Wunsch Bäumen."""
@@ -350,7 +360,7 @@ class Umbau:
         for w in FENSTER:
             fr = w[0]
             haus.setdefault((round(fr.N.x, 2), round(fr.N.y, 2), round((fr.O).length, 1), round(fr.zb, 1)), []).append(w)
-        n = 0
+        n = polster = 0
         for key, ws in haus.items():
             fr = ws[0][0]
             p = fr.P(sum(w[1] for w in ws) / len(ws), fr.zb)
@@ -374,15 +384,39 @@ class Umbau:
                     e = self.setze(self.haengend[sorte], fr.P(x0 + w / 2, z0 - 0.02, 0.06), ang, 1.0, "Z_Blumenkasten")
                     e.scale = (w + 0.45, 1.35, 1.35)
                     n += 1
-            if h.random() < 0.6:                              # Kletterpflanze am Hausrand
-                u0, u1 = min(w[1] for w in ws), max(w[1] + w[3] for w in ws)
-                u = h.choice((u0 - 0.35, u1 + 0.35)); top = min(max(w[2] for w in ws), fr.zb + 9.0)
-                z = fr.zb + 0.3
-                while z < top:
-                    for _ in range(2):
-                        self.setze(h.choice(self.efeu), fr.P(u + h.uniform(-.4, .4), z, 0.05), ang, h.uniform(1.0, 1.5), "Z_Efeu")
-                    z += 0.5
-        print("2035: Blumenkästen", n)
+            polster += self.wandgruen(fr, ws, ang, h)
+        print("2035: Blumenkästen", n, "Wandgrün", polster)
+
+    def wandgruen(self, fr, ws, ang, h):
+        """Begrünte Wand am Rankgerüst: wächst von unten in Bahnen hoch, Fenster und Türen bleiben frei.
+        Der Zufall je Haus bestimmt Pflanze und Dichte, damit kein Haus dem anderen gleicht."""
+        art = h.choice(("laub", "laub", "blauregen", "rose"))
+        dichte = h.choice((0.75, 0.9, 1.0, 1.1))
+        u0, u1 = min(w[1] for w in ws) - 0.6, max(w[1] + w[3] for w in ws) + 0.6
+        oben = max(w[2] + w[4] for w in ws)
+        bahnen = [(h.uniform(u0, u1), h.uniform(0.5, 1.0)) for _ in range(max(2, int((u1 - u0) / 3)))] + [(u0, 1.0), (u1, 0.9)]
+        r, d, n = 0.42, 0.40, 0
+        for j in range(int((oben - fr.zb) / d) + 1):
+            z = fr.zb + 0.3 + j * d
+            hoch = (z - fr.zb) / max(oben - fr.zb, 1)
+            nah = [w for w in ws if w[2] + w[4] >= z - 0.3]        # nur so breit wie die Fenster darüber: bleibt im Giebel
+            if not nah:
+                break
+            a, b = min(w[1] for w in nah) - 0.55, max(w[1] + w[3] for w in nah) + 0.55
+            for i in range(int((b - a) / d) + 1):
+                u = a + i * d + h.uniform(-.1, .1); zz = z + h.uniform(-.1, .1)
+                wuchs = max((1 - abs(u - ub) / (0.5 + 2.6 * dichte)) * kraft for ub, kraft in bahnen)
+                if z < fr.zb + 3.0:                                # Erdgeschoss: nur schmale Stämme, Schaufenster frei
+                    wuchs = max((1 - abs(u - ub) / 0.6) * kraft for ub, kraft in bahnen[-2:])
+                elif dichte > 0.5 and z < fr.zb + 3.6:
+                    wuchs = 1.0                                    # geschlossenes Band über den Läden
+                if wuchs < 0.18 + 0.45 * hoch * (1.1 - dichte) + h.uniform(-.12, .12):
+                    continue
+                if any(x0 - r * 0.72 < u < x0 + w + r * 0.72 and z0 - r * 0.4 < zz < z0 + hh + r * 0.72 for _, x0, z0, w, hh in ws):
+                    continue
+                e = self.setze(h.choice(self.wand[art if h.random() < 0.8 else "laub"]), fr.P(u, zz, 0.03), ang, h.uniform(0.85, 1.2), "Z_Wandgruen")
+                n += 1
+        return n
 
     # ------------------------------------------------------------ Dächer
     def solar_und_flagge(self):
@@ -459,6 +493,7 @@ class Umbau:
     def moebel(self):
         M, r = self.M, self.rng
         schirme = []
+        self.tische, self.liegen = [], []
         for name, mat in (("weiss", "schirm_w"), ("gelb", "schirm_g")):
             St, Tu = ([], []), ([], [])
             self.rohr(St, [(0, 0, 0), (0, 0, 2.95)], 0.035)
@@ -492,11 +527,11 @@ class Umbau:
                 p, a = self.pt(s, lat, 0.03)
                 self.setze(schirme[sv], p, a, 1.0, "Z_Schirm")
                 for ds, dl in ((-1.1, 0.7), (1.1, 0.6), (0.1, -1.0)):
-                    self.setze(tisch, self.pt(s + ds, lat + dl * (1.0 if seite > 0 else 0.6), 0.03)[0], r.uniform(0, 6.28), 1.0, "Z_Tisch")
+                    self.tische.append(self.setze(tisch, self.pt(s + ds, lat + dl * (1.0 if seite > 0 else 0.6), 0.03)[0], r.uniform(0, 6.28), 1.0, "Z_Tisch"))
                 s += 4.6 if (int(s) // 24) % 3 else 9.0
         for s in (44, 45.6, 57, 58.7, 70, 71.6, 84, 97, 98.5):
             p, a = self.pt(s, 3.6 + r.uniform(-.5, .5), 0.03)
-            self.setze(liege, p, a + r.uniform(-.5, .5) - 0.8, 1.0, "Z_Liege")
+            self.liegen.append(self.setze(liege, p, a + r.uniform(-.5, .5) - 0.8, 1.0, "Z_Liege"))
         # Bänke am Wasser
         B = ([], [])
         for s in range(66, 164, 14):
@@ -514,7 +549,7 @@ class Umbau:
                 self.rohr(D, [(x, y - .035, .1), (x, y - .034, .1), (x, y + .034, .1), (x, y + .035, .1)], [.001, .1, .1, .001], 14)
         self.rohr(D, [(-.28, .18, .5), (-.28, .18, 1.0)], .008, 6)
         robo = self.vorlage("Roboter", [(K, M["weisslack"], False), (D, M["dunkel"], False), (Li, M["led"], False)])
-        for s, lat, v in ((58, -2.4, 1.0), (79, 1.0, -0.8), (112, -3.2, 0.9), (140, 2.0, -1.0)):
+        for s, lat, v in ROBOTER:
             self.fahrt(self.setze(robo, (0, 0, 0), 0, 1.0, "Z_Roboter"), s, lambda _s, q=lat: q, v, 0.03)
         # Kiosk als kleines Gewächshaus
         m, a = self.pt(58, self.spur(58) - 5.9 if self.spur(58) > -7 else -15.4)
@@ -555,12 +590,16 @@ class Umbau:
         """Objekt mit Tempo v (m/s, negativ = nach Westen) entlang der Fahrlinie bewegen."""
         sc, fps = self.S["scene"], self.S["FPS"]
         for f in range(sc.frame_start, sc.frame_end + fps, fps):
-            s = max(4.0, min(212.0, s0 + v * (f - 1) / fps))
+            roh = s0 + v * (f - 1) / fps
+            s = max(4.0, min(212.0, roh))
             p, _ = self.pt(s, lat(s), dz)
             q, _ = self.pt(s + 0.5, lat(s + 0.5), dz)
             ob.location = p
             ob.rotation_euler = (0, 0, math.atan2(q.y - p.y, q.x - p.x) + (math.pi if v < 0 else 0))
             ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_euler", frame=f)
+            if ob.hide_render != (roh != s) or f == sc.frame_start:      # am Ende des Platzes ausblenden
+                ob.hide_render = roh != s
+                ob.keyframe_insert("hide_render", frame=f)
 
     def bus(self):
         pfad = os.environ.get("BUS_2035") or os.path.join(self.S["HERE"], "..", "..", "stadtmodell", "2035", "bus")
@@ -593,13 +632,99 @@ class Umbau:
                 o.data.materials.clear(); o.data.materials.append(self.mat("Z_Bildschirm", (0.10, 0.20, 0.30), 0.1))
         self.setze(st, p, a + math.pi, 1.0, "Z_Stele")
 
+    # ------------------------------------------------------------ Menschen
+    def figur(self, name):
+        """GLB aus stadtmodell/2035/menschen als Vorlage laden, Bewegung endlos wiederholen."""
+        if name in self.figuren:
+            return self.figuren[name]
+        pfad = os.environ.get("MENSCHEN_2035") or os.path.join(self.S["HERE"], "..", "..", "stadtmodell", "2035", "menschen")
+        c = bpy.data.collections.new("Z_Mensch_" + name)
+        alt = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(pfad, name + ".glb"))
+        tempo = 0.0
+        for o in set(bpy.data.objects) - alt:
+            for k in list(o.users_collection):
+                k.objects.unlink(o)
+            if o.type == "MESH" and o.name.startswith("Icosphere"):      # Knochenform des Importers
+                continue
+            c.objects.link(o)
+            if o.type == "ARMATURE":
+                tempo = o.get("tempo", 0.0)
+                akt = o.animation_data.action
+                kurven = akt.fcurves if hasattr(akt, "fcurves") else [k for l in akt.layers for st in l.strips for b in st.channelbags for k in b.fcurves]
+                for k in kurven:
+                    k.modifiers.new("CYCLES")
+        self.figuren[name] = (c, tempo)
+        return self.figuren[name]
+
+    def menschen(self):
+        r = random.Random(35)
+        sc = self.S["scene"]
+        halb = (sc.frame_end - sc.frame_start) / self.S["FPS"] / 2
+        n = 0
+        # Hindernisse für die Gehenden: (s0, Tempo, Abstand von der Achse, Radius)
+        hind = [(s, 0.0, lat, 0.8) for _, s, lat, _ in STEHENDE] + [(92.0, 0.0, -0.6, 1.5)]
+        hind += [(s, v, lat, 0.8) for s, lat, v in ROBOTER]
+        for o, rad in [(l, 1.35) for l in self.liegen] + [(t, 1.45) for t in self.tische]:
+            s, lat = self.S["path_sl"](o.location.x, o.location.y)
+            hind.append((s, 0.0, lat, rad))
+        zeiten = [0.25 * k for k in range(int(8 * halb) + 1)]
+
+        def frei(s0, v, lat):
+            return all(math.hypot(s0 + v * t - s1 - v1 * t, lat - l1) > rad for s1, v1, l1, rad in hind for t in zeiten)
+        # Gehende: Ort zur Mitte der Fahrt, Richtung +1 nach Osten. Wer jemandem begegnen würde, weicht seitlich aus.
+        for name, s, lat, ri in GEHENDE:
+            c, v = self.figur(name)
+            s0 = s - ri * v * halb
+            wege = sorted((lat + 0.1 * k for k in range(-60, 61) if -3.3 < lat + 0.1 * k < 3.0), key=lambda q: abs(q - lat))
+            weg = next((q for q in wege if frei(s0, ri * v, q)), None)
+            if weg is None:
+                print("2035: kein freier Weg für", name, s)
+                continue
+            hind.append((s0, ri * v, weg, 0.8))
+            self.fahrt(self.setze(c, (0, 0, 0), 0, 1.0, "Z_Mensch"), s0, lambda _s, q=weg: q, ri * v, 0.05); n += 1
+        for name, s, seite, ri in RADELNDE:      # auf der grünen Spur, rechts fahrend
+            c, v = self.figur(name)
+            self.fahrt(self.setze(c, (0, 0, 0), 0, 1.0, "Z_Mensch"), s - ri * v * halb, lambda _s, q=seite: self.spur(_s) + q, ri * v, 0.14); n += 1
+        for name, s, lat, blick in STEHENDE:
+            p, a = self.pt(s, lat, 0.05)
+            self.setze(self.figur(name)[0], p, a + math.radians(blick), 1.0, "Z_Mensch"); n += 1
+        for t in self.tische:                    # Café: gut die Hälfte der Tische besetzt, zu zweit oder zu dritt
+            if r.random() < 0.38:
+                continue
+            gaeste = r.sample(GAESTE, r.choice((1, 2, 2, 3)))
+            for w, name in zip((0.3, 2.4, 4.5), gaeste):
+                q = t.rotation_euler.z + w
+                self.setze(self.figur(name)[0], t.location + Vector((math.cos(q), math.sin(q), 0)) * 0.74, q + math.pi, 1.0, "Z_Mensch"); n += 1
+        for k, l in enumerate(self.liegen):
+            if k % 4 != 2:
+                self.setze(self.figur("liegend_%d" % (1 + k % 2))[0], l.location, l.rotation_euler.z + math.pi, 1.0, "Z_Mensch"); n += 1
+        print("2035: Menschen", n, "aus", len(self.figuren), "Figuren")
+
     def bauen(self):
         self.abraeumen()
+        self.figuren = {}
+        for name in sorted({x[0] for x in GEHENDE + RADELNDE + STEHENDE} | set(GAESTE) | {"liegend_1", "liegend_2"}):
+            self.figur(name)                 # zuerst laden: in der vollen Szene dauert der Import dreimal so lang
         self.boden(); self.wasserlauf()
         self.pflanzen_vorlagen(); self.beete(); self.fassadengruen()
         self.solar_und_flagge(); self.moebel(); self.skulptur()
-        self.bus()
+        self.bus(); self.menschen()
         print("2035: Objekte", len(self.coll.objects))
 
 
 FLAGGE = [("rot", (0.80, 0.10, 0.14)), ("blau", (0.10, 0.26, 0.60)), ("weiss", (0.95, 0.95, 0.93))]   # Stadtflagge von oben nach unten
+
+# Besetzung des Platzes. Figuren: stadtmodell/2035/menschen/menschen_bauen.py
+# (Figur, Weg s zur Mitte der Fahrt in m, Abstand von der Platzachse in m, Richtung)
+GEHENDE = [("spaziergaengerin", 49, 1.6, -1), ("spaziergaenger", 57, 0.2, 1), ("mutter", 66, 1.9, -1), ("kind", 66.3, 1.0, -1),
+           ("passantin", 74, 0.4, 1), ("spaziergaengerin", 101, 1.4, 1), ("passantin", 112, 0.2, -1),
+           ("spaziergaenger", 121, 2.4, -1), ("mutter", 134, 1.2, 1), ("passant", 126, 0.6, 1), ("spaziergaengerin", 72, -1.5, 1),
+           ("passantin", 60, -0.8, -1)]
+ROBOTER = [(58, -2.4, 1.0), (79, 1.0, -0.8), (112, -3.2, 0.9), (140, -1.4, -1.0)]      # (s zu Beginn, Abstand, Tempo)
+RADELNDE = [("radfahrer", 60, 1.2, -1), ("radfahrerin", 122, -1.2, 1)]      # mitfahrende immer vor der Kamera
+# (Figur, s, Abstand, Blickrichtung in Grad gegen die Platzachse)
+STEHENDE = [("aelterer_herr", 53, 3.0, 0), ("enkelin", 52.7, 2.1, 15), ("gespraech_1", 88, 2.6, -80), ("gespraech_2", 88.1, 1.5, 85),
+            ("gaertner", 63, 5.6, 90), ("gespraech_2", 108, 3.4, -20), ("gespraech_1", 109.3, 3.0, 165), ("aelterer_herr", 138, 3.2, 10),
+            ("enkelin", 137.8, 2.3, 10), ("gaertner", 117, 5.3, 90)]
+GAESTE = ["gast_1", "gast_2", "gast_3", "gast_4"]
