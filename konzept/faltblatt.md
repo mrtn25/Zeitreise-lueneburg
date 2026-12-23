@@ -72,7 +72,7 @@ Für Am Sande, Stintmarkt, Kran und Hafenufer haben wir keine Umbauplanung gefun
 - **Die Präzedenzfälle:** Hochwasser im Februar 2029, Hitzewoche im Juli 2031, Starkregen im August 2032, dazu die schnellen Beschlüsse danach. Alles erfunden.
 - **Der Studiengang "Transformation & KI".** Gibt es nicht. Die Module "Transformation" und "AI Literacy" gibt es im Leuphana Semester.
 - **"Klimaneutral seit 2033."** Beschlossen ist das Ziel 2030. Ob es klappt, ist offen.
-- **Bus, KI-Steuerung, Riesenrad, Luftschiff, Roboter, Wasserlauf am Sande.** Sie stammen aus dem Zukunftsbild, nicht aus Plänen der Stadt.
+- **Bus, KI-Steuerung, Roboter, Wasserlauf am Sande.** Sie stammen aus dem Zukunftsbild, nicht aus Plänen der Stadt.
 
 Viele Maßnahmen, die Jule als selbstverständlich erzählt, etwa Wärme, Radwege, Schatten und Begrünung, folgen Vorschlägen des gemeinnützigen Vereins GermanZero (1,5-Grad-Gesetzespaket, Februar 2022, germanzero.de). In Lüneburg ist davon nur ein Teil beschlossen. Wir haben das Bundespaket gelesen, nicht den kommunalen Katalog.
 

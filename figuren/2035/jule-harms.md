@@ -56,7 +56,7 @@ A3 (Video), B (nur Stimme), D (D2 bis D4), E1 bis E7, F, G (Video).
 
 ## Position, Abstand, Licht, Blickmarken
 - **E (D02):** Busbank-Attrappe vor Greenscreen. Kamera auf der Gästebank, Augenhöhe in der Welt etwa 1,5 m. Jule schräg gegenüber, Abstand 1,2 m, leicht nach vorn versetzt, halb zum Gast, halb zur Fahrtrichtung. Synchron zu Tonspur und Zeitmarken aus D05. Zwei Drehtage.
-- Blickmarken (Tennisbälle auf Stangen oder Laserpunkte): E1 Fassade im Heckfenster hinten, Fenster im ersten Stock links oben; E2 Kirchenumriss rechts, Hand mit Salz nach vorn; E3 Johannis voraus, Luftschiff links oben, Riesenrad vorn, Flagge links, Bach rechts, Dächer oben, Pflaster unten; E4 Radfahrerinnen links; E5 Kran vorn links, Solarboot; E6 Rathaus vorn, Brunnen, Glockenspiel hoch; E7 Portal vorn rechts, Fenster dritte von links hoch.
+- Blickmarken (Tennisbälle auf Stangen oder Laserpunkte): E1 Fassade im Heckfenster hinten, Fenster im ersten Stock links oben; E2 Kirchenumriss rechts, Hand mit Salz nach vorn; E3 Johannis voraus, Flagge links, Bach rechts, Dächer oben, Pflaster unten; E4 Radfahrerinnen links; E5 Kran vorn links, Solarboot; E6 Rathaus vorn, Brunnen, Glockenspiel hoch; E7 Portal vorn rechts, Fenster dritte von links hoch.
 - **D (D07):** 360°-Stereo, Bankposition, Sitzhöhe (Augenhöhe etwa 1,2 m). Jule auf der Gegenbank 1,2 m, Blickmarken für Teams und Wand ("Das ist mein Tisch", links vorn; "Dahinten Pegelpost", rechts hinten; Salzbier-Abo, Wand vorn). Kein Greenscreen. Tageslicht vormittags.
 - **A3 und G (D09):** Stativ, Abstand 2,5 m, Höhe 1,3 m, sie sitzt, Blick in die Kamera.
 - **F:** Schwelle, Augenhöhe stehend 1,6 m, Jule an der Tür, Blick zum Gast.

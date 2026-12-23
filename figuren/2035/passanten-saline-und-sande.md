@@ -1,6 +1,6 @@
 # Passanten Saline und Am Sande 2035 (E2, E3)
 
-Status: Figuren, Dialoge, Kostüme **(c)**. Die Szene E3 folgt dem Zukunftsbild "Lüneburg 2045" (CC BY-NC-SA 4.0) als Stand 2035, Menschen nur als Stimmung (nicht nachbauen). Kostüm siehe kostuemkonzept.md. Niemand staunt über Bus, Roboter, Luftschiff oder Bach.
+Status: Figuren, Dialoge, Kostüme **(c)**. Die Szene E3 folgt dem Zukunftsbild "Lüneburg 2045" (CC BY-NC-SA 4.0) als Stand 2035, Menschen nur als Stimmung (nicht nachbauen). Kostüm siehe kostuemkonzept.md. Niemand staunt über Bus, Roboter oder Bach.
 
 ## Rolle und Typ
 Schulklasse mit Lehrerin, Technikerinnen am Wärmespeicher, Besucherin, Gärtner (E2). Ladenbesitzerin, Kundin, Radfahrer, Rollerfahrer, Passantin, Mutter mit Kind, Liegestuhl-Männer, älterer Herr mit Enkelin, Familie am Beet, Spaziergänger (E3). Menschen, die den Platz benutzen, frühstücken, reden, ihren Tag leben.
