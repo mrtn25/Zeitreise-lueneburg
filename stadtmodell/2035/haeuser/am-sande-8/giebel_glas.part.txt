@@ -1,0 +1,20 @@
+partdown 2
+part "Fensterglas" {
+  material "Glas" (density: 0.0025 g/mm3)
+  color "#7f97a6"
+  made by "Zuschnitt"
+  param dicke: length = 12 in 4..30 "Dicke der Scheiben"
+  let achse = 1300
+  let stufe = 2500
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  // Eine Scheibe je Fenster, hinter dem Rahmen
+  sketch scheiben on xz(-290) {
+    klein = repeat(rect(436, 1146, center: [0, 575]), at: [[-2 * achse, 11800], [-achse, 11800], [0, 11800], [achse, 11800], [-achse, 11800 + stufe], [0, 11800 + stufe], [achse, 11800 + stufe], [0, 11800 + 2 * stufe]])
+    sechs = repeat(bogen(756, 1198, 188), at: row(from: [-3700, 9300], to: [3700, 9300], count: 6))
+    drei = repeat(bogen(1746, 1698, 198), at: [[-3100, 6200], [0, 6200], [3100, 6200]])
+    hoch = repeat(bogen(1096, 1448, 158), at: [[-3300, 3600], [-600, 3600]])
+    tief = move(bogen(1096, 1148, 158), by: [-3300, 1250])
+  }
+  glas = extrude(scheiben, dicke)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

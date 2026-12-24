@@ -1,0 +1,38 @@
+partdown 2
+part "Glashaus Stahlgerüst" {
+  material "1018 steel"
+  color "#e9ecec"
+  made by saw then weld
+  param breite: length = 6900 in 6000..7200 "Breite"
+  param tiefe: length = 8400 in 6000..10000 "Tiefe"
+  param traufe: length = 6200 in 4500..7000 "Höhe vorn"
+  param steigung: length = 1300 in 800..1800 "Anstieg des Glasdachs"
+  param profil: length = 70 in 50..100 "Profilbreite"
+  let b = breite / 2
+  let feld = (breite - profil) / 7
+  let schraege = 2400
+  let hinten = traufe + steigung
+  // Vorderwand: sieben Felder, drei Riegel
+  sketch vorn_plan on xz(-profil) {
+    pfosten = repeat(rect(profil, traufe, center: [0, traufe / 2]), at: row(from: [-b + profil / 2, 0], to: [b - profil / 2, 0], count: 8))
+    riegel = repeat(rect(breite, profil), at: [[0, profil / 2], [0, 2100], [0, 4150], [0, traufe - profil / 2]])
+  }
+  vorn = extrude(vorn_plan, profil)
+  // Seitenwände folgen dem Dach
+  let umriss = formula(d, is: polygon([[d, d], [tiefe - d, d], [tiefe - d, hinten - d], [schraege, hinten - d], [d, traufe - d]]))
+  sketch seite_plan on yz(-b) {
+    rand = umriss(0) - umriss(profil)
+    stiele = repeat(rect(profil, hinten), at: [[1200, hinten / 2], [2400, hinten / 2], [3600, hinten / 2], [4800, hinten / 2], [6000, hinten / 2], [7200, hinten / 2]]) & umriss(0)
+    gurte = repeat(rect(tiefe, profil), at: [[tiefe / 2, 2100], [tiefe / 2, 4150], [tiefe / 2, traufe - 35]]) & umriss(0)
+  }
+  links = extrude(seite_plan, profil)
+  rechts = mirror(links, across: yz)
+  // Sparren des schrägen Glasdachs
+  sketch sparren_plan on yz(-b) { s = polygon([[0, traufe - 110], [0, traufe], [schraege, hinten], [schraege, hinten - 110]]) }
+  sparren = extrude(sparren_plan, profil)
+  mehr_sparren = repeat(sparren, count: 8, by: [feld, 0, 0])
+  // Pfette, auf der das Gründach beginnt
+  sketch pfette_plan on yz(-b) { p = rect(120, 220, center: [schraege, hinten - 110]) }
+  pfette = extrude(pfette_plan, breite)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

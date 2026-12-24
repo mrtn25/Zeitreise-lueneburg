@@ -1,0 +1,16 @@
+partdown 2
+part "Kleine Stufenabdeckungen" {
+  material "Ziegel" (density: 0.0019 g/mm3)
+  color "#74402f"
+  made by "Mauern"
+  param ueberstand: length = 80 in 40..150 "Überstand der Kappen"
+  let kappe = formula(z, is: polygon([[-ueberstand - 60, z - 150], [500 + ueberstand, z - 150], [500 + ueberstand, z + 60], [250, z + 280], [-ueberstand - 60, z + 60]]))
+  sketch p0 on yz(-940) { k = kappe(14100) }
+  oben = extrude(p0, 1880)
+  sketch p1 on yz(-2240) { k = kappe(12200) }
+  links_1 = extrude(p1, 1390)
+  sketch p2 on yz(-3480) { k = kappe(10300) }
+  links_2 = extrude(p2, 1330)
+  rechts = mirror(links_1 + links_2, across: yz)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

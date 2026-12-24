@@ -1,0 +1,22 @@
+partdown 2
+part "Tür, Luke und Kranbalken" {
+  material "Eiche, dunkel" (density: 0.00075 g/mm3)
+  color "#3b3029"
+  made by saw then "Zimmern"
+  param ausladung: length = 1500 in 900..2000 "Ausladung des Kranbalkens"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  // Haustür mit zwei Füllungen je Flügel
+  sketch tuer_plan on xz(-410) { blatt = move(bogen(1280, 2150, 610), by: [-650, 0]) }
+  tuer = extrude(tuer_plan, 60)
+  sketch fuellung on xz(-350) { f = repeat(rect(420, 700), at: [[-950, 600], [-350, 600], [-950, 1550], [-350, 1550]]) }
+  fuellungen = extrude(fuellung, 25)
+  // Speicherluke hinter dem Kran
+  sketch luke_plan on xz(-260) { l = rect(610, 1240, center: [2600, 12425]) }
+  luke = extrude(luke_plan, 60)
+  // Kranbalken mit Strebe unter der Haube
+  sketch balken_plan on xz(-200) { q = rect(180, 220, center: [2600, 13230]) }
+  balken = extrude(balken_plan, ausladung + 200)
+  sketch strebe_plan on yz(2540) { s = polygon([[30, 12250], [30, 12480], [-ausladung * 0.55, 13180], [-ausladung * 0.55 - 180, 13180]]) }
+  strebe = extrude(strebe_plan, 120)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

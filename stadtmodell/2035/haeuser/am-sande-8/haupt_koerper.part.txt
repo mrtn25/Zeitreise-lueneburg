@@ -1,0 +1,12 @@
+partdown 2
+part "Hauskörper hinter dem großen Giebel" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#8a4a36"
+  made by "Mauern"
+  param tiefe: length = 18000 in 10000..22000 "Tiefe des Hauses"
+  sketch plan on xy {
+    waende = rect(9360, tiefe, center: [0, 605 + tiefe / 2]) - rect(8300, tiefe - 1000, center: [0, 605 + tiefe / 2])
+  }
+  waende = extrude(plan, 12900)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

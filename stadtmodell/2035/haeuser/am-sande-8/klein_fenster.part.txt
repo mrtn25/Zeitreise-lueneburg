@@ -1,0 +1,17 @@
+partdown 2
+part "Kleines Haus Fensterrahmen" {
+  material "Eiche, weiß lackiert" (density: 0.0007 g/mm3)
+  color "#f1efe8"
+  made by router
+  param sprosse: length = 45 in 30..70 "Breite der Sprossen"
+  // Sprossenfenster im ersten Stock
+  sketch stock_plan on xz(-190) { f = repeat(rect(1150, 1950) - rect(1020, 1820) + rect(90, 1900) + repeat(rect(1100, sprosse), at: [[0, -480], [0, 0], [0, 480]]), at: [[-2050, 5925], [0, 5925], [2050, 5925]]) }
+  stock = extrude(stock_plan, 80)
+  // Kleine Fenster im Giebel
+  sketch klein_plan on xz(-190) { f = repeat(rect(620, 1080) - rect(510, 970) + rect(60, 1040) + rect(590, sprosse), at: [[-1500, 8390], [0, 8390], [1500, 8390], [0, 10640]]) }
+  klein = extrude(klein_plan, 80)
+  // Ladenfront
+  sketch laden_plan on xz(-300) { f = rect(5800, 3050, center: [0, 1575]) - repeat(rect(1240, 2050), at: [[-2130, 1520], [-710, 1520], [2130, 1520]]) - rect(1240, 2400, center: [710, 1290]) - repeat(rect(1240, 300), at: [[-2130, 2830], [-710, 2830], [710, 2830], [2130, 2830]]) }
+  laden = extrude(laden_plan, 90)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

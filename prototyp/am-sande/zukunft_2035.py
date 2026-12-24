@@ -19,6 +19,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import fassaden as FK
+import haeuser_2035
 
 SPUR_B = 2.3            # halbe Breite der grünen Spur
 WASSER = -3.75          # Mitte des Wasserlaufs, gemessen von der Mitte der Spur
@@ -93,6 +94,13 @@ class Umbau:
         M["trog"] = self.mat("Z_Trog", (0.27, 0.29, 0.29), 0.5, 0.4)
         M["kasten"] = self.mat("Z_Blumenkasten", (0.30, 0.30, 0.29), 0.6)
         M["stein"] = self.mat("Z_Betonstein", (0.62, 0.61, 0.58), 0.8)
+        # Dächer 2035: frisch gedeckt, kräftigeres Ziegelrot als die verwitterten Pfannen von 1890
+        nt = self.S["M_ROOF"].node_tree
+        bsdf = nt.nodes["Principled BSDF"]
+        alt = bsdf.inputs["Base Color"].links[0].from_socket
+        satt = nt.nodes.new("ShaderNodeHueSaturation")
+        satt.inputs["Saturation"].default_value = 1.45; satt.inputs["Value"].default_value = 0.85
+        nt.links.new(alt, satt.inputs["Color"]); nt.links.new(satt.outputs["Color"], bsdf.inputs["Base Color"])
         M["weisslack"] = self.mat("Z_Weisslack", (0.90, 0.90, 0.88), 0.35)
         M["stahl"] = self.mat("Z_Stahl", (0.78, 0.79, 0.80), 0.16, 1.0)
         M["dunkel"] = self.mat("Z_Dunkel", (0.10, 0.11, 0.12), 0.45)
@@ -708,6 +716,7 @@ class Umbau:
             self.figur(name)                 # zuerst laden: in der vollen Szene dauert der Import dreimal so lang
         self.boden(); self.wasserlauf()
         self.pflanzen_vorlagen(); self.beete(); self.fassadengruen()
+        haeuser_2035.aufstellen(self)
         self.solar_und_flagge(); self.moebel(); self.skulptur()
         self.bus(); self.menschen()
         print("2035: Objekte", len(self.coll.objects))

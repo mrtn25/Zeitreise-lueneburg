@@ -1,0 +1,10 @@
+partdown 2
+part "Erker Sockel" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#8f4a35"
+  made by "Mauern"
+  param erker_x: length = 2450 in 2200..2700 "Mitte des Erkers"
+  sketch plan on xy { s = rect(2760, 1400, center: [erker_x, -690]) }
+  sockel = extrude(plan, 900)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

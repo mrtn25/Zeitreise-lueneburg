@@ -1,0 +1,15 @@
+partdown 2
+part "Gründach und Pflanztröge" {
+  material "Pflanzsubstrat" (density: 0.0011 g/mm3)
+  color "#5f7d3a"
+  made by "Schütten"
+  param dicke: length = 320 in 150..500 "Dicke des Gründachs"
+  let hinten = 7500
+  // Begrüntes Dach hinter dem Glasstreifen
+  sketch dach on xy(hinten + 1) { r = rect(6900, 6000, center: [0, 5400], corner: 60) }
+  gruendach = extrude(dach, dicke)
+  // Trog vor dem Glashaus, hinter dem kleinen Giebel
+  sketch trog_plan on xy { t = rect(6800, 560, center: [0, -330], corner: 40) }
+  trog = extrude(trog_plan, 620)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

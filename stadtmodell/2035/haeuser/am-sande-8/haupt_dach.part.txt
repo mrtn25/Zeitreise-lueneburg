@@ -1,0 +1,12 @@
+partdown 2
+part "Steildach" {
+  material "Tonziegel" (density: 0.0019 g/mm3)
+  color "#c2562f"
+  made by "Dachdecker"
+  param tiefe: length = 18000 in 10000..22000 "Tiefe des Hauses"
+  param first: length = 20300 in 18000..21000 "Firsthöhe"
+  // Satteldach hinter dem Stufengiebel
+  sketch profil on xz(-605) { d = polygon([[-4850, 12900], [4850, 12900], [0, first]]) - polygon([[-4400, 12800], [4400, 12800], [0, first - 450]]) }
+  dach = extrude(profil, tiefe, down: true)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

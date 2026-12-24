@@ -791,8 +791,10 @@ replaced, SIGNS, LANTERNS = set(), [], []
 if BAUKASTEN:
     import fassaden
     if JAHR == 2035:
+        import haeuser_2035
         import zukunft_2035
         zukunft_2035.fenster_merken()
+        haeuser_2035.vorbereiten(data, AXIS)
         fassaden.GIEBEL_ZU = True
     kit_coll = bpy.data.collections.new("Fassaden_Baukasten")
     scene.collection.children.link(kit_coll)

@@ -1,0 +1,27 @@
+partdown 2
+part "Weiße Fensterrahmen" {
+  material "Eiche, weiß lackiert" (density: 0.0007 g/mm3)
+  color "#f1efe8"
+  made by router
+  param rahmen: length = 70 in 45..100 "Breite der Rahmen"
+  let achse = 1300
+  let stufe = 2500
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  let ring_b = formula(w, h, s, is: bogen(w, h, s) - move(bogen(w - 2 * rahmen, h - rahmen, s * 0.8), by: [0, rahmen]))
+  // Kleine Giebelfenster mit einer Sprosse
+  sketch klein_plan on xz(-270) { f = repeat(rect(440, 1150, center: [0, 575]) - rect(330, 480, center: [0, 300]) - rect(330, 510, center: [0, 840]), at: [[-2 * achse, 11800], [-achse, 11800], [0, 11800], [achse, 11800], [-achse, 11800 + stufe], [0, 11800 + stufe], [achse, 11800 + stufe], [0, 11800 + 2 * stufe]]) }
+  klein = extrude(klein_plan, 70)
+  // Sechs Bogenfenster
+  sketch sechs_plan on xz(-250) { f = repeat(ring_b(760, 1200, 190) + rect(50, 1290, center: [0, 660]) + rect(740, 45, center: [0, 860]), at: row(from: [-3700, 9300], to: [3700, 9300], count: 6)) }
+  sechs = extrude(sechs_plan, 70)
+  // Breite Fenster mit drei Flügeln und Oberlicht
+  sketch drei_plan on xz(-230) { f = repeat(ring_b(1750, 1700, 200) + rect(100, 1780, center: [-290, 900]) + rect(100, 1780, center: [290, 900]) + rect(1700, 70, center: [0, 1330]), at: [[-3100, 6200], [0, 6200], [3100, 6200]]) }
+  drei = extrude(drei_plan, 80)
+  // Fenster neben der Tür
+  sketch unten_plan on xz(-230) {
+    hoch = repeat(ring_b(1100, 1450, 160) + rect(80, 1530, center: [0, 780]) + rect(1060, 50, center: [0, 980]) + rect(1060, 40, center: [0, 520]), at: [[-3300, 3600], [-600, 3600]])
+    tief = move(ring_b(1100, 1150, 160) + rect(80, 1230, center: [0, 620]) + rect(1060, 50, center: [0, 700]), by: [-3300, 1250])
+  }
+  unten = extrude(unten_plan, 80)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

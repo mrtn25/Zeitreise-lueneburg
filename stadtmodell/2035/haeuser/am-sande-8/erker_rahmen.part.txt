@@ -1,0 +1,29 @@
+partdown 2
+part "Erker Rahmen" {
+  material "Eiche, weiß lackiert" (density: 0.0007 g/mm3)
+  color "#f1efe8"
+  made by router
+  param erker_x: length = 2450 in 2200..2700 "Mitte des Erkers"
+  param tiefe: length = 1350 in 900..1400 "Tiefe des Erkers"
+  // Vorderseite mit kleinen Scheiben
+  sketch vorn_plan on xz(tiefe - 90) {
+    aussen = rect(2700, 3860, center: [erker_x, 2830])
+    felder = repeat(rect(560, 540), at: grid(center: [erker_x, 2830], count: [4, 6], step: [635, 610]))
+    gitter = aussen - felder
+  }
+  vorn = extrude(vorn_plan, 90)
+  // Seiten
+  sketch seite_plan on yz(erker_x - 1350) {
+    aussen = rect(tiefe - 60, 3860, center: [-(tiefe - 60) / 2 - 20, 2830])
+    felder = repeat(rect(480, 540), at: grid(center: [-(tiefe - 60) / 2 - 20, 2830], count: [2, 6], step: [555, 610]))
+    gitter = aussen - felder
+  }
+  links = extrude(seite_plan, 90)
+  sketch seite2_plan on yz(erker_x + 1260) {
+    aussen = rect(tiefe - 60, 3860, center: [-(tiefe - 60) / 2 - 20, 2830])
+    felder = repeat(rect(480, 540), at: grid(center: [-(tiefe - 60) / 2 - 20, 2830], count: [2, 6], step: [555, 610]))
+    gitter = aussen - felder
+  }
+  rechts = extrude(seite2_plan, 90)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
