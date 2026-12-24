@@ -1,0 +1,22 @@
+partdown 2
+part "Nr. 6 weiße Bänder und Blenden" {
+  material "Kalkputz" (density: 0.0015 g/mm3)
+  color "#eceae4"
+  made by "Verputzen"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  // Weiße Bänder, an den Luken unterbrochen
+  sketch baender on xz(-20) {
+    b1 = repeat(rect(4000, 440), at: [[-2720, 5860], [2720, 5860]])
+    b2 = repeat(rect(4000, 360), at: [[-2720, 8790], [2720, 8790]])
+    b3 = repeat(rect(2750, 340), at: [[-2090, 11000], [2090, 11000]])
+    b4 = rect(4480, 330, center: [0, 13140])
+    b5 = rect(1960, 280, center: [0, 15150])
+  }
+  band = extrude(baender, 60)
+  // Weiße Lanzettpaare am Grund der Nischen
+  sketch paare on xz(-100) {
+    p = repeat(repeat(bogen(270, 920, 130), at: [[-210, 0], [210, 0]]), at: [[-4120, 9220], [4120, 9220], [-2860, 11370], [2860, 11370], [-1600, 13460], [1600, 13460], [0, 15520]])
+  }
+  blenden = extrude(paare, 30)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

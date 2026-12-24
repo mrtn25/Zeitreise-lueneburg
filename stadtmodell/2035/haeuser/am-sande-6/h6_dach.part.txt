@@ -1,0 +1,10 @@
+partdown 2
+part "Nr. 6 Dach" {
+  material "Tonziegel" (density: 0.0019 g/mm3)
+  color "#c2562f"
+  made by "Dachdecker"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch profil on xz(-505) { d = polygon([[-4900, 10300], [4900, 10300], [0, 16500]]) - polygon([[-4400, 10200], [4400, 10200], [0, 16050]]) }
+  dach = extrude(profil, 20000, down: true)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

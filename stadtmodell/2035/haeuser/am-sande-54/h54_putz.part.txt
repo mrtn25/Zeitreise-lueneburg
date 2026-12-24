@@ -1,0 +1,67 @@
+partdown 2
+part "Nr. 54 weiße Gliederung" {
+  material "Kalkputz" (density: 0.0015 g/mm3)
+  color "#f0eee6"
+  made by "Verputzen"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  // Fenstergewände
+  sketch gewaende on xz {
+    erster = repeat(rect(1240, 2400, center: [0, 60]) - rect(900, 2050), at: [[-2680, 5650], [-1340, 5650], [0, 5650], [1340, 5650], [2680, 5650]])
+    zweiter = repeat(rect(1240, 2300, center: [0, 40]) - rect(900, 2000), at: [[-2680, 9350], [-1340, 9350], [0, 9350], [1340, 9350], [2680, 9350]])
+    giebel = repeat(rect(840, 1420) - rect(640, 1200), at: [[-1960, 12350], [-980, 12350], [0, 12350], [980, 12350], [1960, 12350]])
+    oben = repeat(rect(840, 1420) - rect(640, 1200), at: [[-980, 14800], [0, 14800], [980, 14800]])
+    spitze = rect(840, 1420, center: [0, 17250]) - rect(620, 1200, center: [0, 17250])
+    tafeln = repeat(rect(600, 1250) - rect(420, 1050) + rect(300, 900), at: [[-3040, 12350], [3040, 12350]])
+    felder = repeat(rect(640, 260), at: [[-1960, 13380], [-980, 13380], [0, 13380], [980, 13380], [1960, 13380]])
+    felder2 = repeat(rect(640, 300), at: [[-980, 15820], [0, 15820], [980, 15820]])
+    wappen = circle(d: 760, center: [0, 18650]) - circle(d: 560, center: [0, 18650]) + circle(d: 300, center: [0, 18650])
+  }
+  gewand = extrude(gewaende, 70)
+  // Pilaster zwischen den Giebelfenstern
+  sketch pilaster on xz {
+    unten = repeat(rect(120, 2700), at: [[-490, 12300], [490, 12300], [-1470, 12300], [1470, 12300], [-2480, 12300], [2480, 12300], [-3700, 12300], [3700, 12300]])
+    mitte = repeat(rect(130, 2300), at: [[-490, 14950], [490, 14950], [-1520, 14950], [1520, 14950], [-2170, 14950], [2170, 14950]])
+    oben = repeat(rect(200, 3000), at: [[-880, 17950], [880, 17950]])
+  }
+  pilaster_k = extrude(pilaster, 110)
+  // Durchlaufende Gesimse
+  let sims = formula(z, v, h, is: polygon([[30, z], [-v * 0.4, z], [-v * 0.55, z + h * 0.5], [-v, z + h * 0.7], [-v, z + h], [30, z + h]]))
+  sketch s_lang on yz(-3950) { a = sims(4250, 200, 260)
+    b = sims(7900, 260, 300)
+    c = sims(10620, 340, 420)
+    d = sims(13620, 300, 280) }
+  lang = extrude(s_lang, 7900)
+  sketch s_mitte on yz(-2420) { a = sims(16200, 260, 260) }
+  mitte = extrude(s_mitte, 4840)
+  sketch s_oben on yz(-1180) { a = sims(19300, 260, 240) }
+  oben = extrude(s_oben, 2360)
+  // Verdachung und Dreiecksgiebel
+  sketch dreieck on xz(-300) { d = polygon([[-1180, 19530], [1180, 19530], [0, 20350]]) - polygon([[-800, 19650], [800, 19650], [0, 20200]]) }
+  spitzgiebel = extrude(dreieck, 540)
+  sketch dreieck2 on xz(-300) { d = polygon([[-1000, 19530], [1000, 19530], [0, 20250]]) }
+  tympanon = extrude(dreieck2, 330)
+  sketch verdachung on xz { v = polygon([[-750, 7000], [750, 7000], [0, 7420]]) }
+  dach_mitte = extrude(verdachung, 200)
+  // Weiße Kanten der Schwünge, dicker als die Wand
+  sketch schwung on xz(-480) {
+    r1 = stroke([3350, 13800], arc([2250, 15500], through: [2480, 14350]), width: 260)
+    r2 = stroke([1950, 16400], arc([1000, 18000], through: [1230, 16950]), width: 240)
+    l1 = stroke([-3350, 13800], arc([-2250, 15500], through: [-2480, 14350]), width: 260)
+    l2 = stroke([-1950, 16400], arc([-1000, 18000], through: [-1230, 16950]), width: 240)
+  }
+  schwuenge = extrude(schwung, 560)
+  // Muscheln und Obelisken auf den Absätzen
+  sketch muschel on xz(-300) { m = repeat(circle(d: 1000) - circle(d: 700) + circle(d: 420), at: [[-2950, 14050], [2950, 14050]]) }
+  muscheln = extrude(muschel, 400)
+  sketch obelisk on xz(-330) {
+    unten = repeat(polygon([[-230, 0], [230, 0], [230, 850], [300, 850], [300, 960], [170, 960], [0, 1500], [-170, 960], [-300, 960], [-300, 850], [-230, 850]]), at: [[-3640, 13880], [3640, 13880]])
+    oben = repeat(polygon([[-190, 0], [190, 0], [190, 650], [250, 650], [250, 740], [140, 740], [0, 1200], [-140, 740], [-250, 740], [-250, 650], [-190, 650]]), at: [[-2230, 16440], [2230, 16440]])
+  }
+  obelisken = extrude(obelisk, 400)
+  // Eckquader, um die Ecke gezogen
+  sketch quader_kurz on xz(-560) { q = repeat(rect(560, 370), at: row(from: [-3580, 4760], to: [-3580, 10360], count: 8)) + repeat(rect(420, 370), at: row(from: [3630, 4760], to: [3630, 10360], count: 8)) }
+  kurz = extrude(quader_kurz, 640)
+  sketch quader_lang on xz(-820) { q = repeat(rect(780, 410), at: row(from: [-3480, 5160], to: [-3480, 9960], count: 7)) + repeat(rect(560, 410), at: row(from: [3560, 5160], to: [3560, 9960], count: 7)) }
+  lang_q = extrude(quader_lang, 910)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

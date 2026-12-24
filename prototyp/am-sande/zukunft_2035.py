@@ -23,10 +23,10 @@ import haeuser_2035
 
 SPUR_B = 2.3            # halbe Breite der grünen Spur
 WASSER = -3.75          # Mitte des Wasserlaufs, gemessen von der Mitte der Spur
-PLATZ = (30.0, 172.0)   # Lauflänge, auf der der Platz umgestaltet wird
+PLATZ = (12.0, 172.0)   # Lauflänge, auf der der Platz umgestaltet wird
 NUR_1890 = ("Insel", "Bordstein", "Anbindebalken", "Ringe", "Heu", "Traenkwasser", "Handkarren", "Schild_")
 SOLAR_HAEUSER = {54, 52, 51, 50, 48, 46, 44, 11, 12, 16, 17, 22}
-FLAGGE_HAUS = 50
+FLAGGE_HAUS = 54       # zwei Masten auf dem First hinter dem Einhorn-Giebel, wie in der Vorlage
 FENSTER = []            # (Fr, x0, z0, w, h) aller gebauten Fenster, gefüllt über fenster_merken()
 
 
@@ -87,7 +87,7 @@ class Umbau:
         M["laub"] = self.blatt("Z_Laub", (0.20, 0.34, 0.12), (0.42, 0.55, 0.20))
         M["ranke"] = self.blatt("Z_Ranke", (0.22, 0.38, 0.15), (0.45, 0.58, 0.24))
         M["lila"] = self.blatt("Z_Bluete_lila", (0.50, 0.34, 0.68), (0.74, 0.60, 0.84))
-        M["rot"] = self.blatt("Z_Bluete_rot", (0.76, 0.14, 0.16), (0.92, 0.36, 0.30))
+        M["rot"] = self.blatt("Z_Bluete_rot", (0.80, 0.18, 0.10), (0.96, 0.46, 0.22))
         M["weiss"] = self.blatt("Z_Bluete_weiss", (0.90, 0.88, 0.80), (0.96, 0.93, 0.88))
         M["rinde"] = self.mat("Z_Rinde", (0.34, 0.28, 0.22), 0.9)
         M["erde"] = self.mat("Z_Erde", (0.22, 0.16, 0.11), 1.0)
@@ -259,7 +259,7 @@ class Umbau:
                 o.location = p; o.rotation_euler = (0, 0, a - math.pi / 2 + dreh)
 
     def wasserlauf(self):
-        a, b = PLATZ[0] + 14, PLATZ[1] - 4
+        a, b = PLATZ[0], PLATZ[1] - 4
         self.band_mesh("Z_Wasser", a, b, WASSER - 0.62, WASSER + 0.62, 0.12, self.M["wasser"])
         L = ([], [])
         s = a
@@ -353,6 +353,14 @@ class Umbau:
 
     def beete(self):
         T, E = ([], []), ([], [])
+        # Vordergrund der Vorlage: dichte Beete links und rechts, schon ab dem Platzeingang
+        for i, s in enumerate((13, 20.5, 28, 35.5, 43)):
+            self.beet(T, E, s, 8.2 + (i % 2) * 0.8, 2.6, 0.95, baum=i % 2 == 1)
+        for s in (12, 19, 26, 33, 40):
+            self.beet(T, E, s, self.spur(s) + SPUR_B + 1.1, 1.9, 0.45)
+        for i, s in enumerate((14, 22, 30, 38, 46, 53)):
+            self.beet(T, E, s, self.spur(s) + WASSER - 1.75, 3.2, 0.6, baum=i % 3 == 2)
+            self.beet(T, E, s + 2, -13.6 - (i % 2), 2.8, 1.0, baum=i % 2 == 0)
         for i, s in enumerate(range(52, 168, 9)):
             self.beet(T, E, s, 7.0 + (i % 2) * 1.0, 3.0, 0.9, baum=True)
         for i, s in enumerate(range(47, 168, 11)):       # niedriger Streifen links an der Spur
@@ -429,7 +437,7 @@ class Umbau:
     # ------------------------------------------------------------ Dächer
     def solar_und_flagge(self):
         n, nrn = 0, set()
-        for b in self.S["data"]["buildings"]:
+        for b in self.S["data"]["buildings"] + haeuser_2035.DAECHER:
             nr = FK.address_number(b)
             if nr not in SOLAR_HAEUSER or not any(a.startswith("Am Sande") for a in b.get("addr", [])):
                 continue
@@ -477,12 +485,14 @@ class Umbau:
                 self.mast = first.copy()
         print("2035: Solarflächen", n, "auf Häusern", sorted(nrn))
         if hasattr(self, "mast"):
-            self.flagge(self.mast)
+            hinein = haeuser_2035.LAGE[FLAGGE_HAUS].to_3x3() @ Vector((0, 1, 0))
+            for y in (3.0, 6.5):
+                self.flagge(self.mast + hinein * y)
 
     def flagge(self, fuss):
         """Platzhalter in den Stadtfarben; Wappen und Maße nach amtlicher Vorlage ergänzen."""
         L = ([], [])
-        self.rohr(L, [fuss - Vector((0, 0, 1)), fuss + Vector((0, 0, 5.6))], 0.07)
+        self.rohr(L, [fuss - Vector((0, 0, 1)), fuss + Vector((0, 0, 6.8))], 0.07)
         self.mesh("Z_Mast", *L, self.M["weisslack"], smooth=True)
         nx, B, H = 24, 4.2, 2.6
         for k, (name, rgb) in enumerate(FLAGGE):
@@ -490,7 +500,7 @@ class Umbau:
             for i in range(nx + 1):
                 for j in (k, k + 1):
                     u = i / nx
-                    V.append(fuss + Vector((u * B * 0.96, 0.35 * u * math.sin(u * 9 + 0.6 * j), 5.4 - j * H / 3 - 0.5 * u * u)))
+                    V.append(fuss + Vector((u * B * 0.96, 0.35 * u * math.sin(u * 9 + 0.6 * j), 6.6 - j * H / 3 - 0.5 * u * u)))
             F = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(nx)]
             m = self.mat("Z_Flagge_" + name, rgb, 0.8)
             o = self.mesh("Z_Flagge_" + name, V, F, m, smooth=True)
@@ -529,7 +539,7 @@ class Umbau:
         for y in (-.3, .3):
             self.rohr(Lh, [(-.75, y, .42), (.45, y, 0)], .02, 6); self.rohr(Lh, [(-.55, y, 0), (.85, y, .95)], .02, 6)
         liege = self.vorlage("Liege", [(Lb, M["schirm_w"], False), (Lh, M["holz"], False)])
-        for seite, lat, sv, von in ((1, 11.6, 0, 34), (-1, -16.0, 1, 62)):
+        for seite, lat, sv, von in ((1, 11.6, 0, 16), (-1, -17.0, 1, 12)):
             s = von
             while s < 166:
                 p, a = self.pt(s, lat, 0.03)
@@ -537,12 +547,12 @@ class Umbau:
                 for ds, dl in ((-1.1, 0.7), (1.1, 0.6), (0.1, -1.0)):
                     self.tische.append(self.setze(tisch, self.pt(s + ds, lat + dl * (1.0 if seite > 0 else 0.6), 0.03)[0], r.uniform(0, 6.28), 1.0, "Z_Tisch"))
                 s += 4.6 if (int(s) // 24) % 3 else 9.0
-        for s in (44, 45.6, 57, 58.7, 70, 71.6, 84, 97, 98.5):
-            p, a = self.pt(s, 3.6 + r.uniform(-.5, .5), 0.03)
+        for s in (16.4, 18.1, 33.6, 44, 45.6, 57, 58.7, 70, 71.6, 84, 97, 98.5):
+            p, a = self.pt(s, (3.6 if s > 40 else 5.9) + r.uniform(-.5, .5) * (s > 40), 0.03)
             self.liegen.append(self.setze(liege, p, a + r.uniform(-.5, .5) - 0.8, 1.0, "Z_Liege"))
         # Bänke am Wasser
         B = ([], [])
-        for s in range(66, 164, 14):
+        for s in range(18, 164, 14):
             p, a = self.pt(s, self.spur(s) + WASSER + 1.15)
             self.quader(B, p, a, 0.9, 0.2, 0.40, 0.46)
             for u in (-.7, .7):
@@ -559,8 +569,13 @@ class Umbau:
         robo = self.vorlage("Roboter", [(K, M["weisslack"], False), (D, M["dunkel"], False), (Li, M["led"], False)])
         for s, lat, v in ROBOTER:
             self.fahrt(self.setze(robo, (0, 0, 0), 0, 1.0, "Z_Roboter"), s, lambda _s, q=lat: q, v, 0.03)
-        # Kiosk als kleines Gewächshaus
-        m, a = self.pt(58, self.spur(58) - 5.9 if self.spur(58) > -7 else -15.4)
+        self.kiosk(58, self.spur(58) - 5.9 if self.spur(58) > -7 else -15.4)
+        self.kiosk(26, -10.6, gruen=True)
+
+    def kiosk(self, s, lat, gruen=False):
+        """Kleines Gewächshaus; gruen: Rückwand, Seite und Dach berankt wie das Gartenhaus rechts vorn in der Vorlage."""
+        M, r = self.M, self.rng
+        m, a = self.pt(s, lat)
         R, Gl = ([], []), ([], [])
         X = Matrix.Translation(m) @ Matrix.Rotation(a, 4, "Z")
         w, t, h, g = 2.0, 1.4, 2.4, 3.5
@@ -575,6 +590,44 @@ class Umbau:
         self.mesh("Z_Kiosk_Rahmen", *R, M["dunkel"]); self.mesh("Z_Kiosk_Glas", *Gl, M["glas"])
         for k in range(16):
             self.setze(self.stauden[k % 3], X @ Vector((r.uniform(-1.7, 1.7), r.choice((-1.0, 1.0)), 0.8)), r.uniform(0, 6), 0.9, "Z_Staude")
+        if not gruen:
+            return
+        for _ in range(230):
+            u, v = r.uniform(-w, w), r.uniform(0, 1)
+            seite = r.choice((-1, 1))
+            self.setze(r.choice(self.wand["laub"]), X @ Vector((u, seite * t * (1 - v), h + (g - h) * v + 0.06)), a + (math.pi if seite < 0 else 0), r.uniform(0.8, 1.1), "Z_Wandgruen")
+        for _ in range(170):
+            self.setze(r.choice(self.wand["laub"]), X @ Vector((r.uniform(-w, w), -t - 0.03, r.uniform(0.2, h))), a + math.pi, r.uniform(0.8, 1.1), "Z_Wandgruen")
+            self.setze(r.choice(self.wand["laub"]), X @ Vector((w + 0.03, r.uniform(-t, t), r.uniform(0.2, h))), a - math.pi / 2, r.uniform(0.8, 1.1), "Z_Wandgruen")
+
+    def turmgruen(self):
+        """St. Johannis wie in der Vorlage: der Turmschaft ist bis unter die Zifferblätter berankt, davor stehen große Bäume."""
+        r, C = self.rng, [Vector((*c, 0)) for c in FK.TOWER_CORNERS]
+        mitte, n = sum(C, Vector()) / 4, 0
+        boden = min(q[2] for b in self.S["data"]["buildings"] if b["id"] == FK.TOWER_ID for _, p in b["s"] for q in p)
+        for p, q in zip(C, C[1:] + C[:1]):
+            quer = q - p; L = quer.length; quer /= L
+            N = Vector((quer.y, -quer.x, 0)); N = N if N.dot((p + q) / 2 - mitte) > 0 else -N
+            if N.x > 0.5:                                  # Rückseite, vom Platz nicht zu sehen
+                continue
+            ang = math.atan2(N.y, N.x) - math.pi / 2
+            for j in range(int(37 / 0.75)):
+                z = 1.5 + 0.75 * j
+                dicht = 1.0 if z < 24 else 1.0 - (z - 24) / 20
+                for i in range(int(L / 0.7) + 1):
+                    u = i * 0.7 + r.uniform(-.2, .2)
+                    fach = ((u / L * 5.6) % 1.4) / 1.4      # Klangarkaden bleiben frei
+                    if r.random() > dicht or (z > 24 and 0.3 < fach < 0.75 and 0.15 < ((z - 24) / 7.2) % 1 < 0.8):
+                        continue
+                    self.setze(r.choice(self.wand["laub"]), p + quer * u + N * 0.12 + Vector((0, 0, boden + z + r.uniform(-.2, .2))), ang, r.uniform(1.7, 2.4), "Z_Wandgruen"); n += 1
+        for s, lat, gr in ((205, 9, 2.0), (208, 3.5, 2.3), (211, -2, 2.1), (207, -13, 1.8), (201, 14.5, 1.7)):
+            self.setze(r.choice(self.baeume), self.pt(s, lat, -0.1)[0], r.uniform(0, 6.28), gr, "Z_Baum")
+        # Kletterrosen am Fuß der Einhornwand
+        m = haeuser_2035.LAGE[54]; ang = haeuser_2035.winkel(m)
+        for _ in range(230):
+            y = r.uniform(0.6, 15); z = r.uniform(0.2, 1.6 + 2.4 * abs(math.sin(y * 0.55)))
+            self.setze(r.choice(self.wand["laub" if r.random() < 0.55 else "rose"]), m @ Vector((-3.86, y, z)), ang + math.pi / 2, r.uniform(0.9, 1.4), "Z_Wandgruen")
+        print("2035: Ranken am Kirchturm", n)
 
     def skulptur(self):
         """Verdrehtes Band aus poliertem Stahl in der Platzmitte."""
@@ -716,7 +769,7 @@ class Umbau:
             self.figur(name)                 # zuerst laden: in der vollen Szene dauert der Import dreimal so lang
         self.boden(); self.wasserlauf()
         self.pflanzen_vorlagen(); self.beete(); self.fassadengruen()
-        haeuser_2035.aufstellen(self)
+        haeuser_2035.aufstellen(self); self.turmgruen()
         self.solar_und_flagge(); self.moebel(); self.skulptur()
         self.bus(); self.menschen()
         print("2035: Objekte", len(self.coll.objects))
@@ -733,7 +786,9 @@ GEHENDE = [("spaziergaengerin", 49, 1.6, -1), ("spaziergaenger", 57, 0.2, 1), ("
 ROBOTER = [(58, -2.4, 1.0), (79, 1.0, -0.8), (112, -3.2, 0.9), (140, -1.4, -1.0)]      # (s zu Beginn, Abstand, Tempo)
 RADELNDE = [("radfahrer", 60, 1.2, -1), ("radfahrerin", 122, -1.2, 1)]      # mitfahrende immer vor der Kamera
 # (Figur, s, Abstand, Blickrichtung in Grad gegen die Platzachse)
-STEHENDE = [("aelterer_herr", 53, 3.0, 0), ("enkelin", 52.7, 2.1, 15), ("gespraech_1", 88, 2.6, -80), ("gespraech_2", 88.1, 1.5, 85),
+STEHENDE = [("aelterer_herr", 12.4, 6.0, 10), ("enkelin", 12.1, 5.3, 20), ("gespraech_1", 23.6, 6.4, -70), ("gespraech_2", 23.7, 5.3, 95),
+            ("gaertner", 30.2, 6.3, 100), ("gespraech_2", 37.4, 6.6, -30), ("gespraech_1", 38.7, 6.2, 160),
+            ("aelterer_herr", 53, 3.0, 0), ("enkelin", 52.7, 2.1, 15), ("gespraech_1", 88, 2.6, -80), ("gespraech_2", 88.1, 1.5, 85),
             ("gaertner", 63, 5.6, 90), ("gespraech_2", 108, 3.4, -20), ("gespraech_1", 109.3, 3.0, 165), ("aelterer_herr", 138, 3.2, 10),
             ("enkelin", 137.8, 2.3, 10), ("gaertner", 117, 5.3, 90)]
 GAESTE = ["gast_1", "gast_2", "gast_3", "gast_4"]

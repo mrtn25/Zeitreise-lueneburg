@@ -1,0 +1,15 @@
+partdown 2
+part "Nr. 9 Fensterrahmen" {
+  material "Eiche, weiß lackiert" (density: 0.0007 g/mm3)
+  color "#f1efe8"
+  made by "Tischlern"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch f on xz(-190) {
+    erster = repeat(rect(1250, 2000) - rect(1110, 1860) + rect(100, 1950) + repeat(rect(1200, 45), at: [[0, -480], [0, 0], [0, 480]]), at: [[-6000, 6450], [-3000, 6450], [0, 6450], [3000, 6450], [6000, 6450]])
+    zweiter = repeat(rect(1150, 1600) - rect(1010, 1460) + rect(100, 1550) + repeat(rect(1100, 45), at: [[0, -260], [0, 260]]), at: [[-6000, 10150], [-3000, 10150], [0, 10150], [3000, 10150], [6000, 10150]])
+    giebel = rect(1000, 1400, center: [0, 13150]) - repeat(rect(390, 1260), at: [[-235, 13150], [235, 13150]]) + rect(960, 45, center: [0, 13150])
+    laden = repeat(rect(2300, 3000) - repeat(rect(620, 1900), at: [[-730, 200], [0, 200], [730, 200]]) - repeat(rect(620, 220), at: [[-730, 1330], [0, 1330], [730, 1330]]), at: [[-6000, 1550], [-3000, 1550], [0, 1550], [3000, 1550], [6000, 1550]])
+  }
+  rahmen = extrude(f, 80)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

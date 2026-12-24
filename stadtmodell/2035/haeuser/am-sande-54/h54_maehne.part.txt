@@ -1,0 +1,10 @@
+partdown 2
+part "Nr. 54 goldene Mähne" {
+  material "Wandfarbe" (density: 0.0014 g/mm3)
+  color "#c9a63f"
+  made by "Malen"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch bild on yz(-3796) { m = import("maehne.svg", at: [4921, 8266]) }
+  maehne = extrude(bild, 14)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

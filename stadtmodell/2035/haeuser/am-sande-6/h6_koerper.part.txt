@@ -1,0 +1,10 @@
+partdown 2
+part "Nr. 6 Hauskörper" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#5a3a30"
+  made by "Mauern"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch plan on xy { w = rect(9560, 20000, center: [0, 10505]) - rect(8600, 19000, center: [0, 10505]) }
+  waende = extrude(plan, 10300)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

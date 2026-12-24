@@ -1,0 +1,13 @@
+partdown 2
+part "Nr. 9 Gesimse" {
+  material "Sandstein" (density: 0.0022 g/mm3)
+  color "#a08a68"
+  made by "Steinmetz"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch g on yz(-7600) { a = polygon([[20, 8450], [-90, 8450], [-90, 8620], [-160, 8760], [20, 8760]])
+    b = polygon([[20, 3900], [-90, 3900], [-90, 4020], [-150, 4120], [20, 4120]]) }
+  gesimse = extrude(g, 15200)
+  sketch baenke on xz { b = repeat(rect(1500, 100), at: [[-6000, 5400], [-3000, 5400], [0, 5400], [3000, 5400], [6000, 5400]]) }
+  bank = extrude(baenke, 90)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

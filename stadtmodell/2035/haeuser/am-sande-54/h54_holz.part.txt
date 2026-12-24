@@ -1,0 +1,16 @@
+partdown 2
+part "Nr. 54 dunkle Fensterrahmen" {
+  material "Eiche, lackiert" (density: 0.00075 g/mm3)
+  color "#5a2f26"
+  made by "Tischlern"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch f on xz(-230) {
+    erster = repeat(rect(900, 2050) - repeat(rect(330, 1250), at: [[-205, -300], [205, -300]]) - repeat(rect(330, 460), at: [[-205, 690], [205, 690]]), at: [[-2680, 5650], [-1340, 5650], [0, 5650], [1340, 5650], [2680, 5650]])
+    zweiter = repeat(rect(900, 2000) - repeat(rect(330, 1250), at: [[-205, -280], [205, -280]]) - repeat(rect(330, 440), at: [[-205, 670], [205, 670]]), at: [[-2680, 9350], [-1340, 9350], [0, 9350], [1340, 9350], [2680, 9350]])
+    giebel = repeat(rect(640, 1200) - repeat(rect(230, 1080), at: [[-145, 0], [145, 0]]), at: [[-1960, 12350], [-980, 12350], [0, 12350], [980, 12350], [1960, 12350]])
+    oben = repeat(rect(640, 1200) - repeat(rect(230, 1080), at: [[-145, 0], [145, 0]]), at: [[-980, 14800], [0, 14800], [980, 14800]])
+    spitze = rect(620, 1200, center: [0, 17250]) - repeat(rect(220, 1080), at: [[-140, 17250], [140, 17250]])
+  }
+  rahmen = extrude(f, 70)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

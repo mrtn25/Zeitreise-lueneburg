@@ -1,11 +1,15 @@
 """Häuser 2035 nach der Vorlage, modelliert in Claudes "3D Builds", hier in die Szene gesetzt.
 
-Die LoD2-Daten kennen Am Sande 8 nur als flachen Kasten. An seine Stelle treten der große Stufengiebel, das kleine
-Backsteinhaus daneben und das Glashaus mit Gründach auf dessen Dach (stadtmodell/2035/haeuser/am-sande-8.glb).
+Die LoD2-Daten kennen diese Häuser nur als einfache Kästen. An ihre Stelle treten die GLB aus stadtmodell/2035/haeuser:
+Am Sande 6 (dunkles Giebelhaus), 8 (Stufengiebel, kleines Backsteinhaus, Glashaus), 9 (breiter Stufengiebel) und
+54 (Renaissancegiebel mit dem Einhorn auf der Westwand) sind von Hand beschrieben. Die übrigen Häuser schreibt
+stadtmodell/2035/haeuser/bauen.py; zu jeder GLB liegt dort eine JSON mit Materialien, Fenstern, Pflanzkästen und Dachflächen.
 Form kommt aus der GLB, Ziegel, Putz, Glas und Pflanzen aus dieser Szene.
 
 Lokale Achsen der GLB in Metern: x nach rechts (von der Straße gesehen), y in das Haus hinein, z nach oben.
 """
+import glob
+import json
 import math
 import os
 import random
@@ -15,12 +19,11 @@ from mathutils import Matrix, Vector
 
 import fassaden as FK
 
-HAUSNUMMER = 8
-RECHTS = 4.70                       # Abstand der Modellmitte vom rechten Ende der Fassade
-KLEIN_X, GLAS_Y, GLAS_Z = -8.2, 1.25, 10.3      # kleines Haus, Vorderkante und Boden des Glashauses
-# Objekt -> (Material aus KIT_MATS, "dach" oder Name in Umbau.M, var, Farbton)
+KLEIN_X, GLAS_Y, GLAS_Z = -8.2, 1.25, 10.3      # Nr. 8: kleines Haus, Vorderkante und Boden des Glashauses
 WEISS, SAND, EICHE = (0.90, 0.89, 0.85), (0.78, 0.70, 0.54), (0.13, 0.09, 0.07)
-STOFF = {
+TERRAKOTTA, LUKE, ROTBRAUN = (0.76, 0.44, 0.30), (0.13, 0.27, 0.25), (0.26, 0.10, 0.08)
+# Objekt -> (Material aus KIT_MATS, eigenes Material aus stoffe() oder Name in Umbau.M, var, Farbton)
+STOFF_8 = {
     "mauer": ("brick", 0.42, None), "kappen": ("brick", 0.12, None), "sockel": ("brick", 0.42, None),
     "hkoerper": ("brick", 0.3, None), "kmauer": ("brick", 0.75, None), "kkappen": ("brick", 0.2, None),
     "koerper": ("brick", 0.6, None), "putz": ("plaster", 0.5, (0.78, 0.68, 0.48)), "stein": ("stone", 0.5, SAND),
@@ -29,26 +32,105 @@ STOFF = {
     "glas": ("glass", 0.3, None), "erkerglas": ("glass", 0.6, None), "kglas": ("glass", 0.8, None),
     "hdach": ("dach", 0.5, None), "gstahl": ("weisslack", 0.5, None), "gglas": ("glas", 0.5, None), "ggruen": ("erde", 0.5, None),
 }
-# Fenster für Gardinen: (Mitte x, unten z, Breite, Höhe, Tiefe y)
-FENSTER = [(x, 6.27, 1.6, 1.7, 0.33) for x in (-3.1, 0, 3.1)] + [(-3.7 + 1.48 * k, 9.35, 0.65, 1.25, 0.33) for k in range(6)]
-FENSTER += [(x, 3.65, 0.98, 1.45, 0.33) for x in (-3.3, -0.6)] + [(-3.3, 1.3, 0.98, 1.15, 0.33)]
-FENSTER += [(KLEIN_X + x, 5.0, 1.05, 1.85, 0.26) for x in (-2.05, 0, 2.05)] + [(KLEIN_X + x, 7.9, 0.52, 1.0, 0.26) for x in (-1.5, 0, 1.5)]
-# Durchgehende Pflanzkästen wie in der Vorlage: (x von, x bis, z, Größe)
-KAESTEN = [(-4.3, 1.5, 11.15, 1.5), (3.5, 4.6, 11.4, 1.5), (-4.5, 4.5, 9.1, 1.5), (-4.4, 4.4, 5.95, 1.35),
-           (KLEIN_X - 3.2, KLEIN_X + 3.2, 7.5, 1.35), (KLEIN_X - 3.1, KLEIN_X + 3.1, 4.85, 1.25)]
-LAGE = {}
+STOFF_6 = {
+    "h6_ziegel": ("dunkelziegel", 0.4, None), "h6_kappen": ("dunkelziegel", 0.15, None), "h6_koerper": ("dunkelziegel", 0.3, None),
+    "h6_putz": ("plaster", 0.5, WEISS), "h6_rahmen": ("frame", 0.5, WEISS), "h6_glas": ("glass", 0.4, None),
+    "h6_holz": ("wood", 0.5, LUKE), "h6_dach": ("dach", 0.5, None),
+}
+STOFF_9 = {
+    "h9_ziegel": ("braunziegel", 0.45, None), "h9_kappen": ("braunziegel", 0.15, None), "h9_koerper": ("braunziegel", 0.3, None),
+    "h9_stein": ("stone", 0.5, SAND), "h9_putz": ("plaster", 0.5, (0.74, 0.62, 0.45)), "h9_rahmen": ("frame", 0.5, WEISS),
+    "h9_glas": ("glass", 0.6, None), "h9_gold": ("gold", 0.5, None), "h9_dach": ("dach", 0.5, None),
+}
+STOFF_54 = {
+    "h54_feld": ("plaster", 0.5, TERRAKOTTA), "h54_koerper": ("plaster", 0.5, TERRAKOTTA), "h54_putz": ("plaster", 0.5, WEISS),
+    "h54_ziegel": ("brick", 0.4, None), "h54_rahmen": ("frame", 0.5, WEISS), "h54_holz": ("frame", 0.5, ROTBRAUN),
+    "h54_glas": ("glass", 0.5, None), "h54_einhorn": ("plaster", 0.5, (0.95, 0.84, 0.80)), "h54_maehne": ("plaster", 0.5, (0.80, 0.62, 0.20)),
+}
+k = KLEIN_X
+# Je Haus: mitte = Abstand der Modellmitte vom rechten Ende der Fassade (None: Fassadenmitte), breite = Fassadenbreite in LoD2,
+# dach_bleibt = LoD2-Dach und Rückwand stehen lassen (trägt die Solarziegel), innen = dunkle Flächen hinter den Scheiben,
+# fenster = Gardinen (Mitte x, unten z, Breite, Höhe, Tiefe y), kaesten = Pflanzkästen (x von, x bis, z, Größe)
+HAEUSER = {
+    8: dict(
+        mitte=4.70, breite=16.4, stoff=STOFF_8,
+        innen=[[(-4.6, 0.62, 0.05), (4.6, 0.62, 0.05), (4.6, 0.62, 13), (0, 0.62, 20), (-4.6, 0.62, 13)],
+               [(k - 3.4, 0.56, 3.6), (k + 3.4, 0.56, 3.6), (k + 3.4, 0.56, 10), (k + 0.8, 0.56, 13), (k - 0.8, 0.56, 13), (k - 3.4, 0.56, 10)]],
+        laden=[[(k - 3.0, 2.2, 0.02), (k + 3.0, 2.2, 0.02), (k + 3.0, 2.2, 3.5), (k - 3.0, 2.2, 3.5)]],
+        fenster=[(x, 6.27, 1.6, 1.7, 0.33) for x in (-3.1, 0, 3.1)] + [(-3.7 + 1.48 * i, 9.35, 0.65, 1.25, 0.33) for i in range(6)]
+        + [(x, 3.65, 0.98, 1.45, 0.33) for x in (-3.3, -0.6)] + [(-3.3, 1.3, 0.98, 1.15, 0.33)]
+        + [(k + x, 5.0, 1.05, 1.85, 0.26) for x in (-2.05, 0, 2.05)] + [(k + x, 7.9, 0.52, 1.0, 0.26) for x in (-1.5, 0, 1.5)],
+        kaesten=[(-4.3, 1.5, 11.15, 1.5), (3.5, 4.6, 11.4, 1.5), (-4.5, 4.5, 9.1, 1.5), (-4.4, 4.4, 5.95, 1.35),
+                 (k - 3.2, k + 3.2, 7.5, 1.35), (k - 3.1, k + 3.1, 4.85, 1.25)]),
+    6: dict(
+        mitte=None, breite=9.6, stoff=STOFF_6,
+        innen=[[(-4.6, 0.7, 3.4), (4.6, 0.7, 3.4), (4.6, 0.7, 10.6), (2.6, 0.7, 12.9), (-2.6, 0.7, 12.9), (-4.6, 0.7, 10.6)]],
+        laden=[[(-4.6, 2.4, 0.02), (4.6, 2.4, 0.02), (4.6, 2.4, 3.4), (-4.6, 2.4, 3.4)]],
+        fenster=[(x + d, 3.78, 0.62, 1.6, 0.25) for x in (-3.1, 3.1) for d in (-0.96, -0.32, 0.32, 0.96)],
+        kaesten=[(-4.5, -1.7, 3.55, 1.1), (1.7, 4.5, 3.55, 1.1), (-4.5, -0.9, 6.2, 1.2), (0.9, 4.5, 6.2, 1.2),
+                 (-3.4, -0.9, 9.05, 1.1), (0.9, 3.4, 9.05, 1.1), (-4.75, -3.55, 11.35, 1.3), (3.55, 4.75, 11.35, 1.3)]),
+    9: dict(
+        mitte=None, breite=15.2, stoff=STOFF_9,
+        innen=[[(-7.4, 0.7, 4.0), (7.4, 0.7, 4.0), (7.4, 0.7, 11.4), (2.0, 0.7, 14.5), (-2.0, 0.7, 14.5), (-7.4, 0.7, 11.4)]],
+        laden=[[(-7.4, 2.4, 0.02), (7.4, 2.4, 0.02), (7.4, 2.4, 4.0), (-7.4, 2.4, 4.0)]],
+        fenster=[(x, 5.5, 1.1, 1.9, 0.3) for x in (-6, -3, 0, 3, 6)] + [(x, 9.4, 1.0, 1.5, 0.3) for x in (-6, -3, 0, 3, 6)] + [(0, 12.5, 0.9, 1.3, 0.3)],
+        kaesten=[(x - 0.75, x + 0.75, 5.35, 1.15) for x in (-6, -3, 0, 3, 6)] + [(x - 0.7, x + 0.7, 9.3, 1.1) for x in (-6, -3, 0, 3, 6)]
+        + [(-7.5, -4.7, 12.65, 1.4), (4.7, 7.5, 12.65, 1.4)]),
+    54: dict(
+        mitte=None, breite=7.6, stoff=STOFF_54, dach_bleibt=True,
+        innen=[[(-3.6, 0.62, 4.4), (3.6, 0.62, 4.4), (3.6, 0.62, 10.7), (-3.6, 0.62, 10.7)],
+               [(-3.6, 0.5, 10.7), (3.6, 0.5, 10.7), (0.4, 0.5, 18.2), (-0.4, 0.5, 18.2)]],
+        laden=[[(-3.6, 2.2, 0.02), (3.6, 2.2, 0.02), (3.6, 2.2, 4.3), (-3.6, 2.2, 4.3)]],
+        fenster=[(x, 4.7, 0.8, 1.9, 0.33) for x in (-2.68, -1.34, 0, 1.34, 2.68)] + [(x, 8.4, 0.8, 1.9, 0.33) for x in (-2.68, -1.34, 0, 1.34, 2.68)],
+        kaesten=[(-3.3, 3.3, 4.6, 1.15), (-3.3, 3.3, 8.3, 1.15), (-2.4, 2.4, 11.7, 1.0), (-1.4, 1.4, 14.15, 0.95),
+                 (-3.2, -2.5, 14.05, 1.0), (2.5, 3.2, 14.05, 1.0)]),
+}
+LAGE, DAECHER = {}, []
+
+
+def ordner():
+    return os.environ.get("HAEUSER_2035") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "stadtmodell", "2035", "haeuser")
 
 
 def vorbereiten(data, achse):
-    """Vor fassaden.build aufrufen: merkt sich die Lage der Fassade und nimmt den LoD2-Kasten heraus."""
+    """Vor fassaden.build aufrufen: merkt sich die Lage der Fassaden und nimmt die LoD2-Kästen heraus."""
+    for pfad in glob.glob(os.path.join(ordner(), "am-sande-*.json")):
+        nr = int(os.path.basename(pfad)[9:-5])
+        with open(pfad, encoding="utf-8") as d:
+            HAEUSER[nr] = dict(mitte=None, **json.load(d))
+    strasse = {h["adresse"]: nr for nr, h in HAEUSER.items() if "adresse" in h}        # Häuser mit anderer Adresse als Am Sande
+    wahl = {}                                             # je Nummer die Fassade am Platz, deren Breite zum Modell passt
     for b, f, _ in FK.FA.street_facades(data["buildings"], path=[(p[0], p[1]) for p in achse]):
-        if FK.address_number(b) == HAUSNUMMER and f["umax"] - f["umin"] > 12:
-            fr = FK.Fr(f)
-            o = fr.P(f["umax"] - RECHTS, f["zb"])
-            LAGE["m"] = Matrix(((fr.U.x, -fr.N.x, 0, o.x), (fr.U.y, -fr.N.y, 0, o.y), (0, 0, 1, o.z), (0, 0, 0, 1)))
+        nr = FK.address_number(b) or strasse.get((b.get("addr") or [""])[0])
+        if nr not in HAEUSER or f["dist"] > HAEUSER[nr].get("abstand", 25):
+            continue
+        passt = abs(f["umax"] - f["umin"] - HAEUSER[nr]["breite"])
+        if nr not in wahl or passt < wahl[nr][0]:
+            wahl[nr] = (passt, b, f)
+    fehlt = set(HAEUSER) - set(wahl)
+    if fehlt:
+        raise RuntimeError("Am Sande %s nicht in den Gebäudedaten gefunden" % sorted(fehlt))
+    for nr, (_, b, f) in wahl.items():
+        h, fr = HAEUSER[nr], FK.Fr(f)
+        o = fr.P((f["umin"] + f["umax"]) / 2 if h["mitte"] is None else f["umax"] - h["mitte"], f["zb"])
+        m = LAGE[nr] = Matrix(((fr.U.x, -fr.N.x, 0, o.x), (fr.U.y, -fr.N.y, 0, o.y), (0, 0, 1, o.z), (0, 0, 0, 1)))
+        if h.get("dach_bleibt"):
+            b["s"] = [(art, p) for art, p in b["s"] if art in ("roof", "ground") or (art == "wall" and rueckwand(p, fr.N))]
+            zurueck = m.inverted()                         # Dachkante hinter den neuen Giebel schieben, sonst schaut sie vorn heraus
+            for _, p in b["s"]:
+                for i, q in enumerate(p):
+                    y = (zurueck @ Vector(q)).y
+                    if y < 0.3:
+                        p[i] = [q[0] - fr.N.x * (0.3 - y), q[1] - fr.N.y * (0.3 - y), q[2]]
+        else:
             data["buildings"] = [q for q in data["buildings"] if q["id"] != b["id"]]
-            return
-    raise RuntimeError("Am Sande %d nicht in den Gebäudedaten gefunden" % HAUSNUMMER)
+        if h.get("daecher"):                              # für Solarziegel und Fahnenmast
+            DAECHER.append(dict(addr=["Am Sande %d" % nr], s=[("roof", [tuple(m @ Vector(p)) for p in d]) for d in h["daecher"]]))
+
+
+def rueckwand(p, N):
+    n = Vector(FK._lnormal(p))
+    return n.length > 0 and n.normalized().dot(N) < -0.7
 
 
 def kacheln(me):
@@ -86,71 +168,125 @@ def dachziegel(S):
     return m
 
 
+def getoent(mat, name, saettigung, hell):
+    """Kopie eines Szenenmaterials mit anderer Sättigung und Helligkeit."""
+    m = mat.copy(); m.name = name
+    nt = m.node_tree
+    ziel = nt.nodes["Principled BSDF"].inputs["Base Color"]
+    n = nt.nodes.new("ShaderNodeHueSaturation")
+    n.inputs["Hue"].default_value = 0.515                 # eine Spur wärmer, wie die Ziegel der Vorlage
+    n.inputs["Saturation"].default_value, n.inputs["Value"].default_value = saettigung, hell
+    if ziel.is_linked:
+        nt.links.new(ziel.links[0].from_socket, n.inputs["Color"])
+    else:
+        n.inputs["Color"].default_value = ziel.default_value
+    nt.links.new(n.outputs["Color"], ziel)
+    return m
+
+
+def stoffe(U):
+    kit = U.S["KIT_MATS"]
+    return {**U.M, **kit, "dach": dachziegel(U.S), "dunkelziegel": getoent(kit["brick"], "Z_Dunkelziegel", 0.70, 0.52),
+            "braunziegel": getoent(kit["brick"], "Z_Braunziegel", 0.95, 0.85), "ziegelrot": getoent(kit["brick"], "Z_Ziegelrot", 0.95, 1.2), "rotziegel": getoent(kit["brick"], "Z_Rotziegel", 1.1, 1.5),
+            "rosaziegel": getoent(kit["brick"], "Z_Rosaziegel", 0.55, 2.6), "grauziegel": getoent(kit["brick"], "Z_Grauziegel", 0.55, 1.35),
+            "kupfer": U.mat("Z_Kupfer", (0.50, 0.74, 0.66), 0.55), "dunkel_metall": U.M["dunkel"], "gold": U.mat("Z_Gold", (0.83, 0.62, 0.22), 0.35, 0.8)}
+
+
 def aufstellen(U):
     """U: zukunft_2035.Umbau. Lädt die GLB, gibt Materialien, Innenräume und Pflanzen dazu."""
-    S, m = U.S, LAGE["m"]
-    pfad = os.environ.get("HAEUSER_2035") or os.path.join(S["HERE"], "..", "..", "stadtmodell", "2035", "haeuser")
-    alt = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(pfad, "am-sande-8.glb"))
-    for o in set(bpy.data.objects) - alt:
-        for k in list(o.users_collection):
-            k.objects.unlink(o)
-        U.coll.objects.link(o)
-        stoff, var, farbe = STOFF[o.name.split(".")[0]]
-        o.data.transform(o.matrix_basis)              # der Importer kann die Achsen im Objekt drehen
-        kacheln(o.data); merkmale(o.data, var, farbe)
-        o.data.materials.clear()
-        o.data.materials.append(dachziegel(S) if stoff == "dach" else S["KIT_MATS"].get(stoff) or U.M[stoff])
-        o.matrix_world = m
-        o.name = "Z_Haus8_" + o.name
-    innen(U, m)
-    pflanzen(U, m)
+    pfad = ordner()
+    mats = stoffe(U)
+    for nr, h in HAEUSER.items():
+        m = LAGE[nr]
+        alt = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(pfad, "am-sande-%d.glb" % nr))
+        for o in set(bpy.data.objects) - alt:
+            for c in list(o.users_collection):
+                c.objects.unlink(o)
+            U.coll.objects.link(o)
+            stoff, var, farbe = h["stoff"][o.name.split(".")[0]]
+            o.data.transform(o.matrix_basis)              # der Importer kann die Achsen im Objekt drehen
+            kacheln(o.data); merkmale(o.data, var, farbe)
+            o.data.materials.clear()
+            o.data.materials.append(mats[stoff])
+            o.matrix_world = m
+            o.name = "Z_Haus%d_%s" % (nr, o.name)
+        innen(U, nr, h, m)
+        r = random.Random(nr)
+        for x0, x1, z, gr in h["kaesten"]:
+            reihe(U, m, r, x0, x1, -0.10, z, gr * 1.25, (0, 2, 2))
+        for feld in h.get("gruenwand", ()):
+            gruenwand(U, m, r, h, *feld)
+    glashaus(U, LAGE[8])
 
 
-def innen(U, m):
+def innen(U, nr, h, m):
     """Dunkle Räume und Gardinen hinter den Scheiben."""
     kit = U.S["KIT_MATS"]
 
-    def flaeche(name, V, F, mat, var):
-        o = U.mesh(name, V, F, mat)
+    def flaechen(name, polygone, mat, var):
+        V, F = [], []
+        for p in polygone:
+            F.append(tuple(range(len(V), len(V) + len(p))))
+            V += p
+        o = U.mesh("Z_Haus%d_%s" % (nr, name), V, F, mat)
         kacheln(o.data); merkmale(o.data, var, None)
         o.matrix_world = m
-    k = KLEIN_X
-    flaeche("Z_Haus8_innen", [(-4.6, 0.62, 0.05), (4.6, 0.62, 0.05), (4.6, 0.62, 13), (0, 0.62, 20), (-4.6, 0.62, 13),
-                              (k - 3.4, 0.56, 3.6), (k + 3.4, 0.56, 3.6), (k + 3.4, 0.56, 10), (k + 0.8, 0.56, 13), (k - 0.8, 0.56, 13), (k - 3.4, 0.56, 10)],
-            [(0, 1, 2, 3, 4), (5, 6, 7, 8, 9, 10)], kit["interior"], 0.4)
-    flaeche("Z_Haus8_laden", [(k - 3.0, 2.2, 0.02), (k + 3.0, 2.2, 0.02), (k + 3.0, 2.2, 3.5), (k - 3.0, 2.2, 3.5)], [(0, 1, 2, 3)], kit["interior"], 0.95)
-    V, F = [], []
-    for x, z, b, h, y in FENSTER:
-        for x0, x1 in ((x - b / 2, x - b * 0.22), (x + b * 0.22, x + b / 2)):
-            i = len(V)
-            V += [(x0, y, z), (x1, y, z), (x1, y, z + h), (x0, y, z + h)]
-            F.append((i, i + 1, i + 2, i + 3))
-    flaeche("Z_Haus8_gardinen", V, F, kit["curtain"], 0.4)
+    flaechen("innen", h["innen"], kit["interior"], 0.4)
+    flaechen("laden", h["laden"], kit["interior"], 0.95)
+    flaechen("gardinen", [[(x0, y, z), (x1, y, z), (x1, y, z + hh), (x0, y, z + hh)] for x, z, b, hh, y in h["fenster"]
+                          for x0, x1 in ((x - b / 2, x - b * 0.22), (x + b * 0.22, x + b / 2))], kit["curtain"], 0.4)
 
 
-def pflanzen(U, m):
-    r = random.Random(8)
-    ang = math.atan2(m[1][0], m[0][0])                # Straße liegt bei -y, die Vorlagen zeigen mit +y nach außen
+def winkel(m):
+    return math.atan2(m[1][0], m[0][0])                   # Straße liegt bei -y, die Vorlagen zeigen mit +y nach außen
+
+
+def reihe(U, m, r, x0, x1, y, z, gr, sorten=(0, 1, 2)):
+    n = max(1, round((x1 - x0) / (0.85 * gr)))
+    for i in range(n):
+        ort = m @ Vector((x0 + (i + 0.5) * (x1 - x0) / n, y, z + r.uniform(-.06, .06)))
+        e = U.setze(U.haengend[r.choice(sorten)], ort, winkel(m) + math.pi, 1.0, "Z_Blumenkasten")
+        e.scale = ((x1 - x0) / n * 1.08, gr, gr * r.uniform(0.95, 1.25))
+
+
+def gruenwand(U, m, r, h, x0, x1, z0, z1, d=0.42):
+    """Dicht berankte Fassade, Fenster und Läden bleiben frei, oben folgt das Laub dem Giebel."""
+    for j in range(int((z1 - z0) / d)):
+        z = z0 + j * d
+        schmal = min([1.0] + [max(0.0, 1 - (z - 8.4) / (z1 - 8.4)) ** 0.8 for _ in (0,) if z > 8.4 and z1 > 10])
+        for i in range(int((x1 - x0) / d) + 1):
+            x = (x0 + i * d) * schmal + r.uniform(-.1, .1)
+            if (z < 3.4 and abs(abs(x) - x1) > 0.45) or any(abs(x - fx) < b / 2 + 0.2 and fz - 0.25 < z < fz + hh + 0.2 for fx, fz, b, hh, _ in h["fenster"]):
+                continue
+            U.setze(r.choice(U.wand["laub"]), m @ Vector((x, -0.04, z + r.uniform(-.1, .1))), winkel(m) + math.pi, r.uniform(0.85, 1.2), "Z_Wandgruen")
+
+
+def glashaus(U, m):
+    """Trog, Gründach und Pflanzen am und im Glashaus auf Nr. 8."""
+    r = random.Random(88)
     P = lambda x, y, z: m @ Vector((x, y, z))
-
-    def reihe(x0, x1, y, z, gr, sorten=(0, 1, 2)):
-        n = max(1, round((x1 - x0) / (0.85 * gr)))
-        for k in range(n):
-            e = U.setze(U.haengend[r.choice(sorten)], P(x0 + (k + 0.5) * (x1 - x0) / n, y, z + r.uniform(-.06, .06)), ang + math.pi, 1.0, "Z_Blumenkasten")
-            e.scale = ((x1 - x0) / n * 1.08, gr, gr * r.uniform(0.95, 1.25))
-    for x0, x1, z, gr in KAESTEN:
-        reihe(x0, x1, -0.10, z, gr, (0, 2, 2))
-    k = KLEIN_X
-    reihe(k - 3.3, k + 3.3, GLAS_Y - 0.45, GLAS_Z + 0.65, 1.6)                 # Trog vor dem Glashaus
+    reihe(U, m, r, k - 3.3, k + 3.3, GLAS_Y - 0.45, GLAS_Z + 0.65, 1.6)                 # Trog vor dem Glashaus
     dach = GLAS_Z + 7.8
-    reihe(k - 3.4, k + 3.4, GLAS_Y + 2.5, dach + 0.05, 1.9)                     # Gründach hängt über das Glas
+    reihe(U, m, r, k - 3.4, k + 3.4, GLAS_Y + 2.5, dach + 0.05, 1.9)                     # Gründach hängt über das Glas
     for _ in range(150):                                                        # Gründach
         U.setze(U.stauden[r.randrange(3)], P(k + r.uniform(-3.3, 3.3), GLAS_Y + r.uniform(2.6, 8.2), dach), r.uniform(0, 6.28), r.uniform(0.8, 1.7), "Z_Staude")
     for _ in range(9):
         U.setze(r.choice(U.baeume), P(k + r.uniform(-3, 3), GLAS_Y + r.uniform(3.4, 8), dach - 0.6), r.uniform(0, 6.28), r.uniform(0.3, 0.45), "Z_Baum")
-    for x in (-2.4, -0.8, 0.8, 2.4):                                            # Pflanzen im Glashaus
-        for y in (1.3, 3.4, 5.6):
-            U.setze(r.choice(U.baeume), P(k + x + r.uniform(-.3, .3), GLAS_Y + y, GLAS_Z), r.uniform(0, 6.28), r.uniform(0.6, 0.95), "Z_Baum")
+    # Im Glashaus: Bäume hinter der Scheibe, darüber eine Galerie mit einer zweiten Reihe, Stauden auf Stellagen, Hängepflanzen
+    for x in (-1.9, -0.65, 0.65, 1.9):
+        for y, z, gr in ((1.35, -0.5, 0.75), (3.2, -0.5, 1.0), (1.6, 3.0, 0.62), (3.4, 3.0, 0.75)):
+            U.setze(r.choice(U.baeume), P(k + x + r.uniform(-.2, .2), GLAS_Y + y, GLAS_Z + z), r.uniform(0, 6.28), gr * r.uniform(0.9, 1.1), "Z_Baum")
+    for z in (0.1, 1.7, 3.2, 4.6):
+        for _ in range(40):
+            U.setze(U.stauden[r.randrange(3)], P(k + r.uniform(-2.9, 2.9), GLAS_Y + 0.55 + r.uniform(0, 0.35), GLAS_Z + z), r.uniform(0, 6.28), r.uniform(1.0, 1.7), "Z_Staude")
+        reihe(U, m, r, k - 2.9, k + 2.9, GLAS_Y + 0.6, GLAS_Z + z + 0.1, 1.1)
     for _ in range(90):
-        U.setze(U.stauden[r.randrange(3)], P(k + r.uniform(-3, 3), GLAS_Y + r.uniform(0.5, 6), GLAS_Z + 0.1), r.uniform(0, 6.28), r.uniform(1.0, 2.0), "Z_Staude")
+        U.setze(U.stauden[r.randrange(3)], P(k + r.uniform(-3, 3), GLAS_Y + r.uniform(0.9, 6), GLAS_Z + 0.1), r.uniform(0, 6.28), r.uniform(1.0, 2.0), "Z_Staude")
+    # Pflanzenlicht unter dem Gründach, sonst ist das Haus von außen nur ein dunkler Spiegel
+    li = bpy.data.lights.new("Z_Pflanzenlicht", "AREA"); li.shape = "RECTANGLE"; li.size, li.size_y = 6.0, 3.0
+    li.energy, li.color = 1100.0, (1.0, 0.95, 0.86)
+    o = bpy.data.objects.new("Z_Pflanzenlicht", li); U.coll.objects.link(o)
+    ziel = P(k, GLAS_Y + 2.8, GLAS_Z + 2.5); o.location = P(k, GLAS_Y + 0.25, GLAS_Z + 5.6)
+    o.rotation_euler = (ziel - o.location).to_track_quat("-Z", "Y").to_euler()
+    o.visible_camera = o.visible_transmission = o.visible_glossy = False

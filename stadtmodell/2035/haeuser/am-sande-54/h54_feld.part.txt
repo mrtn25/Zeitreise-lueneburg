@@ -1,0 +1,19 @@
+partdown 2
+part "Nr. 54 Wandfelder" {
+  material "Putz, terrakotta" (density: 0.0015 g/mm3)
+  color "#c4673f"
+  made by "Verputzen"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  // Umriss des Renaissancegiebels mit eingezogenen Schwüngen
+  sketch umriss on xz(-450) { w = path([-3800, 4400], line([3800, 4400]), line([3800, 13800]), line([3350, 13800]), arc([2250, 15500], through: [2480, 14350]), line([2250, 16400]), line([1950, 16400]), arc([1000, 18000], through: [1230, 16950]), line([1000, 19500]), line([-1000, 19500]), line([-1000, 18000]), arc([-1950, 16400], through: [-1230, 16950]), line([-2250, 16400]), line([-2250, 15500]), arc([-3350, 13800], through: [-2480, 14350]), line([-3800, 13800])) }
+  wand = extrude(umriss, 450)
+  sketch fenster_plan on xz {
+    erster = repeat(rect(900, 2050), at: [[-2680, 5650], [-1340, 5650], [0, 5650], [1340, 5650], [2680, 5650]])
+    zweiter = repeat(rect(900, 2000), at: [[-2680, 9350], [-1340, 9350], [0, 9350], [1340, 9350], [2680, 9350]])
+    giebel = repeat(rect(640, 1200), at: [[-1960, 12350], [-980, 12350], [0, 12350], [980, 12350], [1960, 12350]])
+    oben = repeat(rect(640, 1200), at: [[-980, 14800], [0, 14800], [980, 14800]])
+    spitze = rect(620, 1200, center: [0, 17250])
+  }
+  fenster = cut(fenster_plan)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

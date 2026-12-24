@@ -1238,7 +1238,10 @@ for n in list(wn.nodes):
 wout = wn.nodes.new("ShaderNodeOutputWorld")
 bg = wn.nodes.new("ShaderNodeBackground")
 env = wn.nodes.new("ShaderNodeTexEnvironment")
-env.image = bpy.data.images.load(os.path.join(HERE, "assets", "polyhaven", "himmel_4k.hdr"), check_existing=True)
+if JAHR == 2035:   # eigener blauer Himmel mit Haufenwolken (himmel_2035.py)
+    env.image = bpy.data.images.load(os.path.join(HERE, "..", "..", "stadtmodell", "2035", "himmel", "himmel_2035.exr"), check_existing=True)
+else:
+    env.image = bpy.data.images.load(os.path.join(HERE, "assets", "polyhaven", "himmel_4k.hdr"), check_existing=True)
 # Sonne im HDRI finden (hellster Bildpunkt) und das HDRI so drehen, dass sie bei SUN_AZ steht
 import numpy as np
 w, h = env.image.size
@@ -1247,6 +1250,14 @@ env.image.pixels.foreach_get(px)
 lum = px.reshape(h, w, 4)[..., :3].sum(-1)
 iy, ix = np.unravel_index(int(lum.argmax()), lum.shape)
 u = (ix + 0.5) / w
+if JAHR == 2035:   # dieser Himmel hat keine Sonnenscheibe, sie kommt als Licht dazu
+    import himmel_2035
+    u, iy = himmel_2035.SONNE_U, (himmel_2035.SONNE_EL + 90) / 180 * h
+    sonne = bpy.data.lights.new("Sonne_2035", "SUN")
+    sonne.energy, sonne.angle, sonne.color = opt("--sonne", 5.0), math.radians(0.6), (1.0, 0.95, 0.87)
+    sob = bpy.data.objects.new("Sonne_2035", sonne)
+    sob.rotation_euler = (math.radians(90 - himmel_2035.SONNE_EL), 0, math.pi - SUN_AZ)   # scheint aus Richtung SUN_AZ
+    scene.collection.objects.link(sob)
 # Blender-Equirect: Richtung (x, y) -> u = atan2(y, -x) / 2pi + 0.5
 hdri_dir = math.atan2(math.sin(2 * math.pi * (u - 0.5)), -math.cos(2 * math.pi * (u - 0.5)))
 want = math.atan2(math.cos(SUN_AZ), math.sin(SUN_AZ))  # Richtung als Winkel in der xy-Ebene (x = Ost, y = Nord)
