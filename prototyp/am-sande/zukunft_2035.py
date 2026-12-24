@@ -26,12 +26,14 @@ WASSER = -3.75          # Mitte des Wasserlaufs, gemessen von der Mitte der Spur
 PLATZ = (12.0, 172.0)   # Lauflänge, auf der der Platz umgestaltet wird
 NUR_1890 = ("Insel", "Bordstein", "Anbindebalken", "Ringe", "Heu", "Traenkwasser", "Handkarren", "Schild_")
 SOLAR_HAEUSER = {54, 52, 51, 50, 48, 46, 44, 11, 12, 16, 17, 22}
-FLAGGE_HAUS = 54       # zwei Masten auf dem First hinter dem Einhorn-Giebel, wie in der Vorlage
 FENSTER = []            # (Fr, x0, z0, w, h) aller gebauten Fenster, gefüllt über fenster_merken()
 
 
 def fenster_merken():
     """Vor fassaden.build aufrufen: merkt sich jedes Fenster, damit Blumenkästen genau darunter sitzen."""
+    def turmschaft(c, f, cl):              # nur die glatte Wand; das Mauerwerk davor kommt aus haeuser_2035.turm()
+        c.poly_with_holes("brick", [(f["umin"], f["zb"]), (f["umax"], f["zb"])] + list(reversed(f["top"])), [])
+    FK.style_tower = turmschaft
     orig = FK.window
 
     def window(c, kind, x0, z0, w, h, *a, **kw):
@@ -123,22 +125,44 @@ class Umbau:
         m, nt, bsdf = self.S["node_mat"]("Z_Wasser")
         bsdf.inputs["Base Color"].default_value = (*self.lin((0.16, 0.32, 0.36)), 1)
         bsdf.inputs["Roughness"].default_value = 0.04
-        n = nt.nodes.new("ShaderNodeTexNoise"); n.noise_dimensions = "4D"
-        n.inputs["Scale"].default_value = 3.5; n.inputs["Detail"].default_value = 3
-        nt.links.new(nt.nodes.new("ShaderNodeTexCoord").outputs["Object"], n.inputs["Vector"])
-        n.inputs["W"].driver_add("default_value").driver.expression = "frame / %g * 0.5" % self.S["FPS"]
-        bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; bp.inputs["Distance"].default_value = 0.05
-        nt.links.new(n.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+        # UV: u = Meter entlang des Laufs. Wellen und Schaum wandern mit der Strömung, 0,8 m/s nach Westen
+        uv = nt.nodes.new("ShaderNodeUVMap").outputs["UV"]
+        def fluss(tempo, sx, sy, detail):
+            q = nt.nodes.new("ShaderNodeMapping"); nt.links.new(uv, q.inputs["Vector"])
+            q.inputs["Scale"].default_value = (sx, sy, 1)
+            q.inputs["Location"].driver_add("default_value", 0).driver.expression = "frame / %g * %g" % (self.S["FPS"], tempo * sx)
+            r = nt.nodes.new("ShaderNodeTexNoise"); r.noise_dimensions = "4D"; r.inputs["Scale"].default_value = 1.0; r.inputs["Detail"].default_value = detail
+            r.inputs["W"].driver_add("default_value").driver.expression = "frame / %g * 0.35" % self.S["FPS"]
+            nt.links.new(q.outputs["Vector"], r.inputs["Vector"])
+            return r.outputs["Fac"]
+        welle = self.S["mth"](nt, "ADD", fluss(0.8, 2.2, 5.0, 3), self.S["mth"](nt, "MULTIPLY", fluss(1.1, 7.0, 12.0, 2), 0.4))
+        bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.7; bp.inputs["Distance"].default_value = 0.07
+        nt.links.new(welle, bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+        schaum = self.S["mth"](nt, "MULTIPLY", self.S["mth"](nt, "SUBTRACT", fluss(0.8, 0.9, 6.5, 6), 0.60), 7.0); schaum.node.use_clamp = True
+        nt.links.new(self.S["mix_rgb"](nt, schaum, (*self.lin((0.16, 0.32, 0.36)), 1), (*self.lin((0.86, 0.92, 0.93)), 1)), bsdf.inputs["Base Color"])
         M["wasser"] = m
-        # Solarziegel: Ziegelrot mit Modulraster, matt glänzend (UV in Metern)
-        m, nt, bsdf = self.S["node_mat"]("Z_Solarziegel")
+        # Solarmodul: 6 x 10 dunkelblaue Zellen mit gebrochenen Ecken, feine Leiterbahnen, Glas darüber (UV in Metern je Modul)
+        m, nt, bsdf = self.S["node_mat"]("Z_Solarmodul")
+        T = lambda op, *a: self.S["mth"](nt, op, *a)
         uv = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(nt.nodes.new("ShaderNodeUVMap").outputs["UV"], uv.inputs[0])
-        g = self.S["mth"](nt, "MAXIMUM", self.S["band"](nt, uv.outputs["X"], 1.05, 0.05, 0.0),
-                          self.S["band"](nt, uv.outputs["Y"], 1.7, 0.05, 0.0))
-        nt.links.new(self.S["mix_rgb"](nt, g, (*self.lin((0.50, 0.20, 0.15)), 1), (*self.lin((0.78, 0.52, 0.42)), 1)),
-                     bsdf.inputs["Base Color"])
-        bsdf.inputs["Roughness"].default_value = 0.22
+        zx, zy = T("DIVIDE", T("SUBTRACT", uv.outputs["X"], 0.034), 0.177), T("DIVIDE", T("SUBTRACT", uv.outputs["Y"], 0.03), 0.17)
+        fx, fy = T("ABSOLUTE", T("SUBTRACT", T("FRACT", zx), 0.5)), T("ABSOLUTE", T("SUBTRACT", T("FRACT", zy), 0.5))
+        fuge = T("MAXIMUM", T("GREATER_THAN", T("MAXIMUM", fx, fy), 0.484), T("GREATER_THAN", T("ADD", fx, fy), 0.90))
+        aussen = T("MAXIMUM", T("MAXIMUM", T("LESS_THAN", zx, 0.0), T("GREATER_THAN", zx, 6.0)), T("MAXIMUM", T("LESS_THAN", zy, 0.0), T("GREATER_THAN", zy, 10.0)))
+        rahmen = T("MAXIMUM", T("GREATER_THAN", T("ABSOLUTE", T("SUBTRACT", uv.outputs["X"], 0.565)), 0.545), T("GREATER_THAN", T("ABSOLUTE", T("SUBTRACT", uv.outputs["Y"], 0.88)), 0.86))
+        bahn = T("LESS_THAN", T("ABSOLUTE", T("SUBTRACT", T("FRACT", T("MULTIPLY", zx, 5.0)), 0.5)), 0.045)
+        kz = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(T("FLOOR", zx), kz.inputs[0]); nt.links.new(T("FLOOR", zy), kz.inputs[1])
+        nt.links.new(nt.nodes.new("ShaderNodeNewGeometry").outputs["Random Per Island"], kz.inputs[2])
+        rausch = nt.nodes.new("ShaderNodeTexWhiteNoise"); nt.links.new(kz.outputs[0], rausch.inputs["Vector"])
+        farbe = self.S["mix_rgb"](nt, rausch.outputs["Value"], (*self.lin((0.05, 0.09, 0.20)), 1), (*self.lin((0.08, 0.14, 0.29)), 1))
+        farbe = self.S["mix_rgb"](nt, T("MULTIPLY", bahn, 0.45), farbe, (*self.lin((0.62, 0.66, 0.72)), 1))
+        farbe = self.S["mix_rgb"](nt, T("MAXIMUM", fuge, aussen), farbe, (*self.lin((0.36, 0.41, 0.48)), 1))
+        farbe = self.S["mix_rgb"](nt, rahmen, farbe, (*self.lin((0.74, 0.75, 0.77)), 1))
+        nt.links.new(farbe, bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = 0.35
+        bsdf.inputs["Coat Weight"].default_value = 1.0; bsdf.inputs["Coat Roughness"].default_value = 0.03
         M["solar"] = m
+        M["alu"] = self.mat("Z_Alu", (0.72, 0.73, 0.75), 0.35, 0.9)
         m, nt, bsdf = self.S["node_mat"]("Z_Glas")
         bsdf.inputs["Base Color"].default_value = (0.9, 0.97, 0.95, 1); bsdf.inputs["Roughness"].default_value = 0.02
         bsdf.inputs["Transmission Weight"].default_value = 1.0; bsdf.inputs["Thin Wall"].default_value = True
@@ -236,7 +260,7 @@ class Umbau:
             V[2 * i].z = V[2 * i + 1].z = z
         F = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) if lat1 > lat0 else (2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2)
              for i in range(n - 1)]
-        return self.mesh(name, V, F, mat)
+        return self.mesh(name, V, F, mat, [(s0 + (s1 - s0) * (k // 2) / (n - 1), (lat0, lat1)[k % 2]) for k in range(2 * n)])
 
     def boden(self):
         B = SPUR_B
@@ -261,6 +285,15 @@ class Umbau:
     def wasserlauf(self):
         a, b = PLATZ[0], PLATZ[1] - 4
         self.band_mesh("Z_Wasser", a, b, WASSER - 0.62, WASSER + 0.62, 0.12, self.M["wasser"])
+        blatt = self.mesh("Z_Treibgut_0", [(-.07, 0, 0), (0, -.035, .01), (.07, 0, 0), (0, .035, .01)], [(0, 1, 2, 3)], self.M["lila"])
+        for k in range(46):               # Blütenblätter treiben mit der Strömung nach Westen
+            o = blatt if k == 0 else blatt.copy()
+            if k:
+                o.data = blatt.data.copy() if k < 3 else o.data; self.coll.objects.link(o)
+                if k < 3:
+                    o.data.materials[0] = self.M[("rot", "weiss")[k - 1]]
+            q = WASSER + self.rng.uniform(-.5, .5)
+            self.fahrt(o, a + 2 + k * 5.4, lambda s, q=q: self.spur(s) + q, -0.8, 0.135, ab=a + 0.5)
         L = ([], [])
         s = a
         while s < b - 0.1:                # Einfassung aus Betonstein
@@ -298,6 +331,22 @@ class Umbau:
                 a, q = self.rng.uniform(0, 6.28), self.rng.uniform(0, 1.35)
                 self.blaetter(La, (q * math.cos(a), q * math.sin(a), self.rng.uniform(2.4, 4.6)), 0.85, 420, 0.085, hohl=0.35)
             self.baeume.append(self.vorlage("Baum%d" % k, [(St, self.M["rinde"], True), (La, self.M["laub"], False)]))
+        # Platzbäume: ein Stamm, Äste und eine breite Krone ab 2,9 m, darunter Schatten für Tische und Bänke. 7 m hoch, 5,5 m breit
+        self.platzbaeume = []
+        for k in range(3):
+            St, La, r = ([], []), ([], []), self.rng
+            self.rohr(St, [(0, 0, 0), (0.05, 0.02, 1.4), (0.0, 0.05, 2.7), (0.06, 0, 4.4), (0, 0, 5.8)], [0.17, 0.13, 0.115, 0.075, 0.02], 10)
+            for j in range(9):
+                a, z = 2.4 * j + k, 2.3 + 0.32 * j
+                w = 2.1 - 0.12 * j
+                sp = Vector((w * math.cos(a), w * math.sin(a), z + 1.35))
+                self.rohr(St, [(0.02, 0.02, z), (0.5 * sp.x, 0.5 * sp.y, z + 0.5), sp], [0.075, 0.05, 0.018], 6)
+                self.blaetter(La, sp, 0.95, 900, 0.075, (1.0, 1.0, 0.8), 0.25)
+            for _ in range(26):
+                a, z = r.uniform(0, 6.28), r.uniform(3.3, 6.4)
+                w = r.uniform(0.5, 1.0) * 2.15 * math.sqrt(max(0.05, 1 - ((z - 4.5) / 2.3) ** 2))
+                self.blaetter(La, (w * math.cos(a), w * math.sin(a), z), 0.8, 620, 0.075, (1.0, 1.0, 0.75), 0.3)
+            self.platzbaeume.append(self.vorlage("Platzbaum%d" % k, [(St, self.M["rinde"], True), (La, self.M["laub"], False)]))
         self.stauden, self.buesche = [], []
         for bl in ("lila", "rot", "weiss"):
             G, B = ([], []), ([], [])
@@ -345,11 +394,11 @@ class Umbau:
             q = m + Vector((u * math.cos(ang) - v * math.sin(ang), u * math.sin(ang) + v * math.cos(ang), h - 0.08))
             self.setze(self.stauden[sorte if r.random() < 0.65 else r.randrange(3)], q, r.uniform(0, 6.28), r.uniform(0.7, 1.25), "Z_Staude")
         if baum:
-            n = max(1, int(la / 1.8))
+            n = max(1, int(la / 2.6))
             for k in range(n):
                 u = (k + 0.5) / n * 2 * la - la
-                self.setze(r.choice(self.baeume), m + Vector((u * math.cos(ang), u * math.sin(ang), h - 0.1)),
-                           r.uniform(0, 6.28), r.uniform(0.8, 1.05), "Z_Baum")
+                self.setze(r.choice(self.platzbaeume), m + Vector((u * math.cos(ang), u * math.sin(ang), h - 0.1)),
+                           r.uniform(0, 6.28), r.uniform(0.85, 1.1), "Z_Baum")
 
     def beete(self):
         T, E = ([], []), ([], [])
@@ -435,13 +484,12 @@ class Umbau:
         return n
 
     # ------------------------------------------------------------ Dächer
-    def solar_und_flagge(self):
+    def solar(self):
         n, nrn = 0, set()
         for b in self.S["data"]["buildings"] + haeuser_2035.DAECHER:
             nr = FK.address_number(b)
             if nr not in SOLAR_HAEUSER or not any(a.startswith("Am Sande") for a in b.get("addr", [])):
                 continue
-            first = None
             for kind, poly in b["s"]:
                 if kind != "roof" or len(poly) < 3:
                     continue
@@ -459,53 +507,39 @@ class Umbau:
                 if N.z > 0.95:
                     continue
                 c = sum(P, Vector()) / len(P)
-                t = max(P, key=lambda q: q.z)
-                for q in P:      # höchster Firstpunkt, bei Gleichstand der nächste zum Platz
-                    if q.z > t.z - 0.3 and (first is None or q.z > first.z + 0.3 or (q.z > first.z - 0.3 and abs(
-                            self.S["path_sl"](q.x, q.y)[1]) < abs(self.S["path_sl"](first.x, first.y)[1]))):
-                        first = q
                 quer = Vector((0, 0, 1)).cross(N).normalized(); hoch = N.cross(quer)
-                # Module als Raster in die Dachfläche legen, 0,9 m Abstand zu First, Traufe und Graten
+                # Module 1,13 x 1,76 m mit Fuge, auf Schienen 9 cm über den Ziegeln, 0,9 m Abstand zu First, Traufe und Graten
                 U = [((q - c).dot(quer), (q - c).dot(hoch)) for q in P]
-                V, F, uv = [], [], []
-                bx, by = 1.05, 1.7
-                for i in range(int(min(u for u, _ in U) // bx), int(max(u for u, _ in U) // bx) + 1):
-                    for j in range(int(min(v for _, v in U) // by), int(max(v for _, v in U) // by) + 1):
-                        E = [(i * bx, j * by), ((i + 1) * bx, j * by), ((i + 1) * bx, (j + 1) * by), (i * bx, (j + 1) * by)]
-                        if all(FK._inside(e, U, 0.9) for e in E):
-                            k = len(V)
-                            V += [c + quer * u + hoch * v + N * 0.12 for u, v in E]
-                            uv += E
-                            F.append((k, k + 1, k + 2, k + 3))
+                bx, by = 1.15, 1.78
+                u0, u1, v0, v1 = min(u for u, _ in U), max(u for u, _ in U), min(v for _, v in U), max(v for _, v in U)
+                nx, ny = int((u1 - u0 - 1.2) / bx), int((v1 - v0 - 1.4) / by)
+                ax, ay = (u0 + u1 - nx * bx) / 2, (v0 + v1 - ny * by) / 2
+                V, F, uv, R = [], [], [], ([], [])
+                for j in range(ny):
+                    belegt = []
+                    for i in range(nx):
+                        e0, e1, g0, g1 = ax + i * bx + 0.01, ax + (i + 1) * bx - 0.01, ay + j * by + 0.01, ay + (j + 1) * by - 0.01
+                        E = [(e0, g0), (e1, g0), (e1, g1), (e0, g1)]
+                        if not all(FK._inside(e, U, 0.6) for e in E):
+                            continue
+                        belegt += [e0, e1]
+                        k = len(V)
+                        for h in (0.13, 0.09):
+                            V += [c + quer * u + hoch * v + N * h for u, v in E]
+                            uv += [(0, 0), (1.13, 0), (1.13, 1.76), (0, 1.76)]
+                        F += [(k, k + 1, k + 2, k + 3)] + [(k + q, k + 4 + q, k + 4 + (q + 1) % 4, k + (q + 1) % 4) for q in range(4)]
+                    for q in (0.4, 1.36) if belegt else ():
+                        v = ay + j * by + q
+                        self.rohr(R, [c + quer * (min(belegt) - 0.08) + hoch * v + N * 0.06, c + quer * (max(belegt) + 0.08) + hoch * v + N * 0.06], 0.025, 4)
                 if not F:
                     continue
-                self.mesh("Z_Solarziegel", V, F, self.M["solar"], uv); nrn.add(nr)
+                o = self.mesh("Z_Solarmodule", V, F, self.M["solar"], uv); nrn.add(nr)
+                o.data.materials.append(self.M["alu"])
+                for f in o.data.polygons:
+                    f.material_index = 0 if f.index % 5 == 0 else 1
+                self.mesh("Z_Solarschienen", *R, self.M["alu"])
                 n += 1
-            if nr == FLAGGE_HAUS and first is not None and not hasattr(self, "mast"):
-                self.mast = first.copy()
         print("2035: Solarflächen", n, "auf Häusern", sorted(nrn))
-        if hasattr(self, "mast"):
-            hinein = haeuser_2035.LAGE[FLAGGE_HAUS].to_3x3() @ Vector((0, 1, 0))
-            for y in (3.0, 6.5):
-                self.flagge(self.mast + hinein * y)
-
-    def flagge(self, fuss):
-        """Platzhalter in den Stadtfarben; Wappen und Maße nach amtlicher Vorlage ergänzen."""
-        L = ([], [])
-        self.rohr(L, [fuss - Vector((0, 0, 1)), fuss + Vector((0, 0, 6.8))], 0.07)
-        self.mesh("Z_Mast", *L, self.M["weisslack"], smooth=True)
-        nx, B, H = 24, 4.2, 2.6
-        for k, (name, rgb) in enumerate(FLAGGE):
-            V, F = [], []
-            for i in range(nx + 1):
-                for j in (k, k + 1):
-                    u = i / nx
-                    V.append(fuss + Vector((u * B * 0.96, 0.35 * u * math.sin(u * 9 + 0.6 * j), 6.6 - j * H / 3 - 0.5 * u * u)))
-            F = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(nx)]
-            m = self.mat("Z_Flagge_" + name, rgb, 0.8)
-            o = self.mesh("Z_Flagge_" + name, V, F, m, smooth=True)
-            w = o.modifiers.new("Wind", "WAVE"); w.height = 0.12; w.width = 1.6; w.narrowness = 1.5; w.speed = 0.12
-            w.use_y = False; w.use_normal = True
 
     # ------------------------------------------------------------ Aufenthalt
     def moebel(self):
@@ -602,26 +636,23 @@ class Umbau:
 
     def turmgruen(self):
         """St. Johannis wie in der Vorlage: der Turmschaft ist bis unter die Zifferblätter berankt, davor stehen große Bäume."""
-        r, C = self.rng, [Vector((*c, 0)) for c in FK.TOWER_CORNERS]
-        mitte, n = sum(C, Vector()) / 4, 0
+        r, n = self.rng, 0
         boden = min(q[2] for b in self.S["data"]["buildings"] if b["id"] == FK.TOWER_ID for _, p in b["s"] for q in p)
-        for p, q in zip(C, C[1:] + C[:1]):
-            quer = q - p; L = quer.length; quer /= L
-            N = Vector((quer.y, -quer.x, 0)); N = N if N.dot((p + q) / 2 - mitte) > 0 else -N
-            if N.x > 0.5:                                  # Rückseite, vom Platz nicht zu sehen
+        frei = [(x, 0.95, z0, z1) for xs, z0, z1 in (((-5.2, -1.75, 1.75, 5.2), 37.2, 41.6), ((-4.3, -1.75, 1.75, 4.3), 30.4, 34.5)) for x in xs]
+        for m, lang in haeuser_2035.turmseiten():
+            if m[0][1] < -0.5:                             # Rückseite, vom Platz nicht zu sehen
                 continue
-            ang = math.atan2(N.y, N.x) - math.pi / 2
-            for j in range(int(37 / 0.75)):
-                z = 1.5 + 0.75 * j
-                dicht = 1.0 if z < 24 else 1.0 - (z - 24) / 20
-                for i in range(int(L / 0.7) + 1):
-                    u = i * 0.7 + r.uniform(-.2, .2)
-                    fach = ((u / L * 5.6) % 1.4) / 1.4      # Klangarkaden bleiben frei
-                    if r.random() > dicht or (z > 24 and 0.3 < fach < 0.75 and 0.15 < ((z - 24) / 7.2) % 1 < 0.8):
+            ang = haeuser_2035.winkel(m) + math.pi
+            for j in range(int(40.6 / 0.7)):
+                z = 1.2 + 0.7 * j
+                for i in range(int(lang / 0.68) + 1):
+                    u = i * 0.68 - lang / 2 + r.uniform(-.2, .2)
+                    if (z > 27 and r.random() < (z - 27) / 60) or any(abs(u - x) < w and z0 < z < z1 for x, w, z0, z1 in frei):
                         continue
-                    self.setze(r.choice(self.wand["laub"]), p + quer * u + N * 0.12 + Vector((0, 0, boden + z + r.uniform(-.2, .2))), ang, r.uniform(1.7, 2.4), "Z_Wandgruen"); n += 1
-        for s, lat, gr in ((205, 9, 2.0), (208, 3.5, 2.3), (211, -2, 2.1), (207, -13, 1.8), (201, 14.5, 1.7)):
-            self.setze(r.choice(self.baeume), self.pt(s, lat, -0.1)[0], r.uniform(0, 6.28), gr, "Z_Baum")
+                    self.setze(r.choice(self.wand["laub"]), Matrix.Translation((0, 0, boden)) @ m @ Vector((u, -0.06, z + r.uniform(-.2, .2))), ang,
+                               r.uniform(1.5, 2.1), "Z_Wandgruen"); n += 1
+        for s, lat, gr in ((206, 9, 2.0), (209, 3.0, 2.2), (213, -2.5, 1.7), (207, -14, 1.6), (201, 14.5, 1.6)):
+            self.setze(r.choice(self.platzbaeume), self.pt(s, lat, -0.1)[0], r.uniform(0, 6.28), gr, "Z_Baum")
         # Kletterrosen am Fuß der Einhornwand
         m = haeuser_2035.LAGE[54]; ang = haeuser_2035.winkel(m)
         for _ in range(230):
@@ -647,12 +678,12 @@ class Umbau:
         self.mesh("Z_Sockel", *L, self.M["stein"])
 
     # ------------------------------------------------------------ Bewegtes
-    def fahrt(self, ob, s0, lat, v, dz=0.0):
+    def fahrt(self, ob, s0, lat, v, dz=0.0, ab=4.0):
         """Objekt mit Tempo v (m/s, negativ = nach Westen) entlang der Fahrlinie bewegen."""
         sc, fps = self.S["scene"], self.S["FPS"]
         for f in range(sc.frame_start, sc.frame_end + fps, fps):
             roh = s0 + v * (f - 1) / fps
-            s = max(4.0, min(212.0, roh))
+            s = max(ab, min(212.0, roh))
             p, _ = self.pt(s, lat(s), dz)
             q, _ = self.pt(s + 0.5, lat(s + 0.5), dz)
             ob.location = p
@@ -684,14 +715,35 @@ class Umbau:
             if o.type == "MESH":
                 with bpy.context.temp_override(object=o, selected_editable_objects=[o], active_object=o):
                     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
+        self.raeder(c, self.S["opt"]("--bus-tempo", 2.2))
         # entgegenkommender zweiter Bus auf der Gegenspur
-        self.fahrt(self.setze(c, (0, 0, 0), 0, 1.0, "Z_Bus"), self.S["opt"]("--bus-start", 150.0), lambda s: self.spur(s) + 1.15, -2.2, 0.12)
+        self.fahrt(self.setze(c, (0, 0, 0), 0, 1.0, "Z_Bus"), self.S["opt"]("--bus-start", 150.0), lambda s: self.spur(s) + 1.15, -self.S["opt"]("--bus-tempo", 2.2), 0.12)
         st = lade("haltestelle_stele")
         p, a = self.pt(104, self.spur(104) + SPUR_B + 0.5)
         for o in st.objects:
             if o.name.startswith("stele_bildschirm"):
                 o.data.materials.clear(); o.data.materials.append(self.mat("Z_Bildschirm", (0.10, 0.20, 0.30), 0.1))
         self.setze(st, p, a + math.pi, 1.0, "Z_Stele")
+
+    def raeder(self, c, tempo):
+        """Vorder- und Hinterachse aus dem Busmodell lösen und passend zum Tempo rollen lassen (vorn ist +x)."""
+        for o in [o for o in c.objects if o.name.split(".")[0] in ("raeder", "radkappen")]:
+            me = o.data
+            for vorn in (True, False):
+                P = [f for f in me.polygons if (f.center.x > 0) == vorn]
+                nr = {v: i for i, v in enumerate(sorted({v for f in P for v in f.vertices}))}
+                V = [me.vertices[v].co for v in nr]
+                achse = Vector([(min(q[k] for q in V) + max(q[k] for q in V)) / 2 for k in range(3)])
+                neu = bpy.data.meshes.new(o.name + "_achse")
+                neu.from_pydata([tuple(q - achse) for q in V], [], [[nr[v] for v in f.vertices] for f in P])
+                for m in me.materials:
+                    neu.materials.append(m)
+                for a, b in zip(neu.polygons, P):
+                    a.material_index = b.material_index; a.use_smooth = b.use_smooth
+                w = bpy.data.objects.new(o.name + "_achse", neu)
+                w.location = achse; c.objects.link(w)
+                w.driver_add("rotation_euler", 1).driver.expression = "frame / %g * %g" % (self.S["FPS"], tempo / 0.33)
+            bpy.data.objects.remove(o, do_unlink=True)
 
     # ------------------------------------------------------------ Menschen
     def figur(self, name):
@@ -770,12 +822,10 @@ class Umbau:
         self.boden(); self.wasserlauf()
         self.pflanzen_vorlagen(); self.beete(); self.fassadengruen()
         haeuser_2035.aufstellen(self); self.turmgruen()
-        self.solar_und_flagge(); self.moebel(); self.skulptur()
+        self.solar(); self.moebel(); self.skulptur()
         self.bus(); self.menschen()
         print("2035: Objekte", len(self.coll.objects))
 
-
-FLAGGE = [("rot", (0.80, 0.10, 0.14)), ("blau", (0.10, 0.26, 0.60)), ("weiss", (0.95, 0.95, 0.93))]   # Stadtflagge von oben nach unten
 
 # Besetzung des Platzes. Figuren: stadtmodell/2035/menschen/menschen_bauen.py
 # (Figur, Weg s zur Mitte der Fahrt in m, Abstand von der Platzachse in m, Richtung)
@@ -784,7 +834,7 @@ GEHENDE = [("spaziergaengerin", 49, 1.6, -1), ("spaziergaenger", 57, 0.2, 1), ("
            ("spaziergaenger", 121, 2.4, -1), ("mutter", 134, 1.2, 1), ("passant", 126, 0.6, 1), ("spaziergaengerin", 72, -1.5, 1),
            ("passantin", 60, -0.8, -1)]
 ROBOTER = [(58, -2.4, 1.0), (79, 1.0, -0.8), (112, -3.2, 0.9), (140, -1.4, -1.0)]      # (s zu Beginn, Abstand, Tempo)
-RADELNDE = [("radfahrer", 60, 1.2, -1), ("radfahrerin", 122, -1.2, 1)]      # mitfahrende immer vor der Kamera
+RADELNDE = [("radfahrer", 40, 1.2, -1), ("radfahrerin", 122, -1.2, 1), ("radfahrerin", 13, -1.2, 1)]      # mitfahrende immer vor der Kamera
 # (Figur, s, Abstand, Blickrichtung in Grad gegen die Platzachse)
 STEHENDE = [("aelterer_herr", 12.4, 6.0, 10), ("enkelin", 12.1, 5.3, 20), ("gespraech_1", 23.6, 6.4, -70), ("gespraech_2", 23.7, 5.3, 95),
             ("gaertner", 30.2, 6.3, 100), ("gespraech_2", 37.4, 6.6, -30), ("gespraech_1", 38.7, 6.2, 160),

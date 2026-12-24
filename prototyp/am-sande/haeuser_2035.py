@@ -21,7 +21,7 @@ import fassaden as FK
 
 KLEIN_X, GLAS_Y, GLAS_Z = -8.2, 1.25, 10.3      # Nr. 8: kleines Haus, Vorderkante und Boden des Glashauses
 WEISS, SAND, EICHE = (0.90, 0.89, 0.85), (0.78, 0.70, 0.54), (0.13, 0.09, 0.07)
-TERRAKOTTA, LUKE, ROTBRAUN = (0.76, 0.44, 0.30), (0.13, 0.27, 0.25), (0.26, 0.10, 0.08)
+LUKE, ROTBRAUN = (0.13, 0.27, 0.25), (0.26, 0.10, 0.08)
 # Objekt -> (Material aus KIT_MATS, eigenes Material aus stoffe() oder Name in Umbau.M, var, Farbton)
 STOFF_8 = {
     "mauer": ("brick", 0.42, None), "kappen": ("brick", 0.12, None), "sockel": ("brick", 0.42, None),
@@ -43,7 +43,7 @@ STOFF_9 = {
     "h9_glas": ("glass", 0.6, None), "h9_gold": ("gold", 0.5, None), "h9_dach": ("dach", 0.5, None),
 }
 STOFF_54 = {
-    "h54_feld": ("plaster", 0.5, TERRAKOTTA), "h54_koerper": ("plaster", 0.5, TERRAKOTTA), "h54_putz": ("plaster", 0.5, WEISS),
+    "h54_feld": ("rotziegel", 0.5, None), "h54_koerper": ("bemalt", 0.5, None), "h54_putz": ("plaster", 0.5, WEISS),
     "h54_ziegel": ("brick", 0.4, None), "h54_rahmen": ("frame", 0.5, WEISS), "h54_holz": ("frame", 0.5, ROTBRAUN),
     "h54_glas": ("glass", 0.5, None), "h54_einhorn": ("plaster", 0.5, (0.95, 0.84, 0.80)), "h54_maehne": ("plaster", 0.5, (0.80, 0.62, 0.20)),
 }
@@ -85,7 +85,7 @@ HAEUSER = {
         kaesten=[(-3.3, 3.3, 4.6, 1.15), (-3.3, 3.3, 8.3, 1.15), (-2.4, 2.4, 11.7, 1.0), (-1.4, 1.4, 14.15, 0.95),
                  (-3.2, -2.5, 14.05, 1.0), (2.5, 3.2, 14.05, 1.0)]),
 }
-LAGE, DAECHER = {}, []
+LAGE, DAECHER, TURM, TRAUFE = {}, [], {}, {}
 
 
 def ordner():
@@ -98,15 +98,18 @@ def vorbereiten(data, achse):
         nr = int(os.path.basename(pfad)[9:-5])
         with open(pfad, encoding="utf-8") as d:
             HAEUSER[nr] = dict(mitte=None, **json.load(d))
+    with open(os.path.join(ordner(), "st-johannis-turm.json"), encoding="utf-8") as d:
+        TURM.update(json.load(d))
     strasse = {h["adresse"]: nr for nr, h in HAEUSER.items() if "adresse" in h}        # Häuser mit anderer Adresse als Am Sande
     wahl = {}                                             # je Nummer die Fassade am Platz, deren Breite zum Modell passt
     for b, f, _ in FK.FA.street_facades(data["buildings"], path=[(p[0], p[1]) for p in achse]):
         nr = FK.address_number(b) or strasse.get((b.get("addr") or [""])[0])
-        if nr not in HAEUSER or f["dist"] > HAEUSER[nr].get("abstand", 25):
-            continue
-        passt = abs(f["umax"] - f["umin"] - HAEUSER[nr]["breite"])
-        if nr not in wahl or passt < wahl[nr][0]:
-            wahl[nr] = (passt, b, f)
+        for n in [nr] + [n for n, h in HAEUSER.items() if h.get("teil_von") == nr]:      # zwei Häuser in einem LoD2-Gebäude
+            if n not in HAEUSER or f["dist"] > HAEUSER[n].get("abstand", 25):
+                continue
+            passt = abs(f["umax"] - f["umin"] - HAEUSER[n]["breite"])
+            if n not in wahl or passt < wahl[n][0]:
+                wahl[n] = (passt, b, f)
     fehlt = set(HAEUSER) - set(wahl)
     if fehlt:
         raise RuntimeError("Am Sande %s nicht in den Gebäudedaten gefunden" % sorted(fehlt))
@@ -114,6 +117,7 @@ def vorbereiten(data, achse):
         h, fr = HAEUSER[nr], FK.Fr(f)
         o = fr.P((f["umin"] + f["umax"]) / 2 if h["mitte"] is None else f["umax"] - h["mitte"], f["zb"])
         m = LAGE[nr] = Matrix(((fr.U.x, -fr.N.x, 0, o.x), (fr.U.y, -fr.N.y, 0, o.y), (0, 0, 1, o.z), (0, 0, 0, 1)))
+        TRAUFE[nr] = min(f["top"][0][1], f["top"][-1][1]) - f["zb"]
         if h.get("dach_bleibt"):
             b["s"] = [(art, p) for art, p in b["s"] if art in ("roof", "ground") or (art == "wall" and rueckwand(p, fr.N))]
             zurueck = m.inverted()                         # Dachkante hinter den neuen Giebel schieben, sonst schaut sie vorn heraus
@@ -124,7 +128,7 @@ def vorbereiten(data, achse):
                         p[i] = [q[0] - fr.N.x * (0.3 - y), q[1] - fr.N.y * (0.3 - y), q[2]]
         else:
             data["buildings"] = [q for q in data["buildings"] if q["id"] != b["id"]]
-        if h.get("daecher"):                              # für Solarziegel und Fahnenmast
+        if h.get("daecher"):                              # für die Solarmodule
             DAECHER.append(dict(addr=["Am Sande %d" % nr], s=[("roof", [tuple(m @ Vector(p)) for p in d]) for d in h["daecher"]]))
 
 
@@ -169,8 +173,9 @@ def dachziegel(S):
 
 
 def getoent(mat, name, saettigung, hell):
-    """Kopie eines Szenenmaterials mit anderer Sättigung und Helligkeit."""
-    m = mat.copy(); m.name = name
+    """Kopie eines Szenenmaterials mit anderer Sättigung und Helligkeit; ohne Namen wird das Material selbst geändert."""
+    m = mat.copy() if name else mat
+    m.name = name or m.name
     nt = m.node_tree
     ziel = nt.nodes["Principled BSDF"].inputs["Base Color"]
     n = nt.nodes.new("ShaderNodeHueSaturation")
@@ -188,7 +193,7 @@ def stoffe(U):
     kit = U.S["KIT_MATS"]
     return {**U.M, **kit, "dach": dachziegel(U.S), "dunkelziegel": getoent(kit["brick"], "Z_Dunkelziegel", 0.70, 0.52),
             "braunziegel": getoent(kit["brick"], "Z_Braunziegel", 0.95, 0.85), "ziegelrot": getoent(kit["brick"], "Z_Ziegelrot", 0.95, 1.2), "rotziegel": getoent(kit["brick"], "Z_Rotziegel", 1.1, 1.5),
-            "rosaziegel": getoent(kit["brick"], "Z_Rosaziegel", 0.55, 2.6), "grauziegel": getoent(kit["brick"], "Z_Grauziegel", 0.55, 1.35),
+            "rosaziegel": getoent(kit["brick"], "Z_Rosaziegel", 0.55, 2.6), "bemalt": getoent(kit["brick"], "Z_Bemalter_Ziegel", 1.25, 1.3), "grauziegel": getoent(kit["brick"], "Z_Grauziegel", 0.55, 1.35),
             "kupfer": U.mat("Z_Kupfer", (0.50, 0.74, 0.66), 0.55), "dunkel_metall": U.M["dunkel"], "gold": U.mat("Z_Gold", (0.83, 0.62, 0.22), 0.35, 0.8)}
 
 
@@ -196,28 +201,120 @@ def aufstellen(U):
     """U: zukunft_2035.Umbau. Lädt die GLB, gibt Materialien, Innenräume und Pflanzen dazu."""
     pfad = ordner()
     mats = stoffe(U)
+    mats["brick"] = U.S["KIT_MATS"]["brick"].copy()
+    getoent(U.S["KIT_MATS"]["brick"], None, 1.0, 1.25)    # Kirchenschiff und übrige Fassaden so warm wie der Turm
     for nr, h in HAEUSER.items():
         m = LAGE[nr]
-        alt = set(bpy.data.objects)
-        bpy.ops.import_scene.gltf(filepath=os.path.join(pfad, "am-sande-%d.glb" % nr))
-        for o in set(bpy.data.objects) - alt:
-            for c in list(o.users_collection):
-                c.objects.unlink(o)
-            U.coll.objects.link(o)
-            stoff, var, farbe = h["stoff"][o.name.split(".")[0]]
-            o.data.transform(o.matrix_basis)              # der Importer kann die Achsen im Objekt drehen
-            kacheln(o.data); merkmale(o.data, var, farbe)
-            o.data.materials.clear()
-            o.data.materials.append(mats[stoff])
+        for o in laden(U, os.path.join(pfad, "am-sande-%d.glb" % nr), h["stoff"], mats, "Z_Haus%d_" % nr):
             o.matrix_world = m
-            o.name = "Z_Haus%d_%s" % (nr, o.name)
         innen(U, nr, h, m)
         r = random.Random(nr)
         for x0, x1, z, gr in h["kaesten"]:
-            reihe(U, m, r, x0, x1, -0.10, z, gr * 1.25, (0, 2, 2))
+            reihe(U, m, r, x0, x1, -0.10 - h.get("vorn", {}).get("%g" % z, 0.0), z, gr * 1.25, (0, 2, 2))
         for feld in h.get("gruenwand", ()):
             gruenwand(U, m, r, h, *feld)
+    fugen(U, mats["dunkelziegel"])
     glashaus(U, LAGE[8])
+    turm(U, mats)
+
+
+def fugen(U, mat):
+    """Schmale Schlitze zwischen Nachbarn schließen: Die LoD2-Fassaden stoßen nicht überall genau aneinander."""
+    enden = {}
+    for nr, h in HAEUSER.items():
+        rechts = h["breite"] / 2 if h["mitte"] is None else h["mitte"]
+        enden[nr] = [LAGE[nr] @ Vector((x, 0, 0)) for x in (rechts - h["breite"], rechts)]
+    for a, (links, _) in enden.items():                   # b steht links von a
+        for b, (_, rechts) in enden.items():
+            d = (links - rechts).to_2d()
+            if a == b or not 0.04 < d.length < 0.9:
+                continue
+            tief = LAGE[a].to_3x3() @ Vector((0, 1, 0))
+            hoch = min(TRAUFE[a], TRAUFE[b]) - 0.1
+            quer = LAGE[a].to_3x3() @ Vector((0.12, 0, 0))    # greift beidseitig ein Stück in die Häuser
+            unten = [rechts - quer + tief * 0.2, links + quer + tief * 0.2, links + quer + tief * 1.6, rechts - quer + tief * 1.6]
+            z = min(links.z, rechts.z) - 0.2
+            V = [Vector((p.x, p.y, z + dz)) for dz in (0, hoch + 0.2) for p in unten]
+            o = U.mesh("Z_Fuge_%d_%d" % (a, b), V, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], mat)
+            kacheln(o.data); merkmale(o.data, 0.3, None)
+
+
+def laden(U, glb, stoff, mats, name):
+    """GLB laden, Objekte mit Material und UV versehen."""
+    alt = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=glb)
+    neu = list(set(bpy.data.objects) - alt)
+    for o in neu:
+        for c in list(o.users_collection):
+            c.objects.unlink(o)
+        U.coll.objects.link(o)
+        art, var, farbe = stoff[o.name.split(".")[0]]
+        o.data.transform(o.matrix_basis)                  # der Importer kann die Achsen im Objekt drehen
+        kacheln(o.data); merkmale(o.data, var, farbe)
+        o.data.materials.clear()
+        o.data.materials.append(mats[art])
+        o.name = name + o.name
+    return neu
+
+
+def turmseiten():
+    """Lage der vier Turmseiten: (Matrix, Länge), x von außen gesehen nach rechts, y in den Turm hinein."""
+    C = [Vector(c) for c in FK.TOWER_CORNERS]
+    mitte = sum(C, Vector((0, 0))) / 4
+    for a, b in zip(C, C[1:] + C[:1]):
+        d = (b - a).normalized()
+        n = Vector((d.y, -d.x))
+        n = n if n.dot((a + b) / 2 - mitte) > 0 else -n
+        u = Vector((-n.y, n.x))
+        o = (a + b) / 2 + n * 0.42
+        yield Matrix(((u.x, -n.x, 0, o.x), (u.y, -n.y, 0, o.y), (0, 0, 1, 0), (0, 0, 0, 1))), (b - a).length
+
+
+def turm(U, mats):
+    """St. Johannis: eine modellierte Turmseite an allen vier Seiten, Helm aus Kupferbahnen, Kugel und Wetterfahne."""
+    geb = next(b for b in U.S["data"]["buildings"] if b["id"] == FK.TOWER_ID)
+    boden = min(q[2] for _, p in geb["s"] for q in p)
+    seite = laden(U, os.path.join(ordner(), "st-johannis-turm.glb"), TURM["stoff"], mats, "Z_Turm_")
+    for k, (m, lang) in enumerate(turmseiten()):
+        m = Matrix.Translation((0, 0, boden)) @ m @ Matrix.Diagonal(((lang + 0.8) / 16.0, 1, 1, 1))
+        for o in seite:
+            q = o if k == 0 else o.copy()
+            if k:
+                U.coll.objects.link(q)
+            q.matrix_world = m
+    # Helm: senkrechte Bahnen mit Falz, je Tafel ein anderer Grünton, dunkle Läufer nach unten
+    mat, nt, bsdf = U.S["node_mat"]("Z_Turmkupfer")
+    mth = U.S["mth"]
+    uv = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(nt.nodes.new("ShaderNodeUVMap").outputs["UV"], uv.inputs[0])
+    x, y = mth(nt, "DIVIDE", uv.outputs["X"], 0.62), mth(nt, "DIVIDE", uv.outputs["Y"], 3.4)
+    bahn = mth(nt, "FLOOR", x)
+    y = mth(nt, "ADD", y, mth(nt, "MULTIPLY", bahn, 0.37))
+    k = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(bahn, k.inputs[0]); nt.links.new(mth(nt, "FLOOR", y), k.inputs[1])
+    w = nt.nodes.new("ShaderNodeTexWhiteNoise"); w.noise_dimensions = "2D"; nt.links.new(k.outputs[0], w.inputs["Vector"])
+    streif = nt.nodes.new("ShaderNodeTexNoise"); streif.inputs["Detail"].default_value = 6
+    k2 = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(mth(nt, "MULTIPLY", uv.outputs["X"], 1.6), k2.inputs[0]); nt.links.new(mth(nt, "MULTIPLY", uv.outputs["Y"], 0.07), k2.inputs[1])
+    nt.links.new(k2.outputs[0], streif.inputs["Vector"]); streif.inputs["Scale"].default_value = 1.0
+    hell, dunkel = (*U.lin((0.52, 0.74, 0.65)), 1), (*U.lin((0.30, 0.50, 0.43)), 1)
+    f = mth(nt, "MULTIPLY", mth(nt, "ADD", mth(nt, "MULTIPLY", w.outputs["Value"], 0.45), streif.outputs["Fac"]), 0.72)
+    col = U.S["mix_rgb"](nt, f, hell, dunkel)
+    falz = mth(nt, "MAXIMUM", mth(nt, "LESS_THAN", mth(nt, "FRACT", x), 0.11), mth(nt, "MULTIPLY", mth(nt, "LESS_THAN", mth(nt, "FRACT", y), 0.02), 0.7))
+    nt.links.new(U.S["mix_rgb"](nt, mth(nt, "MULTIPLY", falz, 0.6), col, (*U.lin((0.16, 0.27, 0.24)), 1)), bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.5; bsdf.inputs["Metallic"].default_value = 0.15
+    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.8; bump.inputs["Distance"].default_value = 0.06
+    nt.links.new(falz, bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    for o in bpy.data.objects:
+        if o.type == "MESH":
+            for sl in o.material_slots:
+                if sl.material == U.S["M_COPPER"]:
+                    sl.material = mat
+    spitze = Vector(max((q for _, p in geb["s"] for q in p), key=lambda q: q[2]))
+    L = ([], [])
+    U.rohr(L, [spitze - Vector((0, 0, 1.5)), spitze + Vector((0, 0, 5.2))], [0.16, 0.05])
+    U.rohr(L, [spitze + Vector((0, 0, 0.9 + 0.62 * math.cos(a) * -1)) for a in [math.pi * i / 10 for i in range(11)]], [max(0.01, 0.62 * math.sin(math.pi * i / 10)) for i in range(11)], 16)
+    U.mesh("Z_Turmkugel", *L, mats["gold"], smooth=True)
+    p = spitze + Vector((0, 0, 4.2)); q = Vector((0.35, 0.94, 0))       # Hahn als flache Fahne, quer zum Blick vom Platz
+    umriss = [(-0.95, 0.75), (-0.75, 0.15), (-0.25, -0.05), (0.35, 0.0), (0.65, 0.35), (0.95, 0.55), (0.68, 0.72), (0.5, 0.95), (0.3, 0.5), (-0.3, 0.42), (-0.6, 0.95)]
+    U.mesh("Z_Turmhahn", [p + q * u + Vector((0, 0, v)) for u, v in umriss], [tuple(range(len(umriss)))], mats["gold"])
 
 
 def innen(U, nr, h, m):

@@ -12,3 +12,4 @@ render/*.mp4
 render/*.m4a
 render/frames/
 render/*.log
+render/clip/

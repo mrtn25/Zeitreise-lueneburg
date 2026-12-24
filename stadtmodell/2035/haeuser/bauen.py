@@ -11,6 +11,7 @@ import os
 import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
+DATEI = {200: "st-johannis-turm"}
 # Endung des Teils -> (Werkstoff, Dichte, Arbeit, Farbe in 3D Builds, Material in Blender, var, Farbton in Blender)
 ZIEGEL, PUTZ = ("Backstein", 1800, "Mauern"), ("Kalkputz", 1500, "Verputzen")
 STOFFE = {
@@ -27,6 +28,9 @@ STOFFE = {
     "glas": ("Glas", 2500, "Zuschnitt", "#7f97a6", "glass", 0.5, None),
     "kupfer": ("Kupfer, patiniert", 8900, "Dachdecker", "#8cc4b0", "kupfer", 0.5, None),
     "dach": ("Tonziegel", 1900, "Dachdecker", "#c2562f", "dach", 0.5, None),
+    "balken": ("Eiche", 750, "Zimmern", "#3d2519", "wood", 0.5, (0.17, 0.095, 0.06)),
+    "gold": ("Kupfer, vergoldet", 8900, "Schmieden", "#d3a040", "gold", 0.5, None),
+    "tafel": ("Eiche, lackiert", 750, "Tischlern", "#23352f", "wood", 0.5, (0.09, 0.15, 0.13)),
     "metall": ("Stahl, lackiert", 7800, "Metallbau", "#555a5e", "dunkel_metall", 0.5, None),
 }
 
@@ -244,7 +248,7 @@ def main(ziel, nummern):
             open(os.path.join(ziel, name + ".part.txt"), "w", encoding="utf-8").write(text)
             asm.append('  use %s = part("%s.part")' % (name, name))
             zeilen.append("  joint j%d = fixed(platz_%d, %s.fuss, same_way: true)" % (i, nr, name)); i += 1
-        json.dump(dict(breite=breite, **h.json()), open(os.path.join(HIER, "am-sande-%d.json" % nr), "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump(dict(breite=breite, **h.json()), open(os.path.join(HIER, DATEI.get(nr, "am-sande-%d" % nr) + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
     open(os.path.join(ziel, "main.asm.txt"), "w", encoding="utf-8").write("\n".join(asm + zeilen + ["}"]) + "\n")
     print("Häuser", nummern, "Teile", i)
 

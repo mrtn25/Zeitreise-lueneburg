@@ -16,6 +16,7 @@ Optionen:
   --saettigung 1.4   Farbsättigung in der Nachbearbeitung (1 = unverändert)
   --belichtung 0.15  Belichtung in Blendenstufen
   --jahr 2035   Zukunftsbild über denselben Gebäuden (zukunft_2035.py), Standard 1890
+  --clip        mit --flat: Bildfolge --von bis --bis mit fester Kamera nach render/clip/
   --platzblick  mit --flat: fester Blick vom Westende über den Platz auf St. Johannis
 """
 import json, math, os, random, sys
@@ -1829,6 +1830,16 @@ if "--flat" in argv:
         cam.rotation_euler = (math.radians(opt("--tilt", 95.0)), 0,
                               math.atan2(-18.0 - y, 247.0 - x) - math.pi / 2 + math.radians(opt("--pan", 8.0)))
         cam_data.angle = math.radians(opt("--fov", 72.0))
+    if "--clip" in argv:         # feste Kamera, bewegter Platz: Bilder --von bis --bis nach render/clip/
+        scene.render.use_persistent_data = True
+        scene.render.image_settings.file_format = "JPEG"
+        scene.render.image_settings.quality = 95
+        scene.render.filepath = os.path.join(HERE, "render", "clip", "c_")
+        scene.frame_start, scene.frame_end = opt("--von", 1), opt("--bis", 240)
+        scene.render.use_overwrite = "--neu" in argv
+        bpy.ops.render.render(animation=True)
+        print("Bilder in render/clip/")
+        sys.exit(0)
     scene.render.image_settings.file_format = "PNG"
     scene.render.filepath = os.path.join(HERE, "render", opt("--out", "flach") + ".png")
     bpy.ops.render.render(write_still=True)
