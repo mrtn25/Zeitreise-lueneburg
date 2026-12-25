@@ -150,12 +150,12 @@ def bauen(U, vorlage):
     glas = scheibe(U)
     for o in vorlage.objects:
         art = o.name.split(".")[0]
-        if o.type != "MESH" or art == "sitze":
+        if o.type != "MESH" or art in ("sitze", "boden"):
             continue
         k = o.copy(); k.data = o.data.copy(); c.objects.link(k)
         k.animation_data_clear()
-        if art in ("glas", "boden"):
-            k.data.materials.clear(); k.data.materials.append(glas if art == "glas" else M["boden"])
+        if art == "glas":
+            k.data.materials.clear(); k.data.materials.append(glas)
         if art in ("karosserie", "rahmen", "lichtband"):   # Frontscheibe ohne Querbalken bis ins Dach (Vorlage)
             ausschneiden(k, (2.05, 2.6), (-0.79, 0.79), (2.06, 2.70))
         if art == "karosserie":                           # Fenster gegenüber der Tür, innen heller Himmel statt Lack
@@ -177,6 +177,9 @@ def bauen(U, vorlage):
             m, l = (x0 + x1) / 2, x1 - x0
             weich(U, c, "Z_Bruestung", (l, 0.03, 0.56), (m, sg * 0.985, BODEN + 0.28), M["filz"], rund=0.012)
             weich(U, c, "Z_Fensterbank", (l, 0.11, 0.028), (m, sg * 0.945, 0.955), M["holz"], rund=0.012)
+    for x, seiten in ((1.60, (1,)), (-1.60, (1, -1))):     # Radkästen
+        for sg in seiten:
+            weich(U, c, "Z_Radkasten", (0.78, 0.25, 0.34), (x, sg * 0.865, BODEN + 0.17), M["filz"], rund=0.05)
     # Ablage unter der Frontscheibe mit Anzeige und Pflanzen, darunter Stauraum
     weich(U, c, "Z_Ablage", (0.42, 1.72, 0.035), (2.20, 0, 0.80), M["holz"], rund=0.016)
     weich(U, c, "Z_Stauraum", (0.34, 1.68, 0.40), (2.24, 0, 0.58), M["filz"], rund=0.03)
