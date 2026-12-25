@@ -18,6 +18,7 @@ import random
 import bpy
 from mathutils import Matrix, Vector
 
+import bus_innen_2035
 import fassaden as FK
 import haeuser_2035
 
@@ -718,6 +719,8 @@ class Umbau:
         self.raeder(c, self.S["opt"]("--bus-tempo", 2.2))
         # entgegenkommender zweiter Bus auf der Gegenspur
         self.fahrt(self.setze(c, (0, 0, 0), 0, 1.0, "Z_Bus"), self.S["opt"]("--bus-start", 150.0), lambda s: self.spur(s) + 1.15, -self.S["opt"]("--bus-tempo", 2.2), 0.12)
+        if self.S["MITFAHRT"]:
+            bus_innen_2035.bauen(self, c)
         st = lade("haltestelle_stele")
         p, a = self.pt(104, self.spur(104) + SPUR_B + 0.5)
         for o in st.objects:

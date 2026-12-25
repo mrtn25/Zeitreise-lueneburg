@@ -16,7 +16,8 @@ Optionen:
   --saettigung 1.4   Farbsättigung in der Nachbearbeitung (1 = unverändert)
   --belichtung 0.15  Belichtung in Blendenstufen
   --jahr 2035   Zukunftsbild über denselben Gebäuden (zukunft_2035.py), Standard 1890
-  --clip        mit --flat: Bildfolge --von bis --bis mit fester Kamera nach render/clip/
+  --clip        mit --flat: Bildfolge --von bis --bis (jedes --schritt-te Bild) nach render/clip/
+  --mitfahrt    nur 2035: Die Kamera sitzt als Fahrgast im autonomen Bus, --tempo in m/s, --start in m
   --platzblick  mit --flat: fester Blick vom Westende über den Platz auf St. Johannis
 """
 import json, math, os, random, sys
@@ -41,7 +42,8 @@ SAMPLES = opt("--samples", 64)
 SECONDS = opt("--seconds", 40)
 FPS = opt("--fps", 30)
 JAHR = opt("--jahr", 1890)
-SPEED = 2.2           # m/s, Kutsche im Schritt
+MITFAHRT = JAHR == 2035 and "--mitfahrt" in argv      # Kamera als Fahrgast im autonomen Bus
+SPEED = opt("--tempo", 2.2)      # m/s, Kutsche im Schritt
 EYE = 1.9             # Augenhöhe auf der Kutschbank über dem Pflaster
 KEEP_RADIUS = 170.0   # Gebäude in diesem Abstand zur Fahrlinie werden gebaut
 
@@ -1530,6 +1532,9 @@ scene.collection.objects.link(cam)
 scene.camera = cam
 cam.parent = rig
 cam.location = (0, 0, 0)
+if MITFAHRT:
+    import bus_innen_2035
+    bus_innen_2035.kamera(globals(), cam)
 # Panorama-Kamera: Blickrichtung +y, oben +z
 cam.rotation_euler = (math.radians(90), 0, 0)
 
@@ -1554,7 +1559,7 @@ for f in range(scene.frame_start, scene.frame_end + 1, max(1, FPS // 2)):
     x, y = point_at(s)
     xa, ya = point_at(s + 6.0)
     z = terrain_z(x, y) + EYE
-    rig.location = (x, y, z + 0.015 * math.sin(f / FPS * 2 * math.pi * 1.6))
+    rig.location = (x, y, z + (0.0 if MITFAHRT else 0.015 * math.sin(f / FPS * 2 * math.pi * 1.6)))
     rig.rotation_euler = (0, 0, math.atan2(ya - y, xa - x) - math.pi / 2)
     rig.keyframe_insert("location", frame=f)
     rig.keyframe_insert("rotation_euler", frame=f)
@@ -1830,12 +1835,19 @@ if "--flat" in argv:
         cam.rotation_euler = (math.radians(opt("--tilt", 95.0)), 0,
                               math.atan2(-18.0 - y, 247.0 - x) - math.pi / 2 + math.radians(opt("--pan", 8.0)))
         cam_data.angle = math.radians(opt("--fov", 72.0))
+    if MITFAHRT and "--pan" not in argv:                  # Kopf dreht sich langsam: "Sekunde:Schwenk:Neigung,..."
+        for teil in opt("--blicke", "0:-4:88,3:-6:90,7:-32:90,10:-30:91,13:0:91,16:34:93,19:30:93,22:0:95,24:-4:96").split(","):
+            sek, schwenk, neig = map(float, teil.split(":"))
+            cam.rotation_euler = (math.radians(neig), 0, math.radians(schwenk))
+            cam.keyframe_insert("rotation_euler", frame=1 + sek * FPS)
+        scene.frame_set(opt("--frame", 1))
     if "--clip" in argv:         # feste Kamera, bewegter Platz: Bilder --von bis --bis nach render/clip/
         scene.render.use_persistent_data = True
         scene.render.image_settings.file_format = "JPEG"
         scene.render.image_settings.quality = 95
         scene.render.filepath = os.path.join(HERE, "render", "clip", "c_")
         scene.frame_start, scene.frame_end = opt("--von", 1), opt("--bis", 240)
+        scene.frame_step = opt("--schritt", 1)
         scene.render.use_overwrite = "--neu" in argv
         bpy.ops.render.render(animation=True)
         print("Bilder in render/clip/")
