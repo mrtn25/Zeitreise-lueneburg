@@ -1,0 +1,75 @@
+partdown 2
+part "Stufengiebel Mauerwerk" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#8f4a35"
+  made by "Mauern"
+  param breite: length = 9400 in 8800..10000 "Breite der Fassade"
+  param stufe: length = 2500 in 2200..2800 "Höhe einer Giebelstufe"
+  param achse: length = 1300 in 1200..1350 "Abstand der Giebelachsen"
+  param staerke: length = 600 in 400..800 "Mauerstärke"
+  let b = breite / 2
+  let h0 = 13900
+  let a = achse / 2 + 50
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+
+  // Umriss mit sieben Stufen, wie am heutigen Haus
+  sketch umriss on xz(-staerke) {
+    wand = polygon([[-b, 0], [b, 0], [b, h0], [a + 2 * achse, h0], [a + 2 * achse, h0 + stufe], [a + achse, h0 + stufe], [a + achse, h0 + 2 * stufe], [a, h0 + 2 * stufe], [a, h0 + 3 * stufe], [-a, h0 + 3 * stufe], [-a, h0 + 2 * stufe], [-a - achse, h0 + 2 * stufe], [-a - achse, h0 + stufe], [-a - 2 * achse, h0 + stufe], [-a - 2 * achse, h0], [-b, h0]])
+  }
+  mauer = extrude(umriss, staerke)
+
+  // Hohe Blenden zwischen den Pfeilern des Giebels
+  sketch blenden_plan on xz {
+    aussen = repeat(bogen(760, h0 - 11600 - 850, 340), at: [[-3 * achse, 11600], [3 * achse, 11600]])
+    zweite = repeat(bogen(760, h0 + stufe - 11600 - 850, 340), at: [[-2 * achse, 11600], [2 * achse, 11600]])
+    dritte = repeat(bogen(760, h0 + 2 * stufe - 11600 - 850, 340), at: [[-achse, 11600], [achse, 11600]])
+    mitte = move(bogen(760, h0 + 3 * stufe - 11600 - 850, 340), by: [0, 11600])
+  }
+  blenden = cut(blenden_plan, depth: 150)
+
+  // Kleine Fenster in den Blenden, durch die ganze Mauer
+  sketch giebelfenster_plan on xz {
+    reihe = repeat(rect(440, 1150, center: [0, 575]), at: [[-2 * achse, 11800], [-achse, 11800], [0, 11800], [achse, 11800], [-achse, 11800 + stufe], [0, 11800 + stufe], [achse, 11800 + stufe], [0, 11800 + 2 * stufe]])
+    luke = rect(620, 1250, center: [2 * achse, 12425])
+  }
+  giebelfenster = cut(giebelfenster_plan)
+
+  // Doppelte Spitzbogen-Nischen oben in jeder Achse
+  sketch lanzetten_plan on xz {
+    paar = repeat(bogen(210, 1050, 150), at: [[-3 * achse - 150, 11800], [-3 * achse + 150, 11800], [3 * achse - 150, 11800], [3 * achse + 150, 11800], [-2 * achse - 150, 11800 + stufe], [-2 * achse + 150, 11800 + stufe], [2 * achse - 150, 11800 + stufe], [2 * achse + 150, 11800 + stufe], [-achse - 150, 11800 + 2 * stufe], [-achse + 150, 11800 + 2 * stufe], [achse - 150, 11800 + 2 * stufe], [achse + 150, 11800 + 2 * stufe], [-150, 11800 + 3 * stufe], [150, 11800 + 3 * stufe]])
+  }
+  lanzetten = cut(lanzetten_plan, depth: 330)
+
+  // Sechs kleine Bogenfenster unter dem Sandsteinband, mit abgetreppter Laibung
+  sketch sechs_rahmen_plan on xz { rahmen = repeat(bogen(1080, 1230, 300), at: row(from: [-3700, 9230], to: [3700, 9230], count: 6)) }
+  sechs_rahmen = cut(sechs_rahmen_plan, depth: 110)
+  sketch sechs_plan on xz { loch = repeat(bogen(760, 1200, 190), at: row(from: [-3700, 9300], to: [3700, 9300], count: 6)) }
+  sechs = cut(sechs_plan)
+
+  // Drei breite Fenster im ersten Stock
+  sketch drei_rahmen_plan on xz { rahmen = repeat(bogen(2050, 1780, 330), at: [[-3100, 6150], [0, 6150], [3100, 6150]]) }
+  drei_rahmen = cut(drei_rahmen_plan, depth: 90)
+  sketch drei_plan on xz { loch = repeat(bogen(1750, 1700, 200), at: [[-3100, 6200], [0, 6200], [3100, 6200]]) }
+  drei = cut(drei_plan)
+
+  // Fenster links neben der Tür
+  sketch unten_plan on xz {
+    hoch = repeat(bogen(1100, 1450, 160), at: [[-3300, 3600], [-600, 3600]])
+    tief = move(bogen(1100, 1150, 160), by: [-3300, 1250])
+  }
+  unten = cut(unten_plan)
+
+  // Abgetrepptes Portal aus drei Bögen
+  sketch portal_a on xz { a1 = move(bogen(2000, 2250, 900), by: [-650, 0]) }
+  portal_1 = cut(portal_a, depth: 120)
+  sketch portal_b on xz { a2 = move(bogen(1650, 2200, 760), by: [-650, 0]) }
+  portal_2 = cut(portal_b, depth: 240)
+  sketch portal_c on xz { a3 = move(bogen(1300, 2150, 620), by: [-650, 0]) }
+  portal_3 = cut(portal_c, depth: 420)
+
+  // Gesimse aus vorstehenden Ziegeln
+  sketch gesims_plan on xz { unten = rect(breite, 160, center: [0, 5750])
+    mitte = rect(breite, 130, center: [0, 9030]) }
+  gesimse = extrude(gesims_plan, 60)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

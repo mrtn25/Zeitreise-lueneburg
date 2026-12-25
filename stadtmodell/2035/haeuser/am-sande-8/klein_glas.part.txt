@@ -1,0 +1,15 @@
+partdown 2
+part "Kleines Haus Glas" {
+  material "Glas" (density: 0.0025 g/mm3)
+  color "#7f97a6"
+  made by "Zuschnitt"
+  param dicke: length = 12 in 4..30 "Dicke der Scheiben"
+  sketch scheiben on xz(-220) {
+    stock = repeat(rect(1146, 1946), at: [[-2050, 5925], [0, 5925], [2050, 5925]])
+    klein = repeat(rect(616, 1076), at: [[-1500, 8390], [0, 8390], [1500, 8390], [0, 10640]])
+  }
+  glas = extrude(scheiben, dicke)
+  sketch laden_plan on xz(-330) { l = rect(5790, 3040, center: [0, 1575]) }
+  laden = extrude(laden_plan, dicke)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

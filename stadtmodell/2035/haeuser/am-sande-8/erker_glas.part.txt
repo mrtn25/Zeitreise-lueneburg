@@ -1,0 +1,11 @@
+partdown 2
+part "Erker Glas" {
+  material "Glas" (density: 0.0025 g/mm3)
+  color "#7f97a6"
+  made by "Zuschnitt"
+  param erker_x: length = 2450 in 2200..2700 "Mitte des Erkers"
+  // Scheiben hinter dem Gitter, als dünner Kasten
+  sketch kasten on xy(920) { u = rect(2590, 1240, center: [erker_x, -660]) - rect(2566, 1240, center: [erker_x, -648]) }
+  glas = extrude(kasten, 3800)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

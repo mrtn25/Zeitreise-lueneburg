@@ -1,0 +1,43 @@
+partdown 2
+part "Nr. 6 Mauerwerk" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#5a3a30"
+  made by "Mauern"
+  param staerke: length = 500 in 400..700 "Mauerstaerke"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  // Umriss mit vier Stufen
+  sketch umriss on xz(-staerke) { wand = polygon([[-4800, 0], [4800, 0], [4800, 11000], [3500, 11000], [3500, 13000], [2250, 13000], [2250, 15000], [1000, 15000], [1000, 17000], [-1000, 17000], [-1000, 15000], [-2250, 15000], [-2250, 13000], [-3500, 13000], [-3500, 11000], [-4800, 11000]]) }
+  mauer = extrude(umriss, staerke)
+  // Abgetreppte Bögen um jedes Fenster, wie Taustein
+  sketch a1 on xz {
+    tief = repeat(bogen(1080, 1560, 430), at: [[-1650, 6300], [1650, 6300], [-2800, 6300], [2800, 6300], [-3950, 6300], [3950, 6300]])
+    mitte = repeat(bogen(1060, 1130, 400), at: [[-1650, 9150], [1650, 9150], [-2800, 9150], [2800, 9150]])
+    hoch = repeat(bogen(1060, 1050, 400), at: [[-1650, 11300], [1650, 11300]])
+    luken = repeat(bogen(1250, 1900, 420), at: [[0, 5650]])
+    luke2 = repeat(bogen(1250, 1650, 420), at: [[0, 8500]])
+    luke3 = repeat(bogen(1200, 1300, 380), at: [[0, 10950]])
+    luke4 = move(bogen(1000, 950, 300), by: [0, 13450])
+    paare = repeat(bogen(980, 1000, 330), at: [[-4120, 9150], [4120, 9150]])
+    paare3 = repeat(bogen(1000, 1000, 330), at: [[-2860, 11300], [2860, 11300]])
+    paare4 = repeat(bogen(1000, 950, 330), at: [[-1600, 13400], [1600, 13400]])
+    paar5 = move(bogen(1000, 1000, 330), by: [0, 15450])
+  }
+  stufe_1 = cut(a1, depth: 100)
+  sketch a2 on xz {
+    tief = repeat(bogen(820, 1530, 330), at: [[-1650, 6330], [1650, 6330], [-2800, 6330], [2800, 6330], [-3950, 6330], [3950, 6330]])
+    mitte = repeat(bogen(800, 1100, 310), at: [[-1650, 9180], [1650, 9180], [-2800, 9180], [2800, 9180]])
+    hoch = repeat(bogen(800, 1020, 310), at: [[-1650, 11330], [1650, 11330]])
+  }
+  stufe_2 = cut(a2, depth: 200)
+  sketch a3 on xz {
+    tief = repeat(bogen(540, 1500, 200), at: [[-1650, 6360], [1650, 6360], [-2800, 6360], [2800, 6360], [-3950, 6360], [3950, 6360]])
+    mitte = repeat(bogen(500, 1070, 190), at: [[-1650, 9210], [1650, 9210], [-2800, 9210], [2800, 9210]])
+    hoch = repeat(bogen(480, 980, 190), at: [[-1650, 11360], [1650, 11360]])
+    breit = repeat(rect(2650, 1750), at: [[-3100, 4600], [3100, 4600]])
+    schmal = rect(1200, 1750, center: [0, 4600])
+    laden = repeat(rect(2700, 2850), at: [[-3100, 1475], [3100, 1475]])
+    tuer = rect(1700, 2850, center: [0, 1475])
+  }
+  fenster = cut(a3)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

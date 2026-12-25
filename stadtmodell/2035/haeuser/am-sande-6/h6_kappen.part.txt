@@ -1,0 +1,20 @@
+partdown 2
+part "Nr. 6 Stufenabdeckungen" {
+  material "Ziegel" (density: 0.0019 g/mm3)
+  color "#4d3029"
+  made by "Mauern"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  let kappe = formula(z, is: polygon([[-110, z - 150], [580, z - 150], [580, z + 60], [250, z + 260], [-110, z + 60]]))
+  sketch p0 on yz(-4880) { k = kappe(11000) }
+  k0 = extrude(p0, 1390)
+  r0 = mirror(k0, across: yz)
+  sketch p1 on yz(-3580) { k = kappe(13000) }
+  k1 = extrude(p1, 1340)
+  r1 = mirror(k1, across: yz)
+  sketch p2 on yz(-2330) { k = kappe(15000) }
+  k2 = extrude(p2, 1340)
+  r2 = mirror(k2, across: yz)
+  sketch p3 on yz(-1080) { k = kappe(17000) }
+  k3 = extrude(p3, 2160)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

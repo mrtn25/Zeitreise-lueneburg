@@ -1,0 +1,18 @@
+partdown 2
+part "Nr. 6 Speicherluken" {
+  material "Eiche, lackiert" (density: 0.00075 g/mm3)
+  color "#2f5a57"
+  made by "Tischlern"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  // Grüne Luken übereinander in der Mittelachse
+  sketch luken on xz(-100) {
+    l1 = move(bogen(1000, 1850, 330), by: [0, 5650])
+    l2 = move(bogen(1000, 1600, 330), by: [0, 8500])
+    l3 = move(bogen(960, 1250, 300), by: [0, 10950])
+    l4 = move(bogen(800, 900, 240), by: [0, 13450])
+  }
+  blatt = extrude(luken, 40)
+  sketch leisten on xz(-60) { s = repeat(rect(40, 1500), at: [[-250, 6450], [0, 6450], [250, 6450], [-250, 9250], [0, 9250], [250, 9250]]) }
+  leiste = extrude(leisten, 20)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

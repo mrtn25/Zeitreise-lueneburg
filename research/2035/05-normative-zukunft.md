@@ -271,7 +271,7 @@ Legende: (a) real geplant, (b) umstritten, (c) Erfindung. Pro Zeile ein Satz, de
 | Grüne Fahrbahn für Räder, E-Roller, Bus | (a/b) Fahrradstraßen NUMP (00, Q7, Q9); Autoarmut umstritten | "Auf der grünen Spur fahren alle: Räder, Roller und der Bus." |
 | Wasserlauf mit kleinen Brücken | (c), Zukunftsbild 03; Schwammstadt-Fall 3 | "Das Wasser läuft durch den Platz. Es ist nach dem Regen von 2032 gekommen." |
 | Blumen und Kletterpflanzen an Fassaden | (a) Förderung [13]; Denkmal nur reversibel [24] | "Die Fassaden sind bewachsen, ohne dass die alten Mauern leiden." |
-| Solarziegel auf dem Dach links, Riesenrad mit Solarflächen | (c), Zukunftsbild 03 | "Das Riesenrad macht Strom. Man merkt es nicht." |
+| Solarziegel auf dem Dach links | (c), Zukunftsbild 03 | "Das Dach macht Strom. Man merkt es nicht." |
 | Lieferroboter auf dem Pflaster | (c) | "Die Roboter bringen Pakete. Sie machen kaum Lärm." |
 | Café-Terrassen auf früheren Parkplätzen | (c); Stellplatzregeln und Rad-/Gehwege statt Gratisparken stehen im GermanZero-Paket und im Schorndorfer Plan [1c] [1g]; Autoarmut in Lüneburg umstritten (b) | "Wo früher Autos standen, sitzen jetzt Menschen." |
 

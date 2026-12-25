@@ -67,14 +67,14 @@ Hinweis: research/2035/00 wurde ohne Zugriff auf die Originaldokumente der Stadt
 | Nr. | Punkt | Stand | Wer |
 |---|---|---|---|
 | C1 | **Lizenz:** "Lüneburg 2045" ist CC BY-NC-SA 4.0 (nicht kommerziell, Namensnennung, Weitergabe unter gleicher Lizenz). Eine 3D-Szene nach dem Bild ist eine Ableitung. Ob die Fahrt mit Eintritt gezeigt wird, hängt von der Erlaubnis von Reinventing Society und Render Vision ab (LIZENZ.md). | offen | REC, AG |
-| C2 | **Flagge:** Auf dem Bild weht eine rot-blau-weiße Flagge mit Wappen. Das Skript nennt sie "Lüneburger Flagge", wie die Vorgabe. Die Flagge im Bild ähnelt in Farbfolge und Wappen auffällig einer ausländischen Staatsflagge. Die tatsächliche Stadtflagge Lüneburgs ist in den Quellen nicht belegt. Vor dem Modellieren: Farben und Wappen aus dem Stadtarchiv, der Hauptsatzung oder der Stadt prüfen. Es darf kein falsches Hoheitszeichen entstehen. | offen | AG, MOD, FC |
+| C2 | **Flagge:** aus Szene und Skript gestrichen (24.12.2026). | erledigt | |
 | C3 | **Wandbild links:** Quelle spricht von einem "Einhorn". Auf dem Bild ist ein steigendes weißes Tier zu sehen, das Horn ist nicht sicher erkennbar. | prüfen | MOD |
-| C4 | **Luftschiff, Riesenrad, Roboter, Wasserlauf:** alle aus dem Bild, im Film als "ausgedacht" gekennzeichnet. | geklärt im Skript | |
+| C4 | **Roboter, Wasserlauf:** aus dem Bild, im Film als "ausgedacht" gekennzeichnet. Luftschiff und Riesenrad sind gestrichen (23.12.2026). | geklärt im Skript | |
 | C5 | **Namensnennung im Abspann:** Wortlaut mit den Urhebern abstimmen. Der Text enthält jetzt Link zur Lizenz, Bearbeitungshinweis (bearbeitet, animiert, auf 2035 gesetzt) und den Hinweis auf gleiche Lizenz (ShareAlike), siehe F11. | offen | AG, REC |
 | C6 | **Musik:** Alle Stücke müssen gemeinfrei, CC0 oder Eigenkomposition sein. Aufnahmen gemeinfreier Werke haben eigene Rechte. Die Musik in 2035 ist als Eigenkomposition vorgesehen. Der Dragoner-Marsch (C6) wird aus gemeinfreien Noten digital erzeugt, keine Live-Kapelle (siehe A25). | offen | TON |
 | C7 | **Bildvorlagen 1890:** assets/referenz/1890/ ist leer, weil Commons mit 429 antwortete. Ohne Fotos von Markt, Hafen und Nicolai sind einige Annahmen (A17, A18, A19) nicht prüfbar. | offen | MOD, AG |
 | C8 | **Ratsbeitritt zum Klimaentscheid am 21.12.2021:** vor Druck prüfen. | Nur aus einem Suchauszug der Landeszeitung belegt (05, Abschn. 1.3), landeszeitung.de antwortete mit 403, auf der Seite der Stadt nichts gefunden. Sicher belegt: Klimaschutzplan vom 8.6.2021 mit Ziel 2030. | FC, AG | Der Abspann nennt nur den Klimaschutzplan vom 8.6.2021 mit Ziel 2030. Ratsbeitritt erst nach Bestätigung durch eine Quelle der Stadt nennen. Gilt auch für Faltblatt und die Status-Zeilen. |
-| C9 | **Stadtwappen auf der Flagge (E3):** Genehmigung beim Stadtwappen anfragen oder Flagge ohne Wappen zeigen. | Nach § 1 Abs. 4 der Hauptsatzung braucht jede Verwendung des Stadtwappens durch andere eine Genehmigung (Wikipedia, Lüneburg). Siehe auch C2. | AG, MOD, REC | Vor dem Dreh bei der Stadt anfragen. Ohne Genehmigung: Flagge ohne Wappen modellieren. |
+| C9 | **Stadtwappen auf der Flagge (E3):** erledigt, die Flagge ist gestrichen (C2). | Keine Genehmigung mehr nötig. | | |
 
 ## D. Entscheidungen der Auftraggeberin
 
@@ -109,7 +109,7 @@ Hinweis: research/2035/00 wurde ohne Zugriff auf die Originaldokumente der Stadt
 
 ## G. Nachtrag Regie (13.12.2026)
 
-- **Flagge im Zukunftsbild:** Die Auftraggeberin hat bestätigt, dass es die **Lüneburger Flagge** ist. Für das Modell trotzdem Farben und Wappen nach der amtlichen Stadtflagge abbilden, nicht nach dem Bild abmalen.
+- **Flagge im Zukunftsbild:** gestrichen (24.12.2026), siehe C2.
 - **Datum 2035:** Mittwoch, 29. August 2035 ist nachgerechnet richtig (Wochentag).
 - **Feuerwache von Maske:** vom Faktencheck selbst nachgeprüft (Denkmalliste, F9), darf so bleiben.
 

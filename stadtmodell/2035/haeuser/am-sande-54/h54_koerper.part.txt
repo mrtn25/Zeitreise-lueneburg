@@ -1,0 +1,13 @@
+partdown 2
+part "Nr. 54 Hauskörper" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#b5502f"
+  made by "Mauern"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch plan on xy { w = rect(7560, 18900, center: [0, 9905]) - rect(6700, 18000, center: [0, 9905]) }
+  waende = extrude(plan, 10750)
+  // Zwickel unter der Traufe, die an der Ecke höher liegt
+  sketch zwickel on yz(-3780) { z = polygon([[450, 10700], [3500, 10700], [450, 12050]]) }
+  zwickel_w = extrude(zwickel, 200)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

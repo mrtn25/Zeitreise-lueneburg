@@ -1,0 +1,21 @@
+partdown 2
+part "Nr. 6 Glas" {
+  material "Glas" (density: 0.0025 g/mm3)
+  color "#7f97a6"
+  made by "Zuschnitt"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch schmal on xz(-310) {
+    tief = repeat(bogen(530, 1490, 195), at: [[-1650, 6365], [1650, 6365], [-2800, 6365], [2800, 6365], [-3950, 6365], [3950, 6365]])
+    mitte = repeat(bogen(490, 1060, 185), at: [[-1650, 9215], [1650, 9215], [-2800, 9215], [2800, 9215]])
+    hoch = repeat(bogen(470, 970, 185), at: [[-1650, 11365], [1650, 11365]])
+  }
+  schmal_g = extrude(schmal, 12)
+  sketch breit on xz(-180) {
+    b = repeat(rect(2640, 1740), at: [[-3100, 4600], [3100, 4600]])
+    m = rect(1190, 1740, center: [0, 4600])
+    l = repeat(rect(2690, 2840), at: [[-3100, 1475], [3100, 1475]])
+    t = rect(1690, 2840, center: [0, 1475])
+  }
+  breit_g = extrude(breit, 12)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

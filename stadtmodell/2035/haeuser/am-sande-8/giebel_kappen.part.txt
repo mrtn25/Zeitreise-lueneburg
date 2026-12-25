@@ -1,0 +1,20 @@
+partdown 2
+part "Stufenabdeckungen" {
+  material "Ziegel" (density: 0.0019 g/mm3)
+  color "#74402f"
+  made by "Mauern"
+  param ueberstand: length = 90 in 40..150 "Überstand der Kappen"
+  let stufe = 2500
+  let kappe = formula(z, is: polygon([[-ueberstand, z - 150], [600 + ueberstand, z - 150], [600 + ueberstand, z + 60], [300, z + 330], [-ueberstand, z + 60]]))
+  // Kleine Satteldächer auf jeder Stufe, wie am heutigen Giebel
+  sketch p0 on yz(-790) { k = kappe(21400) }
+  oben = extrude(p0, 1580)
+  sketch p1 on yz(-2090) { k = kappe(18900) }
+  links_1 = extrude(p1, 1390)
+  sketch p2 on yz(-3390) { k = kappe(16400) }
+  links_2 = extrude(p2, 1390)
+  sketch p3 on yz(-4790) { k = kappe(13900) }
+  links_3 = extrude(p3, 1490)
+  rechts = mirror(links_1 + links_2 + links_3, across: yz)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

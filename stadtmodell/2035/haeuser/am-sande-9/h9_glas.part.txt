@@ -1,0 +1,15 @@
+partdown 2
+part "Nr. 9 Glas" {
+  material "Glas" (density: 0.0025 g/mm3)
+  color "#7f97a6"
+  made by "Zuschnitt"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch f on xz(-220) {
+    erster = repeat(rect(1240, 1990), at: [[-6000, 6450], [-3000, 6450], [0, 6450], [3000, 6450], [6000, 6450]])
+    zweiter = repeat(rect(1140, 1590), at: [[-6000, 10150], [-3000, 10150], [0, 10150], [3000, 10150], [6000, 10150]])
+    giebel = rect(990, 1390, center: [0, 13150])
+    laden = repeat(rect(2290, 2990), at: [[-6000, 1550], [-3000, 1550], [0, 1550], [3000, 1550], [6000, 1550]])
+  }
+  glas = extrude(f, 12)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

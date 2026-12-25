@@ -1,0 +1,14 @@
+partdown 2
+part "Kleine Sandsteinstürze" {
+  material "Sandstein" (density: 0.0022 g/mm3)
+  color "#cdbb96"
+  made by "Steinmetz"
+  param vor: length = 40 in 10..80 "Überstand vor der Wand"
+  // Stürze und Sohlbänke der Giebelfenster
+  sketch plan on xz(-120) {
+    reihe = repeat(rect(900, 190), at: [[-1500, 9040], [0, 9040], [1500, 9040], [-1500, 7740], [0, 7740], [1500, 7740]])
+    oben = repeat(rect(900, 190), at: [[0, 9990], [0, 11290]])
+  }
+  stein = extrude(plan, 120 + vor)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

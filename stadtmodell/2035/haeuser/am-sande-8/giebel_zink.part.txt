@@ -1,0 +1,18 @@
+partdown 2
+part "Dach von Erker und Kran" {
+  material "Zinkblech" (density: 0.0071 g/mm3)
+  color "#4a5057"
+  made by shear then fold
+  param erker_x: length = 2450 in 2200..2700 "Mitte des Erkers"
+  // Walmdach des Erkers mit Knick
+  sketch traufe on xy(4850) { r = rect(3300, 1650, center: [erker_x, -805]) }
+  sketch bruch on xy(5150) { r = rect(2300, 1100, center: [erker_x, -530]) }
+  sketch first on xy(5880) { r = rect(900, 60, center: [erker_x, -30]) }
+  rand = extrude(traufe, 90, down: true)
+  unterdach = loft([traufe, bruch])
+  oberdach = loft([bruch, first])
+  // Haube über dem Kranbalken
+  sketch haube_plan on xz { h = polygon([[2090, 13330], [2600, 13680], [3110, 13330], [3110, 13260], [2600, 13600], [2090, 13260]]) }
+  haube = extrude(haube_plan, 1750)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

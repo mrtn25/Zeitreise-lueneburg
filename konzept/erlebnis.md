@@ -34,7 +34,7 @@ Ziel: Es soll wie Film aussehen, nicht wie ein Computerspiel. Der Spiele-Look en
 
 ### Die Stadt kommt aus echten Aufnahmen
 - Lüneburgs Altstadt steht größtenteils noch. Die Häuser werden **gescannt** (Drohne und Kamera → Gaussian Splatting oder Photogrammetrie). Das wirkt fotoecht.
-- **2035:** Die Route wird heute mit einer **360°-Kamera** abgefahren, im Schritttempo, zur selben Tageszeit wie im Drehbuch. Danach werden Autos entfernt und Grün, Radspuren, Räder, Bus, Riesenrad usw. hinzugefügt (VFX). Weil die Grundlage echt gefilmt ist, wirkt es sehr realistisch.
+- **2035:** Die Route wird heute mit einer **360°-Kamera** abgefahren, im Schritttempo, zur selben Tageszeit wie im Drehbuch. Danach werden Autos entfernt und Grün, Radspuren, Räder, Bus usw. hinzugefügt (VFX). Weil die Grundlage echt gefilmt ist, wirkt es sehr realistisch.
 - **Utopia 2035 (Teil D):** wird **im echten Utopia gefilmt**, mit Darstellern als Gründerteams. Zukünftiges (Bildschirme, Hologramme, Pflanzen, neue Möbel) kommt per VFX dazu.
 - **1890:** Auf Basis der Scans werden in Blender die Änderungen gebaut: moderne Schilder, Schaufenster, Laternen weg; Lamberti, alte Fassaden, Pflaster, Gaslaternen hinzu (Liste "nicht zeigen" im Faktencheck). Die Menschen von 1890 sind gefilmte Darsteller in Kostüm, eingesetzt als Videoflächen.
 - **Klassenzimmer 1890 (Teil B):** Scan des heutigen Raums, in Blender auf 1878/1890 zurückgebaut (Farben aus dem Untersuchungsbericht).

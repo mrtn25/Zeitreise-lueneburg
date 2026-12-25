@@ -1,0 +1,14 @@
+partdown 2
+part "Sandsteinband" {
+  material "Sandstein" (density: 0.0022 g/mm3)
+  color "#cdbb96"
+  made by "Steinmetz"
+  param hoehe: length = 420 in 300..600 "Höhe des Bandes"
+  // Das helle Band trennt Giebel und Obergeschoss
+  sketch band on yz(-4000) { profil = polygon([[50, 11080], [-70, 11080], [-70, 11080 + hoehe - 60], [-130, 11080 + hoehe], [50, 11080 + hoehe]]) }
+  stein = extrude(band, 8000)
+  // Sohlbänke unter den breiten Fenstern
+  sketch baenke on xz(-60) { bank = repeat(rect(1980, 90), at: [[-3100, 6130], [0, 6130], [3100, 6130]]) }
+  sohlbank = extrude(baenke, 150)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

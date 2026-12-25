@@ -1,0 +1,22 @@
+partdown 2
+part "Glashaus Scheiben" {
+  material "Glas" (density: 0.0025 g/mm3)
+  color "#a9c6d6"
+  made by "Zuschnitt"
+  param breite: length = 6900 in 6000..7200 "Breite"
+  param tiefe: length = 8400 in 6000..10000 "Tiefe"
+  param traufe: length = 6200 in 4500..7000 "Höhe vorn"
+  param steigung: length = 1300 in 800..1800 "Anstieg des Glasdachs"
+  let b = breite / 2
+  let schraege = 2400
+  let hinten = traufe + steigung
+  // Scheiben mittig im Gerüst
+  sketch vorn_plan on xz(-41) { v = rect(breite - 100, traufe - 20, center: [0, traufe / 2]) }
+  vorn = extrude(vorn_plan, 12)
+  sketch seite_plan on yz(-b + 29) { s = polygon([[30, 10], [tiefe - 40, 10], [tiefe - 40, hinten - 40], [schraege, hinten - 40], [30, traufe - 40]]) }
+  links = extrude(seite_plan, 12)
+  rechts = mirror(links, across: yz)
+  sketch dach_plan on yz(-b + 29) { d = polygon([[30, traufe - 56], [30, traufe - 40], [schraege, hinten - 40], [schraege, hinten - 56]]) }
+  dach = extrude(dach_plan, breite - 58)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

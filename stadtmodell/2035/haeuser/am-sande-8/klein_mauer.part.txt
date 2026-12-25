@@ -1,0 +1,43 @@
+partdown 2
+part "Kleiner Giebel Mauerwerk" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#99503a"
+  made by "Mauern"
+  param breite: length = 6980 in 6500..7400 "Breite der Fassade"
+  param staerke: length = 500 in 400..700 "Mauerstärke"
+  let b = breite / 2
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  // Umriss mit drei Stufen
+  sketch umriss on xz(-staerke) {
+    wand = polygon([[-b, 0], [b, 0], [b, 10300], [2150, 10300], [2150, 12200], [850, 12200], [850, 14100], [-850, 14100], [-850, 12200], [-2150, 12200], [-2150, 10300], [-b, 10300]])
+  }
+  mauer = extrude(umriss, staerke)
+  // Paarige Lanzettblenden links und rechts der Fenster
+  sketch blenden_plan on xz {
+    aussen = repeat(bogen(330, 1500, 170), at: [[-3080, 8050], [-2560, 8050], [2560, 8050], [3080, 8050]])
+    zweite = repeat(bogen(330, 1750, 170), at: [[-1780, 9800], [-1260, 9800], [1260, 9800], [1780, 9800]])
+    oben = repeat(bogen(330, 1500, 170), at: [[-300, 12000], [300, 12000]])
+  }
+  blenden = cut(blenden_plan, depth: 140)
+  // Fenster
+  sketch fenster_plan on xz {
+    stock = repeat(rect(1150, 1950, center: [0, 975]), at: [[-2050, 4950], [0, 4950], [2050, 4950]])
+    reihe = repeat(rect(620, 1080, center: [0, 540]), at: [[-1500, 7850], [0, 7850], [1500, 7850]])
+    spitze = rect(620, 1080, center: [0, 10640])
+  }
+  fenster = cut(fenster_plan)
+  // Ladenöffnung
+  sketch laden_plan on xz { laden = rect(5800, 3050, center: [0, 1575]) }
+  laden = cut(laden_plan)
+  // Gesimse und Lisenen aus Ziegeln
+  sketch gesims_plan on xz {
+    g1 = rect(breite, 140, center: [0, 4500])
+    g2 = rect(breite, 200, center: [0, 7450])
+    l1 = rect(230, 6600, center: [-b + 115, 7000])
+    l2 = rect(230, 6600, center: [b - 115, 7000])
+    p1 = rect(200, 4400, center: [-820, 9900])
+    p2 = rect(200, 4400, center: [820, 9900])
+  }
+  gesimse = extrude(gesims_plan, 70)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

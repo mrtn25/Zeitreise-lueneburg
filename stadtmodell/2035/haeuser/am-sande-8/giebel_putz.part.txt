@@ -1,0 +1,19 @@
+partdown 2
+part "Helle Putzfelder" {
+  material "Kalkputz" (density: 0.0015 g/mm3)
+  color "#c9b896"
+  made by "Verputzen"
+  param rund: length = 460 in 300..600 "Durchmesser der runden Blenden"
+  let achse = 1300
+  let stufe = 2500
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  let kopf = [[-3 * achse, 11700], [3 * achse, 11700], [-2 * achse, 11700 + stufe], [2 * achse, 11700 + stufe], [-achse, 11700 + 2 * stufe], [achse, 11700 + 2 * stufe], [0, 11700 + 3 * stufe]]
+  let felder = [[-2 * achse, 13600], [-achse, 13600], [0, 13600], [achse, 13600], [-achse, 13600 + stufe], [0, 13600 + stufe], [achse, 13600 + stufe], [0, 13600 + 2 * stufe]]
+  // Dünne Putzflächen am Grund der Blenden, mit ausgesparten Lanzetten und Kreisen
+  sketch plan on xz(-150) {
+    putz = repeat(bogen(730, 1330, 330) - repeat(bogen(210, 1050, 150), at: [[-150, 100], [150, 100]]), at: kopf)
+    feld = repeat(rect(700, 760) - circle(d: rund), at: felder)
+  }
+  putz = extrude(plan, 35)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

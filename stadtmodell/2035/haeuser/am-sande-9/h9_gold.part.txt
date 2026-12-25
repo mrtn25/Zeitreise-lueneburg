@@ -1,0 +1,20 @@
+partdown 2
+part "Nr. 9 Medaillons und Wetterfigur" {
+  material "Messing, vergoldet" (density: 0.0084 g/mm3)
+  color "#c9a24a"
+  made by "Metallbau"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch ringe on xz(-90) { r = repeat(circle(d: 860) - circle(d: 700) + circle(d: 420), at: [[-3000, 11650], [0, 11650], [3000, 11650]]) }
+  medaillon = extrude(ringe, 60)
+  // Wetterfigur mit wehendem Band auf der Giebelspitze
+  sketch stab on xy(18800) { s = circle(d: 70, center: [0, 250]) }
+  stange = extrude(stab, 1250)
+  sketch figur on xz(-265) {
+    leib = polygon([[-120, 20000], [120, 20000], [200, 20700], [110, 21050], [-110, 21050], [-190, 20700]])
+    kopf = circle(d: 260, center: [0, 21170])
+    arm = stroke([[100, 20900], [420, 21080], [460, 21350]], width: 80)
+    band = stroke([-150, 20650], spline([[-450, 20500], [-700, 20650], [-1000, 20520], [-1250, 20680]]), width: 130)
+  }
+  figur_k = extrude(figur, 30)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

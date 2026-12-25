@@ -42,7 +42,7 @@ Stand: 13.12.2026, Agent drehbuch, Version 2. Grundlage: konzept/erlebnis.md (Ab
 
 - **Ort:** wie D01, Studio oder Halle.
 - **Szenen:** E1 bis E7 (alle Jule-Einstellungen im Bus, auch Salzkristall als Insert).
-- **Aufbau:** Echte **Busbank** als Attrappe mit hellgrauem Polster, Fensterbank, Pflanzen am Fenster als echte Requisiten (sonst 3D). Die Kamera steht auf der Bank der Gäste, **Augenhöhe in der Welt etwa 1,5 m**. **Jule sitzt schräg gegenüber, Abstand 1,2 m**, leicht nach vorn versetzt, halb dem Gast zugewandt. Blickmarken (Tennisbälle auf Stangen oder Laserpunkte) für jedes Blickziel: Johannis voraus, Luftschiff links oben, Flagge links, Bach rechts, Dächer oben, Kran vorn links, Portal, Fenster dritte von links. Sie spricht synchron zu einer Tonspur, damit Lippen und Blick zur 360°-Fahrt passen.
+- **Aufbau:** Echte **Busbank** als Attrappe mit hellgrauem Polster, Fensterbank, Pflanzen am Fenster als echte Requisiten (sonst 3D). Die Kamera steht auf der Bank der Gäste, **Augenhöhe in der Welt etwa 1,5 m**. **Jule sitzt schräg gegenüber, Abstand 1,2 m**, leicht nach vorn versetzt, halb dem Gast zugewandt. Blickmarken (Tennisbälle auf Stangen oder Laserpunkte) für jedes Blickziel: Johannis voraus, Bach rechts, Dächer oben, Kran vorn links, Portal, Fenster dritte von links. Sie spricht synchron zu einer Tonspur, damit Lippen und Blick zur 360°-Fahrt passen.
 - **Darsteller:** Jule Harms (Darstellerin 21 bis 27, norddeutsch neutral). Eine Studiodrehung pro Szene mit Zeitmarken aus D05.
 - **Kostüm:** Hoodie oder Arbeitsjacke, feste Schuhe, Kopfhörer um den Hals, Notizbuch, Stift, Tablet, Pflaster am Daumen. Zwei identische Sets (Dreh und Reserve).
 - **Requisiten:** Busbank, Fensterbank mit Pflanzen, Notizbuch, Stift, Tablet, Salzkristall (echt, Insert), Beleuchtung für Glasdach.
@@ -96,7 +96,7 @@ Hinweis: Das Rathaus-Glockenspiel spielt gegen 8, 12 und 18 Uhr, nicht um 10 Uhr
 - **Tag:** Ein **Mittwoch** Ende August oder Anfang September (Markttag, Sonnenstand wie am 29. August), gutes Wetter mit leichter Bewölkung (Cirrus passt), Reservetage am folgenden Mittwoch. Für Am Sande ohne Autos: Sonntag früh als zusätzlicher Dreh, Marktaufnahmen am Mittwoch.
 - **Darsteller und Komparsen:** keine für den Dreh. Menschen im Bild: echte Passanten, Gesichter im Hintergrund unkenntlich oder durch D04-Figuren ersetzt (Persönlichkeitsrechte).
 - **Kostüme, Requisiten:** keine.
-- **VFX:** hoch (Autos, Schilder, Ampeln, Werbung, Poller entfernen, Radspur, Grün, Solarflächen, Riesenrad, Luftschiff, Wasserlauf, Bus-Innenraum und -Fenster, Reflexionen, Himmelsangleich).
+- **VFX:** hoch (Autos, Schilder, Ampeln, Werbung, Poller entfernen, Radspur, Grün, Solarflächen, Wasserlauf, Bus-Innenraum und -Fenster, Reflexionen, Himmelsangleich).
 - **Genehmigungen:** Straßennutzung, Marktamt, Denkmalschutz (kein Eingriff), Ordnungsamt, Begleitung durch zwei Personen (Sicherheit).
 - **Tage:** 2 plus 1 Reserve.
 

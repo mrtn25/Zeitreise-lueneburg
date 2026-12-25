@@ -1,0 +1,15 @@
+partdown 2
+part "Hauskörper unter dem Glashaus" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#8a4a36"
+  made by "Mauern"
+  param hoehe: length = 10300 in 9000..11000 "Höhe bis zum Glashausboden"
+  // Seitenwände, Rückwand und Decke, vorn schließt der kleine Giebel an
+  sketch plan on xy {
+    waende = rect(6960, 11500, center: [0, 6255]) - rect(6260, 10800, center: [0, 6100])
+  }
+  waende = extrude(plan, hoehe - 200)
+  sketch decke_plan on xy(hoehe - 260) { d = rect(6960, 11500, center: [0, 6255]) }
+  decke = extrude(decke_plan, 260)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

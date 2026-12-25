@@ -1,0 +1,47 @@
+partdown 2
+part "Nr. 9 Mauerwerk" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#6e4030"
+  made by "Mauern"
+  param staerke: length = 500 in 400..700 "Mauerstärke"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch umriss on xz(-staerke) { wand = polygon([[-7600, 0], [7600, 0], [7600, 12400], [4550, 12400], [4550, 15000], [1500, 15000], [1500, 18100], [-1500, 18100], [-1500, 15000], [-4550, 15000], [-4550, 12400], [-7600, 12400]]) }
+  mauer = extrude(umriss, staerke)
+  // Dreifache Bogenblenden in den Giebelfeldern
+  sketch drei_plan on xz {
+    seiten = repeat(repeat(bogen(470, 1500, 235), at: [[-700, 0], [0, 0], [700, 0]]), at: [[-3000, 12350], [3000, 12350]])
+    oben = repeat(bogen(470, 1700, 235), at: [[-700, 14950], [0, 14950], [700, 14950]])
+  }
+  blenden = cut(drei_plan, depth: 160)
+  sketch rund_plan on xz { r = repeat(circle(d: 900), at: [[-3000, 11650], [0, 11650], [3000, 11650]]) }
+  runde = cut(rund_plan, depth: 90)
+  sketch fenster_plan on xz {
+    erster = repeat(rect(1250, 2000), at: [[-6000, 6450], [-3000, 6450], [0, 6450], [3000, 6450], [6000, 6450]])
+    zweiter = repeat(rect(1150, 1600), at: [[-6000, 10150], [-3000, 10150], [0, 10150], [3000, 10150], [6000, 10150]])
+    giebel = rect(1000, 1400, center: [0, 13150])
+    laden = repeat(rect(2300, 3000), at: [[-6000, 1550], [-3000, 1550], [0, 1550], [3000, 1550], [6000, 1550]])
+  }
+  fenster = cut(fenster_plan)
+  // Lisenen teilen die fünf Achsen
+  sketch lisenen on xz {
+    innen = repeat(rect(280, 17600), at: [[-1480, 8800], [1480, 8800]])
+    zweite = repeat(rect(280, 14500), at: [[-4470, 7250], [4470, 7250]])
+    rand = repeat(rect(280, 11900), at: [[-7440, 5950], [7440, 5950]])
+  }
+  lisene = extrude(lisenen, 110)
+  // Zahnfries unter jeder Stufe
+  sketch fries on xz {
+    f1 = repeat(rect(130, 260), at: row(from: [-7150, 12000], to: [-4800, 12000], count: 10))
+    f2 = repeat(rect(130, 260), at: row(from: [4800, 12000], to: [7150, 12000], count: 10))
+    f3 = repeat(rect(130, 260), at: row(from: [-4150, 14600], to: [-1800, 14600], count: 10))
+    f4 = repeat(rect(130, 260), at: row(from: [1800, 14600], to: [4150, 14600], count: 10))
+    f5 = repeat(rect(130, 260), at: row(from: [-1180, 17700], to: [1180, 17700], count: 10))
+    g1 = rect(2700, 90, center: [-5980, 12190])
+    g2 = rect(2700, 90, center: [5980, 12190])
+    g3 = rect(2700, 90, center: [-2980, 14790])
+    g4 = rect(2700, 90, center: [2980, 14790])
+    g5 = rect(2700, 90, center: [0, 17890])
+  }
+  zahnfries = extrude(fries, 70)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

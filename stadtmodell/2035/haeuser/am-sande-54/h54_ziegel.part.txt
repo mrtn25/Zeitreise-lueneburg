@@ -1,0 +1,12 @@
+partdown 2
+part "Nr. 54 Erdgeschoss" {
+  material "Backstein" (density: 0.0018 g/mm3)
+  color "#7a4334"
+  made by "Mauern"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch u on xz(-450) { w = rect(7600, 4400, center: [0, 2200]) }
+  wand = extrude(u, 450)
+  sketch o on xz { b = repeat(bogen(1900, 2550, 350), at: [[-2450, 60], [0, 60], [2450, 60]]) }
+  oeffnungen = cut(o)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

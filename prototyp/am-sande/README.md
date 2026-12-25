@@ -63,6 +63,22 @@ Vorschau-Bilder: `render/flach.jpg` (16:9 aus dem Fahrgastplatz, Blick nach Oste
    - Mac: im Ordner `prototyp/am-sande` `python3 -m http.server 8000` starten, dann im Browser `http://localhost:8000/player/` öffnen. Mit der Maus ziehen oder Pfeiltasten zum Umschauen, Mausrad zoomt.
    - VR-Brille (z. B. Meta Quest): Mac und Brille im selben WLAN, im Quest-Browser `http://<IP des Macs>:8000/player/` öffnen und „Brille (VR)“ drücken. Oder die MP4 auf die Brille kopieren und in einem 360°-Player (z. B. Skybox, Meta Quest TV) als „360° mono“ abspielen; das `_360` im Dateinamen erkennen viele Player.
 
+## Variante 2035
+
+`zukunft_2035.py` setzt das Zukunftsbild über dieselben Häuser, mit derselben Fahrlinie und Kamera wie 1890. Ohne Schalter entsteht weiter 1890.
+
+- Standbild vom Westende des Platzes: `... -b -P build_scene.py -- --jahr 2035 --flat --platzblick --sun-az 205 --dunst 0.15`. Ohne `--jahr 2035` entsteht derselbe Blick für 1890.
+- 360°-Bild oder Fahrt: `--jahr 2035 --still` oder `--jahr 2035 --video`. `--bus-start` legt fest, wo der entgegenkommende Bus startet. Die Menschen verteilen sich zur Mitte der Fahrt am besten, das Vorschaubild ist deshalb mit `--frame 600 --bus-start 126` gerendert. `--video` schreibt nach `render/frames/` und überspringt vorhandene Bilder, deshalb die Bilder von 1890 vorher wegräumen.
+- Vorlage ist "Lüneburg 2045" (Reinventing Society & Render Vision, CC BY-NC-SA 4.0). Die Szene ist eine Ableitung davon, siehe `assets/referenz/zukunft/LIZENZ.md`.
+- Fassadengrün: `wandgruen()` lässt Laub, Blauregen oder weiße Kletterrosen an den Häusern hochwachsen. Fenster und Türen bleiben frei, die Dichte ist je Haus verschieden (`dichte`).
+- Häuser nach der Vorlage: `haeuser_2035.py` ersetzt 45 Häuser rund um den Platz durch eigene Modelle, dazu den Turm von St. Johannis und das bepflanzte Glashaus auf Am Sande 8. Schmale Schlitze zwischen Nachbarn schließt `fugen()`. Welche davon gemessen und welche geschätzt sind, steht in `stadtmodell/2035/haeuser/README.md`. Standpunkt wie in der Vorlage: `--platzblick --blick-s 2 --blick-lat 1 --pan -1 --tilt 97 --fov 78`.
+- Bewegtes Bild mit fester Kamera: `--jahr 2035 --flat --platzblick --clip --fps 24 --von 440 --bis 631 --bus-start 177 --bus-tempo 6 --sun-az 205 --dunst 0.15` und der Standpunkt von oben schreibt Einzelbilder nach `render/clip/`. Bus, Räder, Menschen, Wasser und Blütenblätter laufen mit; `--bus-tempo` ist in m/s.
+- Mitfahrt im autonomen Bus: `--jahr 2035 --mitfahrt` setzt die Kamera als Fahrgast in den Bus, `bus_innen_2035.py` baut den Innenraum (Sitze, klare Scheiben, Haltestangen, Holz, Pflanzen, Anzeige, kein Lenkrad). Als Film: `--flat --clip --fps 20 --seconds 24 --tempo 5 --start 18 --bus-start 165 --bus-tempo 5 --fov 82 --belichtung 0.4 --von 1 --bis 480`. Der Blick wandert langsam, einstellbar mit `--blicke "Sekunde:Schwenk:Neigung,..."`. Mit `--video` statt `--flat --clip` entsteht dieselbe Fahrt als 360°-Bild. Der Bus hat innen zwei Änderungen gegenüber dem Modell: ein Fenster gegenüber der Tür und eine Frontscheibe ohne Querbalken. Die Bank vorn rechts bleibt für Jule frei.
+- Solarmodule liegen als einzelne Tafeln auf Schienen über den Dachziegeln, Häuser siehe `SOLAR_HAEUSER`.
+- Himmel: `himmel_2035.py` rechnet das kräftige Blau mit Haufenwolken selbst, das Ergebnis liegt in `stadtmodell/2035/himmel/`. Die Sonne ist ein eigenes Licht, Stärke mit `--sonne 5`. Andere Wolken: `SAAT` ändern und neu rechnen. 1890 behält das Himmelsfoto.
+- Menschen: rund 230 Personen aus 19 Figuren gehen, stehen, sitzen im Café, liegen im Liegestuhl oder fahren Rad. Wer wo ist, steht am Ende von `zukunft_2035.py`. Figuren und Herkunft: `stadtmodell/2035/menschen/README.md`. Sie sind für mittlere Entfernung gedacht, die Sprechrollen aus dem Drehbuch kommen weiter als Film dazu.
+- Es fehlen noch: heutige Fassaden für die nach 1890 gebauten Häuser, die gefilmten Sprechrollen.
+
 ## Was noch fehlt (ehrlich)
 
 - Die Fassaden sind **nach Hausart** gebaut, nicht nach Foto jedes Hauses. Fensterzahl, Giebelstufen und Farben sind plausibel, aber nicht Haus für Haus geprüft. Nächster Schritt: Commons-Fotos (sobald der Download wieder geht) oder ein iPhone-Rundgang, dann je Haus nachjustieren.

@@ -136,7 +136,6 @@ Stand: 2026-12-13. Agent: musik-ton.
 | E3 | Geräusch | River flow | https://freesound.org/people/Duasun/sounds/462666/ | Creative Commons 0 | Duasun | 0:15 | Wasserplätschern rechts. Kurz, loopbar mit Überblendung. |
 | E3 | Geräusch | Outdoor cafe in university | https://freesound.org/people/Splifffy/sounds/260945/ | Creative Commons 0 | Splifffy | 5:02 | Stimmen und Geschirr aus den Cafés. |
 | E3 | Geräusch | Church-bell clock in small village | https://freesound.org/people/Cinetony/sounds/560741/ | Creative Commons 0 | Cinetony | 2:35 | Stundenglocke zu neun (Dorfkirche). Siehe C3. |
-| E3 | Geräusch | Riesenrad-Knarren, Luftschiff-Surren | - | - | - | - | **Lücke:** nicht gefunden. |
 | E3 | Musik | Marimba-/Streicher-Melodie | - | - | - | - | **Lücke:** eigene Einspielung. |
 
 ## Teil E4 (Am Berge)
@@ -219,7 +218,7 @@ Stand: 2026-12-13. Agent: musik-ton.
 **Nicht gefunden (Freesound, Archive, Commons):**
 14. Lastenrad (CC0 oder CC BY).
 15. Elektrobus-Surren (nur E-Motor-Ersatz gefunden).
-16. Tastatur, Kaffeemaschine, Brotkorb, Solarboot, Riesenrad, Luftschiff.
+16. Tastatur, Kaffeemaschine, Brotkorb, Solarboot.
 17. Ruhige moderne Musik länger als 8 s unter CC0 oder CC BY. Gefunden: nur Erokia (8 s, CC0) und ispeakwaves (CC BY 4.0, Soft Piano Loop, 42 s, **Namensnennung nötig**). Vor Verwendung als Musikbett: ispeakwaves prüfen oder eigene Musik.
 
 ## Namensnennung im Abspann (fertiger Text)

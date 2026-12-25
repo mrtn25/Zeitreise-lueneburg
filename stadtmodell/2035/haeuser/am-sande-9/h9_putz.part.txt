@@ -1,0 +1,13 @@
+partdown 2
+part "Nr. 9 helle Blendengründe" {
+  material "Kalkputz" (density: 0.0015 g/mm3)
+  color "#b9976c"
+  made by "Verputzen"
+  let bogen = formula(w, h, s, is: path([-w / 2, 0], line([w / 2, 0]), line([w / 2, h]), arc([-w / 2, h], through: [0, h + s])))
+  sketch grund on xz(-160) {
+    seiten = repeat(repeat(bogen(468, 1498, 234), at: [[-700, 0], [0, 0], [700, 0]]), at: [[-3000, 12350], [3000, 12350]])
+    oben = repeat(bogen(468, 1698, 234), at: [[-700, 14950], [0, 14950], [700, 14950]])
+  }
+  putz = extrude(grund, 20)
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

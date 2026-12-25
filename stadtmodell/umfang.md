@@ -15,7 +15,7 @@ Stand 13.12.2026 (Regie). Gebaut wird nicht die ganze Stadt, sondern nur, was ma
 | Fahrt | Grundlage | Was gebaut wird |
 |---|---|---|
 | 1890 | Scan der heutigen Route (Gaussian Splatting oder Photogrammetrie) | Rückbau im Korridor: moderne Schilder, Schaufenster, Laternen, Poller, Markierungen entfernen; ergänzen, was 1890 anders war (Saline-Siedehäuser, Gaslaternen, Pflaster, Fassaden vor dem Umbau). Liste: research/1890/10-bauten-fuer-modellierer.md und research/1890/faktencheck.md ("nicht zeigen"). |
-| 2035 | 360°-Aufnahme der heutigen Route | Fast nichts bauen: nur VFX-Ergänzungen (Bus, Grün, Radspuren, Wasserlauf, Riesenrad, Solar auf Dächern). Autos und Schilder entfernen. |
+| 2035 | 360°-Aufnahme der heutigen Route | Fast nichts bauen: nur VFX-Ergänzungen (Bus, Grün, Radspuren, Wasserlauf, Solar auf Dächern). Autos und Schilder entfernen. |
 
 ## Straßen im Korridor (Reihenfolge der Fahrt)
 

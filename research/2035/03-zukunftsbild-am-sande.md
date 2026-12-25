@@ -36,6 +36,10 @@ Vorlage: `assets/referenz/zukunft/am-sande_2045_reinventing-society_render-visio
 - Man fährt im **futuristischen autonomen Bus** (wie der Bus im Bild), keine Kutsche, keine Rikscha.
 - Die Stadt ist sehr fahrradfreundlich: grüne Radspuren, viele Radfahrende und Lastenräder, die den Bus begleiten und überholen.
 
+## Weggelassen (Entscheidung 23.12.2026)
+
+- **Riesenrad und Luftschiff** sind auf dem Bild zu sehen, kommen aber nicht in die Szene und nicht ins Drehbuch.
+
 ## Offen
 
 - Jahr entschieden: Die Fahrt spielt **2035**. Das Bild heißt "Lüneburg 2045" und wird im Film als Stand 2035 gezeigt.
